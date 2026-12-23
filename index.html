@@ -37,7 +37,9 @@ label{font-weight:600;display:grid;gap:4px}
 /* łowisko */
 #polow{position:relative;height:clamp(660px,88vh,780px);overflow:hidden;background:var(--w2)}
 #polow>svg{position:absolute;inset:0;width:100%;height:100%}
-.title{position:absolute;top:clamp(20px,5vh,52px);left:max(5vw,16px);right:16px;max-width:480px;display:grid;gap:10px}
+.title{position:absolute;top:clamp(20px,5vh,52px);left:max(5vw,16px);right:16px;max-width:600px;display:grid;grid-template-columns:clamp(116px,15vw,190px) minmax(0,1fr);gap:clamp(12px,2vw,24px);align-items:center}
+.title h1{font-size:clamp(26px,3vw,42px);margin-bottom:8px}
+img{max-width:100%;height:auto;display:block}.big{width:min(100%,380px);justify-self:center}
 .play{position:absolute;bottom:20px;left:max(5vw,16px);right:max(5vw,16px);max-width:560px;color:#fff;display:grid;gap:10px}
 .play output{font-size:19px;font-weight:600;min-height:2.9em;display:flex;align-items:end;line-height:1.35}
 .meter{height:16px;border-radius:8px;background:linear-gradient(90deg,#6b8f98 0 12%,#7fc79a 12% 72%,#ff8264 72%);position:relative}
@@ -103,7 +105,7 @@ footer{background:var(--water);color:#fff}footer p{max-width:85ch}
 <!-- trzciny -->
 <g id="reeds"></g>
 </svg>
-<div class="title"><h1>Stowarzyszenie Wędkarskie Sandacz Mała Wieś</h1><p>Zarzuć wędkę, poznaj ryby i zawody o Puchar Sandacza.</p></div>
+<div class="title"><img src="logo.webp" width="770" height="770" alt="Logo Stowarzyszenia Wędkarskiego Sandacz Mała Wieś"><div><h1>Stowarzyszenie Wędkarskie Sandacz Mała Wieś</h1><p>Zarzuć wędkę, poznaj ryby i zawody o Puchar Sandacza.</p></div></div>
 <div class="play">
 <output id="msg" aria-live="polite">Masz pięć rzutów. Sandacz już czeka przy dnie.</output>
 <div id="mbox" hidden><div class="meter"><i id="needle"></i></div></div>
@@ -160,11 +162,11 @@ footer{background:var(--water);color:#fff}footer p{max-width:85ch}
 <div><h2>Zarejestrowane w Małej Wsi od</h2><div class="since">2011</div>
 <p>Wpis do Krajowego Rejestru Sądowego nosi datę 11 lutego 2011 r. Stowarzyszenie nadzoruje Starosta Płocki.</p>
 <dl class="facts"><dt>Siedziba</dt><dd>ul. Piekarnicza 3, 09-460 Mała Wieś</dd><dt>KRS</dt><dd>0000378196</dd><dt>NIP</dt><dd>7743191515</dd><dt>REGON</dt><dd>142818650</dd></dl></div>
-<div><h3>Po co działa</h3><ul class="aims"><li>Propaguje wędkarstwo i etykę wędkarską.</li><li>Chroni łowiska i zwalcza kłusownictwo.</li><li>Dba o środowisko i rozwija zainteresowania przyrodnicze.</li><li>Zachęca do wędkowania młodzież.</li><li>Współpracuje z samorządami, zakładami pracy i innymi organizacjami.</li></ul></div>
+<div><img class="big" src="logo.webp" width="770" height="770" alt="" loading="lazy"></div>
 </div>
 <div class="two">
-<div><h3>Zarząd</h3><dl class="facts"><dt>Prezes</dt><dd>Tadeusz Maćkiewicz</dd><dt>Wiceprezes</dt><dd>Andrzej Grzelecki</dd><dt>Skarbnik</dt><dd>Tadeusz Adamski</dd><dt>Sekretarz</dt><dd>Kamil Bernacki</dd><dt>Gospodarz</dt><dd>Mirosław Szymański</dd><dt>Członkowie</dt><dd>Piotr Simaczenko, Adam Pielat</dd></dl></div>
-<div><h3>Komisja Rewizyjna</h3><p>Stanisław Piegat, Robert Chojnacki, Damian Korzeniewski</p><p>Skład władz według KRS, stan na 14 kwietnia 2026 r.</p></div>
+<div><h3>Po co działa</h3><ul class="aims"><li>Propaguje wędkarstwo i etykę wędkarską.</li><li>Chroni łowiska i zwalcza kłusownictwo.</li><li>Dba o środowisko i rozwija zainteresowania przyrodnicze.</li><li>Zachęca do wędkowania młodzież.</li><li>Współpracuje z samorządami, zakładami pracy i innymi organizacjami.</li></ul></div>
+<div><h3>Zarząd</h3><dl class="facts"><dt>Prezes</dt><dd>Tadeusz Maćkiewicz</dd><dt>Wiceprezes</dt><dd>Andrzej Grzelecki</dd><dt>Skarbnik</dt><dd>Tadeusz Adamski</dd><dt>Sekretarz</dt><dd>Kamil Bernacki</dd><dt>Gospodarz</dt><dd>Mirosław Szymański</dd><dt>Członkowie</dt><dd>Piotr Simaczenko, Adam Pielat</dd></dl><h3>Komisja Rewizyjna</h3><p>Stanisław Piegat, Robert Chojnacki, Damian Korzeniewski</p><p>Skład władz według KRS, stan na 14 kwietnia 2026 r.</p></div>
 </div></div></section>
 </main>
 
