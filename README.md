@@ -2,7 +2,7 @@
 
 Interaktywna aplikacja o Stowarzyszeniu Wędkarskim Sandacz Mała Wieś: gra w łowienie sandacza, plan zawodów o Puchar Sandacza z kalkulatorem punktów, atlas ryb z quizem i dziennik połowów.
 
-Aplikacja to `index.html` i logo w pliku `logo.webp`. Trzymaj je w jednym folderze. Otwórz `index.html` w przeglądarce albo opublikuj na dowolnym hostingu stron statycznych. Nie wymaga budowania ani serwera.
+Aplikacja to `index.html`, logo w pliku `logo.webp` i zdjęcia w folderze `zdjecia`. Trzymaj je w jednym folderze. Otwórz `index.html` w przeglądarce albo opublikuj na dowolnym hostingu stron statycznych. Nie wymaga budowania ani serwera.
 
 ## Na telefonie
 
@@ -13,3 +13,8 @@ Po umieszczeniu na adresie https (na przykład w GitHub Pages) aplikację można
 - Dziennik i rekord gry zapisują się w `localStorage` przeglądarki.
 - Dane o zawodach są w obiekcie `Y`, a opisy ryb w obiekcie `F` w `index.html`.
 - Treści pochodzą z publicznych źródeł podanych w stopce i wymagają zatwierdzenia przez stowarzyszenie.
+
+## Zdjęcia
+
+- `polow.jpg`, `cukrownia.jpg`, `brzeg.jpg`, `staw.jpg`: VVerka5, Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.pl), zmniejszone i przycięte. Linki do oryginałów są w zakładce O nas. Przy dalszym użyciu trzeba podać autora i zachować tę licencję.
+- `z-lotu.jpg`: ortofotomapa, Geoportal, GUGiK, przycięta i rozjaśniona.

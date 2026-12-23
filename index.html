@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <title>Sandacz Mała Wieś</title>
-<meta name="claude:search" content="Interaktywna aplikacja o Stowarzyszeniu Wędkarskim Sandacz Mała Wieś. Zawiera grę w łowienie sandacza, plan zawodów o Puchar Sandacza z kalkulatorem punktów, atlas siedmiu ryb z quizem i dziennik połowów. Pięć zakładek z dolnym menu, układ na telefon, ilustrowany staw o świcie, kolory wody i złota. Aplikacja wędkarska, strona klubu, fishing game.">
+<meta name="claude:search" content="Interaktywna aplikacja o Stowarzyszeniu Wędkarskim Sandacz Mała Wieś. Zawiera grę w łowienie sandacza, plan zawodów o Puchar Sandacza z kalkulatorem punktów, atlas siedmiu ryb z quizem i dziennik połowów. Pięć zakładek z dolnym menu, układ na telefon, zdjęcia stawów w tle, kolory wody i złota. Aplikacja wędkarska, strona klubu, fishing game.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Zilla+Slab:wght@600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--nav:62px;--full:calc(100dvh - var(--nav) - env(safe-area-inset-bottom,0px));
 --bg:light-dark(#fff,#0b1d24);--ink:light-dark(#10282f,#e9f1ee);--soft:light-dark(#47616a,#a9bfc2);--line:light-dark(#c9d6d6,#2b4750);
 --gold:light-dark(#f6c65b,#4a3a12);--water:light-dark(#0f4553,#08303b);--red:light-dark(#c93a1e,#ff8264);--onred:light-dark(#fff,#2a0d05);
---sky1:light-dark(#fbd98a,#0d2433);--sky2:light-dark(#fdf0cf,#3d4a55);--far:light-dark(#b9b98c,#1d3540);--near:light-dark(#5d7a55,#122a2c);
---w1:light-dark(#4c98a0,#1c5562);--w2:light-dark(#0f4553,#06222b)}
+--veil:light-dark(#fff0,#06141bb0);
+--w1:light-dark(#3f7488,#1c4a5a);--w2:light-dark(#0f4553,#06222b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -24,7 +24,9 @@ nav a{display:grid;place-content:center;justify-items:center;gap:2px;text-decora
 nav svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav a[aria-current]{color:#ffd676;box-shadow:inset 0 3px #ffd676}nav a:focus-visible{outline-offset:-4px}
 [hidden]{display:none!important}
-.band{padding:calc(clamp(24px,5vw,60px) + env(safe-area-inset-top,0px)) max(5vw,16px) clamp(28px,5vw,60px)}main>.band{min-height:var(--full)}.in{max-width:1240px;margin:auto;display:grid;gap:28px}
+.band{--px:max(5vw,16px);padding:0 var(--px) clamp(28px,5vw,60px)}
+.hd{margin:0 calc(-1*var(--px)) clamp(22px,4vw,44px);padding:env(safe-area-inset-top,0px) max(var(--px),calc(50vw - 620px)) 18px;height:clamp(190px,34vh,360px);display:flex;align-items:flex-end;color:#fff;background:linear-gradient(#06222b22 25%,#06222bd9),var(--f) var(--at,50% 62%)/cover #0f4553}
+@media(max-height:480px){.hd{height:130px}}main>.band{min-height:var(--full)}.in{max-width:1240px;margin:auto;display:grid;gap:28px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,72px);align-items:start}
 .two>*{display:grid;gap:18px}
 button,select,input{font:inherit;font-size:17px;min-height:46px;border-radius:6px}
@@ -41,7 +43,7 @@ label{font-weight:600;display:grid;gap:4px}
 #polow{position:relative;height:var(--full);min-height:430px;overflow:hidden;background:var(--w2)}
 #polow>svg{position:absolute;inset:0;width:100%;height:100%}
 .title{position:absolute;top:calc(clamp(12px,3vh,44px) + env(safe-area-inset-top,0px));left:max(5vw,16px);right:16px;max-width:600px;display:grid;grid-template-columns:clamp(88px,15vw,180px) minmax(0,1fr);gap:clamp(12px,2vw,24px);align-items:center}
-.title h1{font-size:clamp(23px,3vw,42px);margin-bottom:6px}
+.title{color:light-dark(#0b2028,#fff)}.title h1{font-size:clamp(23px,3vw,42px);margin-bottom:6px}
 img{max-width:100%;height:auto;display:block}.big{width:min(100%,380px);justify-self:center}
 .play{position:absolute;bottom:14px;left:max(5vw,16px);right:max(5vw,16px);max-width:560px;color:#fff;display:grid;gap:10px}
 .play output{font-size:19px;font-weight:600;min-height:2.9em;display:flex;align-items:end;line-height:1.35}
@@ -74,8 +76,8 @@ form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}form .w
 .aims{margin:0;padding:0;list-style:none}.aims li{padding:11px 0;border-top:1px solid var(--line)}
 .since{font:700 clamp(84px,15vw,170px)/.85 "Zilla Slab",serif;color:var(--red)}
 footer{border-top:1px solid var(--line);padding-top:18px;display:grid;gap:10px;font-size:15px;color:var(--soft)}footer p{max-width:85ch}
-@media(max-height:620px){.title p{display:none}.title{grid-template-columns:76px minmax(0,1fr)}}
-@media(max-height:480px){#polow{min-height:300px}.play{max-width:340px;gap:6px;bottom:8px}.play output{min-height:0}#act{min-height:48px}}
+@media(max-height:620px){.title{grid-template-columns:76px minmax(0,1fr)}}
+@media(max-height:480px){.title h1{font-size:19px;color:#fff;text-shadow:0 1px 3px #000,0 0 12px #000}#polow{min-height:300px}.play{max-width:340px;gap:6px;bottom:8px}.play output{min-height:0}#act{min-height:48px}}
 @media(max-width:760px){.big{width:min(72%,300px)}.two{gap:30px}button{padding-inline:15px}.two{grid-template-columns:minmax(0,1fr)}.sched li{grid-template-columns:122px 1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -86,18 +88,11 @@ footer{border-top:1px solid var(--line);padding-top:18px;display:grid;gap:10px;f
 <header id="polow">
 <svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
 <defs>
-<linearGradient id="gs" x2="0" y2="1"><stop style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient>
-<linearGradient id="gw" x2="0" y2="1"><stop style="stop-color:var(--w1)"/><stop offset=".75" style="stop-color:var(--w2)"/></linearGradient>
+<linearGradient id="gw" x2="0" y2="1"><stop style="stop-color:var(--w1)" stop-opacity=".35"/><stop offset=".22" style="stop-color:var(--w1)"/><stop offset=".75" style="stop-color:var(--w2)"/></linearGradient>
 </defs>
-<rect width="1200" height="700" fill="url(#gs)"/>
-<circle cx="905" cy="215" r="62" fill="#fff6dc"/>
-<path d="M0 300C90 262 150 282 230 268S390 250 470 276 640 262 730 272 900 246 990 268 1130 250 1200 272V350H0Z" style="fill:var(--far)"/>
-<path d="M0 322C60 285 110 300 170 296S260 268 330 300 470 304 560 308 760 312 850 300 980 276 1060 292 1150 280 1200 290V350H0Z" style="fill:var(--near)"/>
-<!-- altanka -->
-<g transform="translate(985 236)"><path d="M-14 36 62 0 138 36Z" fill="#8c3f27"/><path d="M62 0 138 36H62Z" fill="#6d2e1c"/><path d="M2 36h8v62H2zM58 36h8v62h-8zM114 36h8v62h-8zM2 72h120v7H2z" fill="#4a3121"/></g>
+<image href="zdjecia/polow.jpg" x="0" y="-303" width="1200" height="901" preserveAspectRatio="xMidYMin slice"/>
+<rect width="1200" height="332" style="fill:var(--veil)"/>
 <rect y="332" width="1200" height="368" fill="url(#gw)"/>
-<path d="M842 336h126l-22 7h-82zM858 352h94l-26 6h-44zM874 368h62l-20 5h-24z" fill="#fff6dc" opacity=".55"/>
-<path d="M60 350h190M300 344h120M130 368h90M480 356h130M1010 352h150" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
 <path d="M0 655C160 610 300 668 470 642S800 660 930 632 1120 640 1200 616V700H0Z" fill="#06222b" opacity=".55"/>
 <!-- pomost i wędkarz -->
 <path d="M716 322h484v14H716z" fill="#7a5638"/><path d="M716 336h484v7H716z" fill="#4a3121"/><path d="M736 343h12v96h-12zM880 343h12v110h-12zM1050 343h12v120h-12z" fill="#4a3121" opacity=".75"/>
@@ -110,7 +105,7 @@ footer{border-top:1px solid var(--line);padding-top:18px;display:grid;gap:10px;f
 <!-- trzciny -->
 <g id="reeds"></g>
 </svg>
-<div class="title"><img src="logo.webp" width="770" height="770" alt="Logo Stowarzyszenia Wędkarskiego Sandacz Mała Wieś"><div><h1>Stowarzyszenie Wędkarskie Sandacz Mała Wieś</h1><p>Zarzuć wędkę, poznaj ryby i zawody o Puchar Sandacza.</p></div></div>
+<div class="title"><img src="logo.webp" width="770" height="770" alt="Logo Stowarzyszenia Wędkarskiego Sandacz Mała Wieś"><div><h1>Stowarzyszenie Wędkarskie Sandacz Mała Wieś</h1></div></div>
 <div class="play">
 <output id="msg" aria-live="polite">Masz pięć rzutów. Sandacz już czeka przy dnie.</output>
 <div id="mbox" hidden><div class="meter"><i id="needle"></i></div></div>
@@ -119,8 +114,7 @@ footer{border-top:1px solid var(--line);padding-top:18px;display:grid;gap:10px;f
 </header>
 
 <main>
-<section class="band" id="puchar"><div class="in">
-<h2>Pięć godzin spinningu o Puchar Sandacza</h2>
+<section class="band" id="puchar"><h2 class="hd" style="--f:url(zdjecia/cukrownia.jpg)">Pięć godzin spinningu o Puchar Sandacza</h2><div class="in">
 <div class="two">
 <div>
 <div class="row" id="years"><button type="button" data-y="2026" aria-pressed="true">2026</button><button type="button" data-y="2024" aria-pressed="false">2024</button></div>
@@ -136,8 +130,7 @@ footer{border-top:1px solid var(--line);padding-top:18px;display:grid;gap:10px;f
 </div>
 </div></div></section>
 
-<section class="band" id="ryby"><div class="in">
-<h2>Siedem ryb, które liczą się w zawodach</h2>
+<section class="band" id="ryby"><h2 class="hd" style="--f:url(zdjecia/brzeg.jpg)">Siedem ryb, które liczą się w zawodach</h2><div class="in">
 <div class="row" id="chips"></div>
 <div class="two" style="align-items:center"><svg id="fishbig" viewBox="-22 -102 344 187" role="img"></svg><div><h3 id="fname"></h3><dl class="facts" id="ffacts"></dl></div></div>
 <div class="quiz two" style="align-items:center">
@@ -145,8 +138,7 @@ footer{border-top:1px solid var(--line);padding-top:18px;display:grid;gap:10px;f
 <div><div class="opts" id="opts"></div><p id="qmsg" aria-live="polite"></p><div class="row"><button type="button" id="qnext" hidden>Następna ryba</button></div></div>
 </div></div></section>
 
-<section class="band" id="dziennik"><div class="in">
-<h2>Dziennik połowów</h2>
+<section class="band" id="dziennik"><h2 class="hd" style="--f:url(zdjecia/staw.jpg)">Dziennik połowów</h2><div class="in">
 <p>Wpisy zostają tylko w tej przeglądarce, na tym urządzeniu.</p>
 <div class="sum" id="sum"></div>
 <div class="two">
@@ -162,9 +154,9 @@ footer{border-top:1px solid var(--line);padding-top:18px;display:grid;gap:10px;f
 <div><ol class="log" id="log"></ol><div><button type="button" id="undo" hidden>Cofnij usunięcie</button></div></div>
 </div></div></section>
 
-<section class="band" id="stowarzyszenie"><div class="in">
+<section class="band" id="stowarzyszenie"><h2 class="hd" style="--f:url(zdjecia/z-lotu.jpg);--at:22% 40%">O stowarzyszeniu</h2><div class="in">
 <div class="two">
-<div><h2>Zarejestrowane w Małej Wsi od</h2><div class="since">2011</div>
+<div><h3>Zarejestrowane w Małej Wsi od</h3><div class="since">2011</div>
 <p>Wpis do Krajowego Rejestru Sądowego nosi datę 11 lutego 2011 r. Stowarzyszenie nadzoruje Starosta Płocki.</p>
 <dl class="facts"><dt>Siedziba</dt><dd>ul. Piekarnicza 3, 09-460 Mała Wieś</dd><dt>KRS</dt><dd>0000378196</dd><dt>NIP</dt><dd>7743191515</dd><dt>REGON</dt><dd>142818650</dd></dl></div>
 <div><img class="big" src="logo.webp" width="770" height="770" alt="" loading="lazy"></div>
@@ -174,7 +166,8 @@ footer{border-top:1px solid var(--line);padding-top:18px;display:grid;gap:10px;f
 <div><h3>Zarząd</h3><dl class="facts"><dt>Prezes</dt><dd>Tadeusz Maćkiewicz</dd><dt>Wiceprezes</dt><dd>Andrzej Grzelecki</dd><dt>Skarbnik</dt><dd>Tadeusz Adamski</dd><dt>Sekretarz</dt><dd>Kamil Bernacki</dd><dt>Gospodarz</dt><dd>Mirosław Szymański</dd><dt>Członkowie</dt><dd>Piotr Simaczenko, Adam Pielat</dd></dl><h3>Komisja Rewizyjna</h3><p>Stanisław Piegat, Robert Chojnacki, Damian Korzeniewski</p><p>Skład władz według KRS, stan na 14 kwietnia 2026 r.</p></div>
 </div>
 <footer><p>Wersja robocza, przygotowana z publicznych źródeł i jeszcze niezatwierdzona przez stowarzyszenie.</p>
-<p>Źródła: <a href="https://rejestr.io/krs/378196/stowarzyszenie-wedkarskie-sandacz-mala-wies">dane z KRS</a>, <a href="https://tp.com.pl/artykul/ruszaja-zapisy-na-zawody-n1831001">Tygodnik Płocki o zawodach 2026</a>, <a href="https://infoplocktv.pl/2024/10/08/taaaaaaaka-ryba-czyli-zawody-spinningowe-puchar-sandacza-w-malej-wsi/">infoPłockTV o zawodach 2024</a>, <a href="https://infoplocktv.pl/2024/10/28/taaaaaaka-ryba-czyli-zawody-o-puchar-sandacza-zdjecia/">zdjęcia z 2024</a>.</p></footer>
+<p>Źródła: <a href="https://rejestr.io/krs/378196/stowarzyszenie-wedkarskie-sandacz-mala-wies">dane z KRS</a>, <a href="https://tp.com.pl/artykul/ruszaja-zapisy-na-zawody-n1831001">Tygodnik Płocki o zawodach 2026</a>, <a href="https://infoplocktv.pl/2024/10/08/taaaaaaaka-ryba-czyli-zawody-spinningowe-puchar-sandacza-w-malej-wsi/">infoPłockTV o zawodach 2024</a>, <a href="https://infoplocktv.pl/2024/10/28/taaaaaaka-ryba-czyli-zawody-o-puchar-sandacza-zdjecia/">zdjęcia z 2024</a>.</p>
+<p>Zdjęcia stawów: VVerka5, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pl">CC BY-SA 4.0</a>, 2018, zmniejszone i przycięte (<a href="https://commons.wikimedia.org/wiki/File:Budynek_i_stawy_(po_N_stronie_szosy)_dawnej_cukrowni_w_Ma%C5%82ej_Wsi_(powiat_p%C5%82ocki)_w_2018_r._04.jpg">Połów</a>, <a href="https://commons.wikimedia.org/wiki/File:Budynek_i_stawy_(po_N_stronie_szosy)_dawnej_cukrowni_w_Ma%C5%82ej_Wsi_(powiat_p%C5%82ocki)_w_2018_r._10.jpg">Puchar</a>, <a href="https://commons.wikimedia.org/wiki/File:Stawy_(po_N_stronie_szosy)_dawnej_cukrowni_w_Ma%C5%82ej_Wsi_(powiat_p%C5%82ocki)_w_2018_r._02.jpg">Ryby</a>, <a href="https://commons.wikimedia.org/wiki/File:Stawy_(po_N_stronie_szosy)_dawnej_cukrowni_w_Ma%C5%82ej_Wsi_(powiat_p%C5%82ocki)_w_2018_r._01.jpg">Dziennik</a>). Zdjęcie lotnicze: ortofotomapa z <a href="https://www.geoportal.gov.pl/pl/dane/ortofotomapa-orto/">Geoportalu</a>, GUGiK.</p></footer>
 </div></section>
 </main>
 
