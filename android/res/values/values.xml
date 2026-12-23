@@ -1,0 +1,1 @@
+<resources><string name="app_name">Sandacz</string><color name="water">#0f4553</color><style name="App" parent="android:Theme.Material.Light.NoActionBar"><item name="android:statusBarColor">@color/water</item><item name="android:navigationBarColor">@color/water</item><item name="android:windowBackground">@color/water</item></style></resources>

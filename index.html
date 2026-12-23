@@ -5,8 +5,17 @@
 <title>Sandacz Mała Wieś</title>
 <meta name="claude:search" content="Interaktywna aplikacja o Stowarzyszeniu Wędkarskim Sandacz Mała Wieś. Zawiera grę w łowienie sandacza, plan zawodów o Puchar Sandacza z kalkulatorem punktów, atlas siedmiu ryb z quizem i dziennik połowów. Pięć zakładek z dolnym menu, układ na telefon, zdjęcia stawów w tle, kolory wody i złota. Aplikacja wędkarska, strona klubu, fishing game.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Zilla+Slab:wght@600;700&display=swap">
 <style>
+@font-face{font-family:"Source Sans 3";font-weight:400;font-display:swap;src:url(czcionki/source-sans-3-latin-400-normal.woff2) format("woff2");unicode-range:U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:"Source Sans 3";font-weight:400;font-display:swap;src:url(czcionki/source-sans-3-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+100-130,U+132-151,U+154-2BA,U+2BD-2C5,U+2C7-2D9,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+2C60-2C7F}
+@font-face{font-family:"Source Sans 3";font-weight:600;font-display:swap;src:url(czcionki/source-sans-3-latin-600-normal.woff2) format("woff2");unicode-range:U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:"Source Sans 3";font-weight:600;font-display:swap;src:url(czcionki/source-sans-3-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+100-130,U+132-151,U+154-2BA,U+2BD-2C5,U+2C7-2D9,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+2C60-2C7F}
+@font-face{font-family:"Source Sans 3";font-weight:700;font-display:swap;src:url(czcionki/source-sans-3-latin-700-normal.woff2) format("woff2");unicode-range:U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:"Source Sans 3";font-weight:700;font-display:swap;src:url(czcionki/source-sans-3-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+100-130,U+132-151,U+154-2BA,U+2BD-2C5,U+2C7-2D9,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+2C60-2C7F}
+@font-face{font-family:"Zilla Slab";font-weight:600;font-display:swap;src:url(czcionki/zilla-slab-latin-600-normal.woff2) format("woff2");unicode-range:U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:"Zilla Slab";font-weight:600;font-display:swap;src:url(czcionki/zilla-slab-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+100-130,U+132-151,U+154-2BA,U+2BD-2C5,U+2C7-2D9,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+2C60-2C7F}
+@font-face{font-family:"Zilla Slab";font-weight:700;font-display:swap;src:url(czcionki/zilla-slab-latin-700-normal.woff2) format("woff2");unicode-range:U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:"Zilla Slab";font-weight:700;font-display:swap;src:url(czcionki/zilla-slab-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+100-130,U+132-151,U+154-2BA,U+2BD-2C5,U+2C7-2D9,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+2C60-2C7F}
 :root{color-scheme:light dark;--nav:62px;--full:calc(100dvh - var(--nav) - env(safe-area-inset-bottom,0px));
 --bg:light-dark(#fff,#0b1d24);--ink:light-dark(#10282f,#e9f1ee);--soft:light-dark(#47616a,#a9bfc2);--line:light-dark(#c9d6d6,#2b4750);
 --gold:light-dark(#f6c65b,#4a3a12);--water:light-dark(#0f4553,#08303b);--red:light-dark(#c93a1e,#ff8264);--onred:light-dark(#fff,#2a0d05);
@@ -279,7 +288,7 @@ const views=['polow','puchar','ryby','dziennik','stowarzyszenie'];
 const route=()=>{const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'polow';g.hold=false;for(const x of views)$(x).hidden=x!==v;for(const a of document.querySelectorAll('nav a'))a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');scrollTo(0,0)};
 addEventListener('hashchange',route);route();
 /* instalacja na telefonie działa po umieszczeniu na własnym adresie https */
-if(self===top&&isSecureContext&&location.protocol!=='file:'&&'serviceWorker'in navigator){for(const[rel,href]of[['manifest','manifest.webmanifest'],['apple-touch-icon','icon-180.png']]){const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)}navigator.serviceWorker.register('sw.js').catch(()=>{})}
+if(self===top&&location.hostname!=='appassets.androidplatform.net'&&isSecureContext&&location.protocol!=='file:'&&'serviceWorker'in navigator){for(const[rel,href]of[['manifest','manifest.webmanifest'],['apple-touch-icon','icon-180.png']]){const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)}navigator.serviceWorker.register('sw.js').catch(()=>{})}
 
 /* ---------- puchar ---------- */
 const Y={2026:{i:'Zapowiedziane na sobotę 24 października 2026, na wszystkich wodach stowarzyszenia w Małej Wsi. Wpisowe 150 zł. Nagrody dla miejsc 1–6 oraz za największego sandacza, szczupaka i okonia.',s:[['7:00–7:45','Zbiórka i oficjalne otwarcie'],['8:00–13:00','Łowienie, zgłoszenia ryb do sędziego telefonem'],['od 13:00','Podliczenie wyników i wspólny poczęstunek'],['14:00–15:00','Wręczenie nagród']]},

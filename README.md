@@ -2,11 +2,15 @@
 
 Interaktywna aplikacja o Stowarzyszeniu Wędkarskim Sandacz Mała Wieś: gra w łowienie sandacza, plan zawodów o Puchar Sandacza z kalkulatorem punktów, atlas ryb z quizem i dziennik połowów.
 
-Aplikacja to `index.html`, logo w pliku `logo.webp` i zdjęcia w folderze `zdjecia`. Trzymaj je w jednym folderze. Otwórz `index.html` w przeglądarce albo opublikuj na dowolnym hostingu stron statycznych. Nie wymaga budowania ani serwera.
+Aplikacja to `index.html`, logo w pliku `logo.webp` i zdjęcia w folderze `zdjecia` oraz czcionki (licencja OFL) w folderze `czcionki`. Trzymaj je w jednym folderze. Otwórz `index.html` w przeglądarce albo opublikuj na dowolnym hostingu stron statycznych. Nie wymaga budowania ani serwera.
 
 ## Na telefonie
 
 Po umieszczeniu na adresie https (na przykład w GitHub Pages) aplikację można dodać do ekranu głównego: w Androidzie z menu Chrome, na iPhonie przez Udostępnij i Do ekranu początkowego. Działa wtedy na pełnym ekranie i bez zasięgu. Potrzebne są wszystkie pliki z tego folderu.
+
+## Plik APK na Androida
+
+Folder `android` zawiera małą aplikację, która wyświetla tę stronę z plików zapisanych w APK. Działa bez internetu i wymaga Androida 8 lub nowszego. Buduje ją `android/build.sh`, a potrzebne pakiety są opisane na początku skryptu. Przed kolejnym wydaniem zwiększ `versionCode` w `AndroidManifest.xml` i podpisz plik tym samym kluczem, inaczej telefon odrzuci aktualizację. Klucz nie jest częścią repozytorium.
 
 ## Dane
 

@@ -1,0 +1,104 @@
+package pl.sandacz.malawies;
+
+import android.app.Activity;
+import android.content.ActivityNotFoundException;
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Bundle;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+
+/** Wyświetla stronę zapisaną w pliku APK. Aplikacja nie ma dostępu do internetu. */
+public class MainActivity extends Activity {
+    private static final String HOST = "appassets.androidplatform.net";
+    private WebView web;
+
+    @Override
+    protected void onCreate(Bundle state) {
+        super.onCreate(state);
+        web = new WebView(this);
+        web.setBackgroundColor(0xff0f4553);
+        web.setOverScrollMode(WebView.OVER_SCROLL_NEVER);
+        WebSettings s = web.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);
+        s.setAllowFileAccess(false);
+        s.setAllowContentAccess(false);
+        web.setWebViewClient(new Client());
+        setContentView(web);
+        if (state == null || web.restoreState(state) == null) web.loadUrl("https://" + HOST + "/index.html");
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle out) {
+        super.onSaveInstanceState(out);
+        web.saveState(out);
+    }
+
+    @Override
+    protected void onPause() {
+        web.onPause();
+        super.onPause();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        web.onResume();
+    }
+
+    @Override
+    protected void onDestroy() {
+        web.destroy();
+        super.onDestroy();
+    }
+
+    @Override
+    public void onBackPressed() {
+        if (web.canGoBack()) web.goBack();
+        else super.onBackPressed();
+    }
+
+    private class Client extends WebViewClient {
+        @Override
+        public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
+            Uri u = request.getUrl();
+            if (!HOST.equals(u.getHost()) || u.getPath() == null) return null;
+            String path = u.getPath().substring(1);
+            try {
+                String type = type(path);
+                return new WebResourceResponse(type, type.startsWith("text/") ? "utf-8" : null, getAssets().open("www/" + path));
+            } catch (IOException e) {
+                return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", null, new ByteArrayInputStream(new byte[0]));
+            }
+        }
+
+        // Linki do źródeł otwiera przeglądarka telefonu.
+        @Override
+        public boolean shouldOverrideUrlLoading(WebView view, String url) {
+            Uri u = Uri.parse(url);
+            if (HOST.equals(u.getHost())) return false;
+            if ("https".equals(u.getScheme())) {
+                try {
+                    startActivity(new Intent(Intent.ACTION_VIEW, u));
+                } catch (ActivityNotFoundException ignored) {
+                }
+            }
+            return true;
+        }
+    }
+
+    private static String type(String path) {
+        if (path.endsWith(".html")) return "text/html";
+        if (path.endsWith(".jpg")) return "image/jpeg";
+        if (path.endsWith(".png")) return "image/png";
+        if (path.endsWith(".webp")) return "image/webp";
+        if (path.endsWith(".woff2")) return "font/woff2";
+        return "application/octet-stream";
+    }
+}
