@@ -1,6 +1,6 @@
 # Sandacz Mała Wieś
 
-Interaktywna aplikacja o Stowarzyszeniu Wędkarskim Sandacz Mała Wieś: gra w łowienie losowych ryb, plan zawodów o Puchar Sandacza z kalkulatorem punktów, baza 15 ryb z quizem i dziennik połowów z rekordami.
+Interaktywna aplikacja o Stowarzyszeniu Wędkarskim Sandacz Mała Wieś: gra w łowienie losowych ryb, aktualności, rodzaje zawodów, plan zawodów o Puchar Sandacza z kalkulatorem punktów, baza 15 ryb z quizem i dziennik połowów z rekordami.
 
 Aplikacja to `index.html`, logo w pliku `logo.webp` i zdjęcia w folderze `zdjecia` oraz czcionki (licencja OFL) w folderze `czcionki`. Trzymaj je w jednym folderze. Otwórz `index.html` w przeglądarce albo opublikuj na dowolnym hostingu stron statycznych. Nie wymaga budowania ani serwera.
 
@@ -10,11 +10,12 @@ Po umieszczeniu na adresie https (na przykład w GitHub Pages) aplikację można
 
 ## Plik APK na Androida
 
-Folder `android` zawiera małą aplikację, która wyświetla tę stronę z plików zapisanych w APK. Działa bez internetu i wymaga Androida 8 lub nowszego. Buduje ją `android/build.sh`, a potrzebne pakiety są opisane na początku skryptu. Przed kolejnym wydaniem zwiększ `versionCode` w `AndroidManifest.xml` i podpisz plik tym samym kluczem, inaczej telefon odrzuci aktualizację. Klucz nie jest częścią repozytorium.
+Folder `android` zawiera małą aplikację, która wyświetla tę stronę z plików zapisanych w APK. Bez internetu działa wszystko poza postami z Facebooka. Wymaga Androida 8 lub nowszego. Buduje ją `android/build.sh`, a potrzebne pakiety są opisane na początku skryptu. Przed kolejnym wydaniem zwiększ `versionCode` w `AndroidManifest.xml` i podpisz plik tym samym kluczem, inaczej telefon odrzuci aktualizację. Klucz nie jest częścią repozytorium.
 
 ## Dane
 
 - Dziennik i rekordy gry zapisują się w `localStorage` przeglądarki.
+- Streszczenia aktualności są w tablicy `NEWS`. Najnowsze posty wczytuje oficjalna wtyczka strony Facebooka, po zgodzie użytkownika.
 - Dane o zawodach są w obiekcie `Y`, a opisy, wymiary i wzory wagi ryb w obiekcie `F` w `index.html`.
 - Treści pochodzą z publicznych źródeł podanych w stopce i wymagają zatwierdzenia przez stowarzyszenie.
 

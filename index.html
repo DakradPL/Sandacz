@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Sandacz Mała Wieś</title>
-<meta name="claude:search" content="Interaktywna aplikacja o Stowarzyszeniu Wędkarskim Sandacz Mała Wieś. Zawiera grę w łowienie losowych ryb, plan zawodów o Puchar Sandacza z kalkulatorem punktów, bazę piętnastu ryb z quizem i dziennik połowów z rekordami. Pięć zakładek z dolnym menu, układ na telefon, zdjęcia stawów w tle, kolory wody i złota. Aplikacja wędkarska, strona klubu, fishing game.">
+<meta name="claude:search" content="Interaktywna aplikacja o Stowarzyszeniu Wędkarskim Sandacz Mała Wieś. Zawiera aktualności, grę w łowienie losowych ryb, sześć rodzajów zawodów z planem Pucharu Sandacza i kalkulatorem punktów, bazę piętnastu ryb z quizem i dziennik połowów z rekordami. Sześć zakładek z dolnym menu, układ na telefon, zdjęcia stawów w tle, kolory wody i złota. Aplikacja wędkarska, strona klubu, fishing game.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
 @font-face{font-family:"Source Sans 3";font-weight:400;font-display:swap;src:url(czcionki/source-sans-3-latin-400-normal.woff2) format("woff2");unicode-range:U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
@@ -28,8 +28,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 
 h1,h2,h3{font-family:"Zilla Slab",Georgia,serif;line-height:1.05;margin:0;text-wrap:balance}
 h1{font-size:clamp(36px,5vw,52px)}h2{font-size:clamp(32px,4vw,44px)}h3{font-size:23px}
 p{margin:0;max-width:66ch}a{color:inherit}
-nav{position:fixed;inset:auto 0 0;z-index:5;height:calc(var(--nav) + env(safe-area-inset-bottom,0px));padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);background:var(--water);color:#fff;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid #ffffff33}
-nav a{display:grid;place-content:center;justify-items:center;gap:2px;text-decoration:none;font-size:13px;line-height:1.2;font-weight:600;color:#d3e2e3}
+nav{position:fixed;inset:auto 0 0;z-index:5;height:calc(var(--nav) + env(safe-area-inset-bottom,0px));padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);background:var(--water);color:#fff;display:flex;border-top:1px solid #ffffff33}
+nav a{flex:1 1 auto;display:grid;place-content:center;justify-items:center;gap:2px;text-decoration:none;font-size:13px;line-height:1.2;font-weight:600;color:#d3e2e3}
 nav svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav a[aria-current]{color:#ffd676;box-shadow:inset 0 3px #ffd676}nav a:focus-visible{outline-offset:-4px}
 [hidden]{display:none!important}
@@ -62,6 +62,13 @@ img{max-width:100%;height:auto;display:block}.big{width:min(100%,380px);justify-
 #act.now{background:#fff;color:#8f230d;border-color:#fff}
 
 #puchar{background:var(--gold)}
+.types{border-bottom:2px solid var(--ink)}details{border-top:2px solid var(--ink)}
+summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:72px;padding:10px 2px;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+summary b{display:block;font:700 25px/1.15 "Zilla Slab",serif}summary::after{content:"";flex:none;width:12px;height:12px;margin-right:6px;border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(45deg)}details[open] summary::after{transform:rotate(-135deg)}
+.typ{display:grid;gap:16px;padding:4px 0 28px}.warn{font-weight:700}
+.news{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 48px}.news li{padding:18px 0;border-top:1px solid var(--line);display:grid;gap:6px;align-content:start}.news time{color:var(--soft);font-size:15px}
+.live{display:grid;gap:14px;border-top:2px solid var(--ink);padding-top:22px}.live iframe{display:block;border:0;width:100%;max-width:500px;height:900px;background:#fff}#fbask{display:grid;gap:14px;justify-items:start}
+.logo{align-items:center!important;justify-content:flex-start;gap:16px;padding-bottom:0!important}.logo img{width:min(38%,150px);max-height:80%;object-fit:contain}
 .sched{list-style:none;margin:0;padding:0}
 .sched li{display:grid;grid-template-columns:136px 1fr;gap:14px;padding:12px 0;border-top:2px solid var(--ink)}
 .sched b{white-space:nowrap;font-family:"Zilla Slab",serif;font-size:21px;line-height:1.2}
@@ -97,7 +104,7 @@ footer{border-top:1px solid var(--line);padding-top:18px;display:grid;gap:10px;f
 </style>
 </head>
 <body>
-<nav aria-label="Menu"><a href="#polow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21 15 3M15 3c4 3 5 7 5 11M20 14v2a2.5 2.5 0 1 1-4 0"/></svg>Połów</a><a href="#puchar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H3c0 3 1 5 4 5M17 6h4c0 3-1 5-4 5M12 14v4M8 21h8"/></svg>Zawody</a><a href="#ryby"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c3-5 9-6 14-1l4-3v8l-4-3c-5 5-11 4-14-1zM7.5 11.2v.1"/></svg>Ryby</a><a href="#dziennik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8 3v18M11 8h5M11 12h5"/></svg>Dziennik</a><a href="#stowarzyszenie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 4.500a3.500 3.500 0 0 1 0 6.300M18 14.500c2.200.8 3.500 2.700 3.500 5.500"/></svg>O nas</a></nav>
+<nav aria-label="Menu"><a href="#aktualnosci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2h-1M7.500 9h6M7.500 12.500h6M7.500 16h4"/></svg>Aktualności</a><a href="#polow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21 15 3M15 3c4 3 5 7 5 11M20 14v2a2.5 2.5 0 1 1-4 0"/></svg>Połów</a><a href="#puchar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H3c0 3 1 5 4 5M17 6h4c0 3-1 5-4 5M12 14v4M8 21h8"/></svg>Zawody</a><a href="#ryby"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c3-5 9-6 14-1l4-3v8l-4-3c-5 5-11 4-14-1zM7.5 11.2v.1"/></svg>Ryby</a><a href="#dziennik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8 3v18M11 8h5M11 12h5"/></svg>Dziennik</a><a href="#stowarzyszenie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 4.500a3.500 3.500 0 0 1 0 6.300M18 14.500c2.200.8 3.500 2.700 3.500 5.500"/></svg>O nas</a></nav>
 
 <header id="polow">
 <svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -128,7 +135,26 @@ footer{border-top:1px solid var(--line);padding-top:18px;display:grid;gap:10px;f
 </header>
 
 <main>
-<section class="band" id="puchar"><h2 class="hd" style="--f:url(zdjecia/cukrownia.jpg)">Pięć godzin spinningu o Puchar Sandacza</h2><div class="in">
+<section class="band" id="aktualnosci"><h2 class="hd logo" style="--f:url(zdjecia/cukrownia.jpg)"><img src="logo.webp" width="770" height="770" alt="Logo Stowarzyszenia Wędkarskiego Sandacz Mała Wieś">Aktualności</h2><div class="in">
+<ol class="news" id="news"></ol>
+<div class="live"><h3>Najnowsze posty z Facebooka</h3>
+<div id="fbask"><p id="fbtxt">Wczytaj je prosto z profilu stowarzyszenia. Potrzebny jest internet, a Facebook odnotuje, że otwierasz jego treść.</p><button class="go" type="button" id="fbload">Wczytaj posty</button></div>
+<div id="fbbox"></div>
+<p><a href="https://www.facebook.com/people/Stowarzyszenie-W%C4%99dkarskie-Sandacz-Ma%C5%82a-Wie%C5%9B/100063455501282/">Otwórz profil na Facebooku</a></p></div>
+</div></section>
+
+<section class="band" id="puchar"><h2 class="hd" style="--f:url(zdjecia/cukrownia.jpg)">Zawody wędkarskie</h2><div class="in">
+<div class="types">
+<details name="zawody"><summary><span><b>Spławikowe</b>Brak ogłoszonego terminu</span></summary><div class="typ">
+<p>Zawodnicy łowią z wylosowanych stanowisk, a branie pokazuje spławik. Zwykle wygrywa największa łączna waga ryb.</p>
+<dl class="facts"><dt>Sprzęt</dt><dd>Bat, tyczka lub odległościówka, siatka, podbierak, zanęta i drobne przynęty, na przykład białe robaki</dd><dt>Ryby</dt><dd>Płotka, wzdręga, ukleja, lin, karp</dd></dl>
+<h3>W stowarzyszeniu</h3><p>Nie ma jeszcze ogłoszonego terminu. Nowe zawody pojawią się w <a href="#aktualnosci">Aktualnościach</a>.</p>
+</div></details>
+<details name="zawody"><summary><span><b>Spinningowe</b>Puchar Sandacza i Jesienny Sandacz</span></summary><div class="typ">
+<p>Zawodnicy chodzą wzdłuż brzegu i prowadzą sztuczną przynętę, żeby sprowokować drapieżnika. Liczy się zwykle długość ryb.</p>
+<dl class="facts"><dt>Sprzęt</dt><dd>Wędka spinningowa, gumy, woblery i błystki, przypon na szczupaka, szczypce i miarka</dd><dt>Ryby</dt><dd>Sandacz, szczupak, okoń, boleń, sum</dd></dl>
+<h3>Jesienny Sandacz 2026</h3><p>Towarzyskie zawody dla członków stowarzyszenia, zaplanowane na sobotę 21 listopada 2026. Zbiórka o 8:00 nad stawem nr 2, przy drugiej altanie. Opłata startowa 50 zł, w tym grill. Zapisy u prezesa.</p>
+<h3>Puchar Sandacza</h3>
 <div class="two">
 <div>
 <div class="row" id="years"><button type="button" data-y="2026" aria-pressed="true">2026</button><button type="button" data-y="2024" aria-pressed="false">2024</button></div>
@@ -142,7 +168,30 @@ footer{border-top:1px solid var(--line);padding-top:18px;display:grid;gap:10px;f
 <label for="cm">Długość ryby<input type="range" id="cm" min="30" max="110" value="62"></label>
 <p>W zasadach na 2026 rok sandacz o wymiarze 45 cm daje 3000 punktów, a każdy kolejny centymetr 300. Punktowane są też szczupak, sum, boleń, okoń, jaź i kleń.</p>
 </div>
-</div></div></section>
+</div>
+</div></details>
+<details name="zawody"><summary><span><b>Feederowe</b>Brak ogłoszonego terminu</span></summary><div class="typ">
+<p>Odmiana łowienia z gruntu. Koszyk z zanętą trafia w jedno miejsce, a branie widać na delikatnej szczytówce.</p>
+<dl class="facts"><dt>Sprzęt</dt><dd>Wędka feederowa z wymiennymi szczytówkami, koszyki zanętowe, podpórki, siatka i podbierak</dd><dt>Ryby</dt><dd>Karp, lin, płotka, amur</dd></dl>
+<h3>W stowarzyszeniu</h3><p>Nie ma jeszcze ogłoszonego terminu. Nowe zawody pojawią się w <a href="#aktualnosci">Aktualnościach</a>.</p>
+</div></details>
+<details name="zawody"><summary><span><b>Pod lodem</b>Brak ogłoszonego terminu</span></summary><div class="typ">
+<p>Zawodnicy łowią przez otwory wywiercone w lodzie i sami wybierają miejsca w wyznaczonym sektorze.</p>
+<dl class="facts"><dt>Sprzęt</dt><dd>Krótka wędka podlodowa, mormyszki i błystki, świder, kolce lodowe, linka i ciepłe ubranie</dd><dt>Ryby</dt><dd>Okoń, płotka</dd></dl>
+<p class="warn">Na lód wchodź, gdy jest lity i ma co najmniej 10 cm, i nigdy w pojedynkę. Numer alarmowy: 112.</p>
+<h3>W stowarzyszeniu</h3><p>Nie ma jeszcze ogłoszonego terminu. Nowe zawody pojawią się w <a href="#aktualnosci">Aktualnościach</a>.</p>
+</div></details>
+<details name="zawody"><summary><span><b>Nocne gruntowe</b>Brak ogłoszonego terminu</span></summary><div class="typ">
+<p>Łowienie z dna od wieczora do rana, gdy żerują największe ryby. Branie sygnalizuje dzwonek, świetlik lub sygnalizator.</p>
+<dl class="facts"><dt>Sprzęt</dt><dd>Wędki gruntowe, sygnalizatory, latarka czołowa, mata i duży podbierak</dd><dt>Ryby</dt><dd>Sum, węgorz, karp, lin</dd></dl>
+<h3>W stowarzyszeniu</h3><p>Nie ma jeszcze ogłoszonego terminu. Nowe zawody pojawią się w <a href="#aktualnosci">Aktualnościach</a>.</p>
+</div></details>
+<details name="zawody"><summary><span><b>O Puchar Wójta</b>Gminne zawody wędkarskie</span></summary><div class="typ">
+<p>Zawody o Puchar Wójta Gminy Mała Wieś.</p>
+<p>Odbyły się co najmniej dwie edycje. Terminu kolejnej, zasad i wyników nie ma obecnie w dostępnych źródłach.</p>
+</div></details>
+</div>
+</div></section>
 
 <section class="band" id="ryby"><h2 class="hd" style="--f:url(zdjecia/brzeg.jpg)">Baza ryb</h2><div class="in">
 <div class="tiles" id="tiles"></div>
@@ -186,7 +235,7 @@ footer{border-top:1px solid var(--line);padding-top:18px;display:grid;gap:10px;f
 <div><h3>Zarząd</h3><dl class="facts"><dt>Prezes</dt><dd>Tadeusz Maćkiewicz</dd><dt>Wiceprezes</dt><dd>Andrzej Grzelecki</dd><dt>Skarbnik</dt><dd>Tadeusz Adamski</dd><dt>Sekretarz</dt><dd>Kamil Bernacki</dd><dt>Gospodarz</dt><dd>Mirosław Szymański</dd><dt>Członkowie</dt><dd>Piotr Simaczenko, Adam Pielat</dd></dl><h3>Komisja Rewizyjna</h3><p>Stanisław Piegat, Robert Chojnacki, Damian Korzeniewski</p><p>Skład władz według KRS, stan na 14 kwietnia 2026 r.</p></div>
 </div>
 <footer><p>Wersja robocza, przygotowana z publicznych źródeł i jeszcze niezatwierdzona przez stowarzyszenie.</p>
-<p>Źródła: <a href="https://rejestr.io/krs/378196/stowarzyszenie-wedkarskie-sandacz-mala-wies">dane z KRS</a>, <a href="https://tp.com.pl/artykul/ruszaja-zapisy-na-zawody-n1831001">Tygodnik Płocki o zawodach 2026</a>, <a href="https://infoplocktv.pl/2024/10/08/taaaaaaaka-ryba-czyli-zawody-spinningowe-puchar-sandacza-w-malej-wsi/">infoPłockTV o zawodach 2024</a>, <a href="https://infoplocktv.pl/2024/10/28/taaaaaaka-ryba-czyli-zawody-o-puchar-sandacza-zdjecia/">zdjęcia z 2024</a>.</p>
+<p>Źródła: <a href="https://rejestr.io/krs/378196/stowarzyszenie-wedkarskie-sandacz-mala-wies">dane z KRS</a>, <a href="https://tp.com.pl/artykul/ruszaja-zapisy-na-zawody-n1831001">Tygodnik Płocki o zawodach 2026</a>, <a href="https://infoplocktv.pl/2024/10/08/taaaaaaaka-ryba-czyli-zawody-spinningowe-puchar-sandacza-w-malej-wsi/">infoPłockTV o zawodach 2024</a>, <a href="https://infoplocktv.pl/2024/10/28/taaaaaaka-ryba-czyli-zawody-o-puchar-sandacza-zdjecia/">zdjęcia z 2024</a>, <a href="https://tp.com.pl/artykul/zawody-spinningowe-w-n1880953">Tygodnik Płocki o Jesiennym Sandaczu</a>, <a href="https://www.facebook.com/people/Stowarzyszenie-W%C4%99dkarskie-Sandacz-Ma%C5%82a-Wie%C5%9B/100063455501282/">Facebook stowarzyszenia</a> (stan na 23 grudnia 2026).</p>
 <p>Zdjęcia stawów: VVerka5, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pl">CC BY-SA 4.0</a>, 2018, zmniejszone i przycięte (<a href="https://commons.wikimedia.org/wiki/File:Budynek_i_stawy_(po_N_stronie_szosy)_dawnej_cukrowni_w_Ma%C5%82ej_Wsi_(powiat_p%C5%82ocki)_w_2018_r._04.jpg">Połów</a>, <a href="https://commons.wikimedia.org/wiki/File:Budynek_i_stawy_(po_N_stronie_szosy)_dawnej_cukrowni_w_Ma%C5%82ej_Wsi_(powiat_p%C5%82ocki)_w_2018_r._10.jpg">Zawody</a>, <a href="https://commons.wikimedia.org/wiki/File:Stawy_(po_N_stronie_szosy)_dawnej_cukrowni_w_Ma%C5%82ej_Wsi_(powiat_p%C5%82ocki)_w_2018_r._02.jpg">Ryby</a>, <a href="https://commons.wikimedia.org/wiki/File:Stawy_(po_N_stronie_szosy)_dawnej_cukrowni_w_Ma%C5%82ej_Wsi_(powiat_p%C5%82ocki)_w_2018_r._01.jpg">Dziennik</a>). Zdjęcie lotnicze: ortofotomapa z <a href="https://www.geoportal.gov.pl/pl/dane/ortofotomapa-orto/">Geoportalu</a>, GUGiK.</p></footer>
 </div></section>
 </main>
@@ -332,14 +381,27 @@ let last=0;const loop=ms=>{const dt=Math.min(.05,(ms-last)/1000);last=ms;if(!$('
 board();show(0);requestAnimationFrame(loop);
 
 /* ---------- widoki ---------- */
-const views=['polow','puchar','ryby','dziennik','stowarzyszenie'];
-const route=()=>{if($('sheet').open)$('sheet').close();const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'polow';g.hold=false;for(const x of views)$(x).hidden=x!==v;for(const a of document.querySelectorAll('nav a'))a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');scrollTo(0,0)};
+const views=['aktualnosci','polow','puchar','ryby','dziennik','stowarzyszenie'];
+const route=()=>{if($('sheet').open)$('sheet').close();const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'aktualnosci';g.hold=false;for(const x of views)$(x).hidden=x!==v;for(const a of document.querySelectorAll('nav a'))a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');scrollTo(0,0)};
 addEventListener('hashchange',route);route();
 /* instalacja na telefonie działa po umieszczeniu na własnym adresie https */
 if(self===top&&location.hostname!=='appassets.androidplatform.net'&&isSecureContext&&location.protocol!=='file:'&&'serviceWorker'in navigator){for(const[rel,href]of[['manifest','manifest.webmanifest'],['apple-touch-icon','icon-180.png']]){const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)}navigator.serviceWorker.register('sw.js').catch(()=>{})}
 
+/* ---------- aktualności: streszczenia postów stowarzyszenia, najnowsze na górze ---------- */
+const NEWS=[
+['2026-12-21','Wigilia stowarzyszenia','19 grudnia 2026 odbyło się spotkanie wigilijne. Zdjęcia są na Facebooku.'],
+['2026-12-02','370 młodych sandaczy w stawach','Narybek długości 10–12 cm trafił pod koniec listopada do większości zbiorników, w dobrej kondycji. Kolejne zarybienia ruszą, gdy pozwoli pogoda.'],
+['2026-11-19','Puchar Sandacza bez sandacza','24 października nikt nie złowił tytułowej ryby. Brały szczupaki, okonie i dwie tołpygi dłuższe niż metr. Relacja filmowa jest na Facebooku.'],
+['2026-11-16','Zaproszenie na Jesiennego Sandacza','Zawody spinningowe dla członków zaplanowano na 21 listopada, ze zbiórką o 8:00 nad stawem nr 2. Opłata startowa wynosiła 50 zł.']];
+const longDate=d=>new Date(d+'T12:00').toLocaleDateString('pl-PL',{day:'numeric',month:'long',year:'numeric'});
+$('news').innerHTML=NEWS.map(([d,t,x])=>`<li><time datetime="${d}">${longDate(d)}</time><h3>${t}</h3><p>${x}</p></li>`).join('');
+/* oficjalna wtyczka strony Facebooka; działa poza podglądem w Claude */
+const fbShow=()=>{if($('fbbox').firstChild)return;const w=Math.min(500,Math.max(180,Math.floor($('news').clientWidth||innerWidth-32))),f=document.createElement('iframe');f.title='Posty stowarzyszenia na Facebooku';f.src='https://www.facebook.com/plugins/page.php?href='+encodeURIComponent('https://www.facebook.com/profile.php?id=100063455501282')+`&tabs=timeline&width=${w}&height=900&small_header=true&hide_cover=true&show_facepile=false&adapt_container_width=true&locale=pl_PL`;f.referrerPolicy='origin';$('fbbox').append(f);$('fbask').hidden=true};
+if(self!==top){$('fbtxt').textContent='Posty na żywo działają w aplikacji na telefonie. Ten podgląd nie może ich wczytać.';$('fbload').hidden=true}
+else{$('fbload').addEventListener('click',()=>{if(!navigator.onLine){$('fbtxt').textContent='Brak internetu. Połącz się z siecią i spróbuj ponownie.';return}store.set('sandacz.fb',1);fbShow()});if(store.get('sandacz.fb',0)&&navigator.onLine)fbShow()}
+
 /* ---------- puchar ---------- */
-const Y={2026:{i:'Zapowiedziane na sobotę 24 października 2026, na wszystkich wodach stowarzyszenia w Małej Wsi. Wpisowe 150 zł. Nagrody dla miejsc 1–6 oraz za największego sandacza, szczupaka i okonia.',s:[['7:00–7:45','Zbiórka i oficjalne otwarcie'],['8:00–13:00','Łowienie, zgłoszenia ryb do sędziego telefonem'],['od 13:00','Podliczenie wyników i wspólny poczęstunek'],['14:00–15:00','Wręczenie nagród']]},
+const Y={2026:{i:'Sobota 24 października 2026, 50 zawodników, wpisowe 150 zł. Nikt nie złowił sandacza. Brały szczupaki, okonie i dwie ponadmetrowe tołpygi. Nagrody dla miejsc 1–6 oraz za największego sandacza, szczupaka i okonia.',s:[['7:00–7:45','Zbiórka i oficjalne otwarcie'],['8:00–13:00','Łowienie, zgłoszenia ryb do sędziego telefonem'],['od 13:00','Podliczenie wyników i wspólny poczęstunek'],['14:00–15:00','Wręczenie nagród']]},
 2024:{i:'Sobota 26 października 2024, stawy w gminie Mała Wieś. Wpisowe 80 zł. Nagrody dla najlepszej szóstki, za najdłuższego sandacza, szczupaka, bolenia i okonia oraz za najwięcej gatunków.',s:[['7:00–7:15','Zbiórka przy stawie nr 2, obok drugiej altanki'],['7:20–7:40','Otwarcie i odczytanie regulaminu'],['8:00–13:00','Łowienie w jednej turze'],['13:00–13:15','Praca komisji sędziowskiej, potem posiłek'],['13:45–14:15','Wyniki i nagrody']]}};
 const year=y=>{$('yinfo').textContent=Y[y].i;$('sched').innerHTML=Y[y].s.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('');for(const b of $('years').children)b.setAttribute('aria-pressed',b.dataset.y===y)};
 $('years').addEventListener('click',e=>{const b=e.target.closest('button');if(b)year(b.dataset.y)});year('2026');

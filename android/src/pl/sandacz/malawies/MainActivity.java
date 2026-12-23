@@ -13,7 +13,7 @@ import android.webkit.WebViewClient;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 
-/** Wyświetla stronę zapisaną w pliku APK. Aplikacja nie ma dostępu do internetu. */
+/** Wyświetla stronę zapisaną w pliku APK. Internet służy tylko do wczytania postów z Facebooka na życzenie. */
 public class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
     private WebView web;
@@ -83,6 +83,7 @@ public class MainActivity extends Activity {
         public boolean shouldOverrideUrlLoading(WebView view, String url) {
             Uri u = Uri.parse(url);
             if (HOST.equals(u.getHost())) return false;
+            if (url.startsWith("https://www.facebook.com/plugins/")) return false;
             if ("https".equals(u.getScheme())) {
                 try {
                     startActivity(new Intent(Intent.ACTION_VIEW, u));
