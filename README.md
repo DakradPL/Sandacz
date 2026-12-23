@@ -16,6 +16,7 @@ Folder `android` zawiera małą aplikację, która wyświetla tę stronę z plik
 
 - Dziennik i rekordy gry zapisują się w `localStorage` przeglądarki.
 - Streszczenia aktualności są w tablicy `NEWS`. Najnowsze posty wczytuje oficjalna wtyczka strony Facebooka, po zgodzie użytkownika.
+- Przynęty i to, jakie ryby na nie biorą, są w obiekcie `B`.
 - Dane o zawodach są w obiekcie `Y`, a opisy, wymiary i wzory wagi ryb w obiekcie `F` w `index.html`.
 - Treści pochodzą z publicznych źródeł podanych w stopce i wymagają zatwierdzenia przez stowarzyszenie.
 

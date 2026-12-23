@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Sandacz Mała Wieś</title>
-<meta name="claude:search" content="Interaktywna aplikacja o Stowarzyszeniu Wędkarskim Sandacz Mała Wieś. Zawiera aktualności, grę w łowienie losowych ryb, sześć rodzajów zawodów z planem Pucharu Sandacza i kalkulatorem punktów, bazę piętnastu ryb z quizem i dziennik połowów z rekordami. Sześć zakładek z dolnym menu, układ na telefon, zdjęcia stawów w tle, kolory wody i złota. Aplikacja wędkarska, strona klubu, fishing game.">
+<meta name="claude:search" content="Interaktywna aplikacja o Stowarzyszeniu Wędkarskim Sandacz Mała Wieś. Zawiera aktualności, grę w łowienie losowych ryb z wyborem przynęty, sześć rodzajów zawodów z planem Pucharu Sandacza i kalkulatorem punktów, bazę piętnastu ryb z quizem i dziennik połowów z rekordami. Sześć zakładek z dolnym menu, układ na telefon, zdjęcia stawów w tle, kolory wody i złota. Aplikacja wędkarska, strona klubu, fishing game.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
 @font-face{font-family:"Source Sans 3";font-weight:400;font-display:swap;src:url(czcionki/source-sans-3-latin-400-normal.woff2) format("woff2");unicode-range:U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
@@ -58,7 +58,9 @@ img{max-width:100%;height:auto;display:block}.big{width:min(100%,380px);justify-
 .play output{font-size:19px;font-weight:600;min-height:2.9em;display:flex;align-items:end;line-height:1.35}
 .meter{height:16px;border-radius:8px;background:linear-gradient(90deg,#6b8f98 0 12%,#7fc79a 12% 72%,#ff8264 72%);position:relative}
 .meter i{position:absolute;top:-5px;width:6px;height:26px;margin-left:-3px;background:#fff;border-radius:3px;box-shadow:0 0 0 2px #06222b}
-#score{white-space:nowrap;font-size:16px}#act{width:100%;-webkit-touch-callout:none;min-height:54px;font-size:19px;touch-action:none;user-select:none;-webkit-user-select:none;background:#c93a1e;color:#fff;border-color:#c93a1e}
+#score{white-space:nowrap;font-size:16px}#bait{display:flex;align-items:center;gap:10px;width:100%;background:#06222bb3;padding:4px 14px;text-align:left}#bait svg,#blist svg{flex:none;width:44px;height:30px}#bait span{flex:1}
+#blist button{display:flex;align-items:center;gap:14px;width:100%;margin-top:8px;padding:10px 12px;border-color:var(--line);text-align:left;font-weight:400;line-height:1.35}#blist b{display:block;font-size:18px}#blist button[aria-pressed=true]{border-color:var(--ink)}#blist svg{width:52px;height:36px;background:#3f7488;border-radius:6px}
+#act{width:100%;-webkit-touch-callout:none;min-height:54px;font-size:19px;touch-action:none;user-select:none;-webkit-user-select:none;background:#c93a1e;color:#fff;border-color:#c93a1e}
 #act.now{background:#fff;color:#8f230d;border-color:#fff}
 
 #puchar{background:var(--gold)}
@@ -121,15 +123,16 @@ footer{border-top:1px solid var(--line);padding-top:18px;display:grid;gap:10px;f
 <path id="rod" d="" fill="none" stroke="#3a2417" stroke-width="4" stroke-linecap="round"/>
 <path id="line" d="" fill="none" stroke="#fff" stroke-width="1.6" opacity=".85"/>
 <g id="gfish"><path transform="scale(.74)" d="M6 0C-8-16-34-30-66-34L-84-56C-100-60-116-50-128-31-156-24-184-14-204-7-216-14-232-34-252-40-242-16-242 16-252 40-232 34-216 14-204 7-190 12-176 17-160 21L-170 42C-156 42-142 34-134 27-122 30-112 31-104 31L-108 52C-94 50-82 42-76 31-40 28-10 16 6 0Z" fill="#041a22" opacity=".66"/></g>
-<g id="lure"><path d="M-13 0C-6-8 8-8 13 0 8 8-6 8-13 0Z" fill="#e5482d"/><path d="M-13 0l-11-7v14z" fill="#f6c65b"/><circle cx="7" cy="-1" r="2.4" fill="#fff"/></g>
+<g id="lure"></g>
 <g id="splash" fill="none" stroke="#fff" stroke-width="3" opacity="0"><ellipse rx="26" ry="6"/><ellipse rx="46" ry="10" opacity=".5"/></g>
 <!-- trzciny -->
 <g id="reeds"></g>
 </svg>
 <div class="title"><img src="logo.webp" width="770" height="770" alt="Logo Stowarzyszenia Wędkarskiego Sandacz Mała Wieś"><div><h1>Stowarzyszenie Wędkarskie Sandacz Mała Wieś</h1></div></div>
 <div class="play">
-<output id="msg" aria-live="polite">Masz pięć rzutów. Co dziś weźmie?</output>
+<output id="msg" aria-live="polite">Wybierz przynętę i zarzuć. Masz pięć rzutów.</output>
 <div id="mbox" hidden><div class="meter"><i id="needle"></i></div></div>
+<div id="bbox"><button id="bait" type="button" aria-haspopup="dialog"></button></div>
 <div><button id="act" type="button">Zarzuć wędkę</button></div><div id="score"></div>
 </div>
 </header>
@@ -239,6 +242,7 @@ footer{border-top:1px solid var(--line);padding-top:18px;display:grid;gap:10px;f
 <p>Zdjęcia stawów: VVerka5, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pl">CC BY-SA 4.0</a>, 2018, zmniejszone i przycięte (<a href="https://commons.wikimedia.org/wiki/File:Budynek_i_stawy_(po_N_stronie_szosy)_dawnej_cukrowni_w_Ma%C5%82ej_Wsi_(powiat_p%C5%82ocki)_w_2018_r._04.jpg">Połów</a>, <a href="https://commons.wikimedia.org/wiki/File:Budynek_i_stawy_(po_N_stronie_szosy)_dawnej_cukrowni_w_Ma%C5%82ej_Wsi_(powiat_p%C5%82ocki)_w_2018_r._10.jpg">Zawody</a>, <a href="https://commons.wikimedia.org/wiki/File:Stawy_(po_N_stronie_szosy)_dawnej_cukrowni_w_Ma%C5%82ej_Wsi_(powiat_p%C5%82ocki)_w_2018_r._02.jpg">Ryby</a>, <a href="https://commons.wikimedia.org/wiki/File:Stawy_(po_N_stronie_szosy)_dawnej_cukrowni_w_Ma%C5%82ej_Wsi_(powiat_p%C5%82ocki)_w_2018_r._01.jpg">Dziennik</a>). Zdjęcie lotnicze: ortofotomapa z <a href="https://www.geoportal.gov.pl/pl/dane/ortofotomapa-orto/">Geoportalu</a>, GUGiK.</p></footer>
 </div></section>
 </main>
+<dialog id="baits" aria-labelledby="bh"><h2 id="bh">Wybierz przynętę</h2><div id="blist"></div></dialog>
 <dialog id="sheet" aria-labelledby="sname"><svg id="sfish" viewBox="-22 -102 344 187" aria-hidden="true"></svg><h2 id="sname"></h2><div id="sbody"></div><button class="go" type="button" id="sclose"></button></dialog>
 
 
@@ -335,11 +339,26 @@ const g={s:'idle',t:0,x:470,y:400,fx:560,fy:470,casts:5,sum:0,best:store.get('sa
 const say=t=>$('msg').textContent=t;
 const label=(t,now)=>{$('act').textContent=t;$('act').classList.toggle('now',!!now)};
 const board=()=>$('score').textContent=`Rzuty: ${g.casts}, razem: ${kg(g.sum)}${g.best?`, rekord: ${kg(g.best)}`:''}`;
-const ends=()=>{g.hold=false;$('mbox').hidden=true;g.s=g.casts?'idle':'over';
+const ends=()=>{g.hold=false;$('mbox').hidden=true;$('bbox').hidden=false;g.s=g.casts?'idle':'over';
  if(!g.casts){if(g.sum>g.best){g.best=g.sum;store.set('sandacz.bestkg',g.best)}label('Zagraj od nowa')}else label('Zarzuć ponownie');g.lock=performance.now()+500;board()};
+/* przynęty: gatunek i waga losowania; większa liczba oznacza częstsze brania */
+const B={
+robak:{n:'Czerwony robak',f:{plotka:3,okon:3,ukleja:2,wzdrega:2,lin:2,wegorz:2,jaz:1,jesiotr:1,sum:.5},d:'<path d="M-13 3C-9-8-4-8-1 0S8 9 13-3" fill="none" stroke="#b8453a" stroke-width="5" stroke-linecap="round"/><path d="M-4-5l3 5" stroke="#e59a8c" stroke-width="5"/>'},
+kukurydza:{n:'Kukurydza',f:{karp:4,lin:2,amur:2,plotka:2,wzdrega:1,jaz:1},d:'<path d="M-13-1q0-7 7-7t6 8-6 7-7-8z" fill="#f4c430"/><path d="M0 0q0-8 7-8t6 8-6 8-7-8z" fill="#ffd84d"/><path d="M-10-3q2-3 5-2M4-4q2-2 5-1" stroke="#fff6c4" stroke-width="2" fill="none"/>'},
+ciasto:{n:'Ciasto wędkarskie',f:{ukleja:3,plotka:3,wzdrega:2,klen:2,karp:2,amur:1},d:'<path d="M-10 1C-10-8-3-11 3-9S12-2 10 4 2 11-4 9-10 6-10 1Z" fill="#ead9a8"/><path d="M-5-4q4-3 7-1" stroke="#fffbe8" stroke-width="2.4" fill="none"/>'},
+kulka:{n:'Kulka proteinowa',f:{karp:5,amur:2,jesiotr:2},d:'<circle r="10" fill="#a8482a"/><circle cx="-3" cy="-3" r="3" fill="#dd8a66"/>'},
+guma:{n:'Gumowa rybka',f:{sandacz:4,okon:3,szczupak:2,sum:1},d:'<path d="M-9 0C-4-8 8-8 14 0 8 7-4 7-9 0Z" fill="#7fd0a0"/><path d="M-8 0l-7-8q-2 8 0 16z" fill="#4aa57a"/><circle cx="9" cy="-1" r="5" fill="#8a969c"/><circle cx="10" cy="-2" r="1.6" fill="#fff"/>'},
+wobler:{n:'Wobler',f:{szczupak:4,bolen:3,klen:2,sandacz:2,okon:2,jaz:1},d:'<path d="M-13 0C-6-8 8-8 13 0 8 8-6 8-13 0Z" fill="#e5482d"/><path d="M-13 0l-11-7v14z" fill="#f6c65b"/><circle cx="7" cy="-1" r="2.4" fill="#fff"/>'}};
+let bait=store.get('sandacz.przyneta','robak');if(!B[bait])bait='robak';
+const bicon=k=>`<svg viewBox="-26 -18 52 36" aria-hidden="true">${B[k].d}</svg>`;
+const setBait=()=>{$('lure').innerHTML=B[bait].d;$('bait').innerHTML=`${bicon(bait)}<span>${B[bait].n}</span>Zmień`;$('bait').setAttribute('aria-label',`Przynęta: ${B[bait].n}. Zmień`);
+ $('blist').innerHTML=Object.keys(B).map(k=>`<button type="button" data-b="${k}" aria-pressed="${k===bait}">${bicon(k)}<span><b>${B[k].n}</b>${Object.entries(B[k].f).sort((x,y)=>y[1]-x[1]).map(([f])=>F[f].n.toLowerCase()).join(', ')}</span></button>`).join('')};
+setBait();
+$('bait').addEventListener('click',()=>$('baits').showModal());
+$('baits').addEventListener('click',e=>{const b=e.target.closest('button');if(b){bait=b.dataset.b;store.set('sandacz.przyneta',bait);setBait()}if(b||e.target===$('baits'))$('baits').close()});
 const press=()=>{if(performance.now()<(g.lock||0))return;
  if(g.s==='over'){g.casts=5;g.sum=0;g.s='idle'}
- if(g.s==='idle'){g.casts--;g.s='cast';g.t=0;g.len=0;label('Czekaj na branie');say('Przynęta leci nad staw.');board()}
+ if(g.s==='idle'){g.casts--;g.s='cast';g.t=0;g.len=0;label('Czekaj na branie');$('bbox').hidden=true;say('Przynęta leci nad staw.');board()}
  else if(g.s==='wait'){say('Za wcześnie. Poczekaj, aż poczujesz branie.');g.wait+=.8}
  else if(g.s==='bite'){g.s='fight';g.t=0;g.ten=38;g.dist=100;g.slack=0;g.hold=true;roll();$('mbox').hidden=false;label('Przytrzymaj i zwijaj');say('Siedzi! Trzymaj wskaźnik na zielonym polu. Puść, gdy żyłka się napina.')}
  else if(g.s==='fight')g.hold=true};
@@ -351,12 +370,12 @@ act.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDef
 act.addEventListener('keyup',()=>g.hold=false);
 act.addEventListener('click',e=>{if(e.detail===0&&!e.pointerType){press()}});
 /* losowa ryba: długość bliżej dolnej granicy, waga ze wzoru a*L^b z odchyłką 8% */
-const roll=()=>{const o=keys.filter(k=>k!==g.k);let n=Math.random()*o.reduce((x,k)=>x+F[k].p,0);g.k=o.find(k=>(n-=F[k].p)<0)||o[0];const{len:[lo,hi],w:[a,b]}=F[g.k];g.len=Math.round(lo+Math.random()**1.5*(hi-lo));g.kg=Math.max(.005,Math.round(a*g.len**b*(.92+Math.random()*.16))/1000)};
+const roll=()=>{const t=B[bait].f,o=Object.keys(t).filter(k=>k!==g.k);let n=Math.random()*o.reduce((x,k)=>x+t[k],0);g.k=o.find(k=>(n-=t[k])<0)||o[0];const{len:[lo,hi],w:[a,b]}=F[g.k];g.len=Math.round(lo+Math.random()**1.5*(hi-lo));g.kg=Math.max(.005,Math.round(a*g.len**b*(.92+Math.random()*.16))/1000)};
 const landed=()=>{const f=F[g.k],all=store.get('sandacz.gra',{}),old=all[g.k],rec=!old||g.kg>old.kg;all[g.k]={len:Math.max(g.len,old?.len||0),kg:Math.max(g.kg,old?.kg||0),n:(old?.n||0)+1};store.set('sandacz.gra',all);records();
  sheet(g.k,`<p class="big2"><span><b>${kg(g.kg)}</b>waga</span><span><b>${g.len} cm</b>długość</span></p><p>${!old?`Nowy gatunek w grze: ${Object.keys(all).length} z ${keys.length}.`:rec?'Najcięższa ryba tego gatunku w grze!':`Rekord gatunku w grze: ${kg(old.kg)}.`}</p>`,g.casts?'Łów dalej':'Zakończ rundę')};
 const lost=t=>{say(t);ends()};
 const step=dt=>{g.t+=dt;const T=g.t;
- if(g.s==='cast'){const k=Math.min(T/.8,1);g.x=TIP[0]+(440-TIP[0])*k;g.y=TIP[1]+(334-TIP[1])*k-Math.sin(k*Math.PI)*90;if(k===1){g.s='wait';g.t=0;g.wait=1.6+Math.random()*2.6;g.sp=1;say('Prowadź przynętę spokojnie. Gdy przycisk zmieni kolor, zacinaj.')}}
+ if(g.s==='cast'){const k=Math.min(T/.8,1);g.x=TIP[0]+(440-TIP[0])*k;g.y=TIP[1]+(334-TIP[1])*k-Math.sin(k*Math.PI)*90;if(k===1){g.s='wait';g.t=0;g.wait=1.6+Math.random()*2.6;g.sp=1;say('Przynęta jest w wodzie. Gdy przycisk zmieni kolor, zacinaj.')}}
  else if(g.s==='wait'){g.y=Math.min(334+T*70,412+Math.sin(T*3)*6);g.x=440+Math.min(T*12,30);if(T>g.wait){g.s='bite';g.t=0;label('Zatnij!',true);try{navigator.vibrate?.(120)}catch{}say('Branie!')}}
  else if(g.s==='bite'){g.y=414+Math.sin(T*40)*5;if(T>1.3)lost('Ryba wypluła przynętę. Następnym razem zatnij szybciej.')}
  else if(g.s==='fight'){g.pull=Math.sin(T*1.7)+Math.sin(T*2.9+1);const w=Math.min(1.7,.5+Math.cbrt(g.kg)*.45);
@@ -382,7 +401,7 @@ board();show(0);requestAnimationFrame(loop);
 
 /* ---------- widoki ---------- */
 const views=['aktualnosci','polow','puchar','ryby','dziennik','stowarzyszenie'];
-const route=()=>{if($('sheet').open)$('sheet').close();const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'aktualnosci';g.hold=false;for(const x of views)$(x).hidden=x!==v;for(const a of document.querySelectorAll('nav a'))a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');scrollTo(0,0)};
+const route=()=>{for(const d of['sheet','baits'])if($(d).open)$(d).close();const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'aktualnosci';g.hold=false;for(const x of views)$(x).hidden=x!==v;for(const a of document.querySelectorAll('nav a'))a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');scrollTo(0,0)};
 addEventListener('hashchange',route);route();
 /* instalacja na telefonie działa po umieszczeniu na własnym adresie https */
 if(self===top&&location.hostname!=='appassets.androidplatform.net'&&isSecureContext&&location.protocol!=='file:'&&'serviceWorker'in navigator){for(const[rel,href]of[['manifest','manifest.webmanifest'],['apple-touch-icon','icon-180.png']]){const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)}navigator.serviceWorker.register('sw.js').catch(()=>{})}
