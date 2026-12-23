@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Sandacz Mała Wieś</title>
-<meta name="claude:search" content="Interaktywna aplikacja o Stowarzyszeniu Wędkarskim Sandacz Mała Wieś. Zawiera grę w łowienie sandacza, plan zawodów o Puchar Sandacza z kalkulatorem punktów, atlas siedmiu ryb z quizem i dziennik połowów. Pięć zakładek z dolnym menu, układ na telefon, zdjęcia stawów w tle, kolory wody i złota. Aplikacja wędkarska, strona klubu, fishing game.">
+<meta name="claude:search" content="Interaktywna aplikacja o Stowarzyszeniu Wędkarskim Sandacz Mała Wieś. Zawiera grę w łowienie losowych ryb, plan zawodów o Puchar Sandacza z kalkulatorem punktów, bazę piętnastu ryb z quizem i dziennik połowów z rekordami. Pięć zakładek z dolnym menu, układ na telefon, zdjęcia stawów w tle, kolory wody i złota. Aplikacja wędkarska, strona klubu, fishing game.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
 @font-face{font-family:"Source Sans 3";font-weight:400;font-display:swap;src:url(czcionki/source-sans-3-latin-400-normal.woff2) format("woff2");unicode-range:U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
@@ -68,7 +68,12 @@ img{max-width:100%;height:auto;display:block}.big{width:min(100%,380px);justify-
 .pts{font:700 clamp(52px,8vw,88px)/1 "Zilla Slab",serif;font-variant-numeric:tabular-nums}
 #ruler{width:100%;height:auto;display:block}
 
-#fishbig{width:100%;height:auto;display:block}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.tiles button{padding:8px 6px 10px;border:1px solid var(--line);font-size:16px;line-height:1.2}.tiles svg{display:block;width:100%;height:auto}
+dialog{width:min(100% - 24px,440px);max-height:calc(100dvh - 24px);overflow:auto;border:1px solid var(--line);border-radius:12px;padding:16px 20px 20px;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#041a22b3}dialog svg{display:block;width:100%;max-height:34vh}dialog h2{margin:4px 0 14px}dialog .go{width:100%;margin-top:18px}
+#sbody{display:grid;gap:12px}.big2{display:flex;flex-wrap:wrap;gap:8px 32px}.big2 b{display:block;font:700 38px/1.1 "Zilla Slab",serif}
+#qfish{width:100%;height:auto}
 .facts{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0}.facts dt{font-weight:700}.facts dd{margin:0}
 .quiz{border-top:2px solid var(--ink);padding-top:28px}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -78,8 +83,8 @@ img{max-width:100%;height:auto;display:block}.big{width:min(100%,380px);justify-
 #dziennik ::placeholder{color:var(--soft)}
 #dziennik :focus-visible{outline-color:#f6c65b}
 form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}form .w{grid-column:1/-1}
-.log{list-style:none;margin:0;padding:0}.log li{display:grid;grid-template-columns:86px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid #ffffff55;overflow-wrap:anywhere}
-.log strong{font:700 25px/1 "Zilla Slab",serif}
+.log{list-style:none;margin:0;padding:0}.log li{display:grid;grid-template-columns:96px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid #ffffff55;overflow-wrap:anywhere}
+.pane:not(.two){display:grid;gap:28px}#dziennik button[aria-pressed=true]{background:#fff;color:#0f4553;border-color:#fff}.log span small{display:block;font-size:15px;color:#d3e2e3}.log strong small{display:block;font:600 16px/1.3 "Source Sans 3",sans-serif}.log strong{font:700 25px/1 "Zilla Slab",serif}
 .sum{display:flex;flex-wrap:wrap;gap:8px 36px}.sum b{display:block;font:700 40px/1 "Zilla Slab",serif}
 
 .aims{margin:0;padding:0;list-style:none}.aims li{padding:11px 0;border-top:1px solid var(--line)}
@@ -92,7 +97,7 @@ footer{border-top:1px solid var(--line);padding-top:18px;display:grid;gap:10px;f
 </style>
 </head>
 <body>
-<nav aria-label="Menu"><a href="#polow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21 15 3M15 3c4 3 5 7 5 11M20 14v2a2.5 2.5 0 1 1-4 0"/></svg>Połów</a><a href="#puchar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H3c0 3 1 5 4 5M17 6h4c0 3-1 5-4 5M12 14v4M8 21h8"/></svg>Puchar</a><a href="#ryby"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c3-5 9-6 14-1l4-3v8l-4-3c-5 5-11 4-14-1zM7.5 11.2v.1"/></svg>Ryby</a><a href="#dziennik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8 3v18M11 8h5M11 12h5"/></svg>Dziennik</a><a href="#stowarzyszenie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 4.500a3.500 3.500 0 0 1 0 6.300M18 14.500c2.200.8 3.500 2.700 3.500 5.500"/></svg>O nas</a></nav>
+<nav aria-label="Menu"><a href="#polow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21 15 3M15 3c4 3 5 7 5 11M20 14v2a2.5 2.5 0 1 1-4 0"/></svg>Połów</a><a href="#puchar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H3c0 3 1 5 4 5M17 6h4c0 3-1 5-4 5M12 14v4M8 21h8"/></svg>Zawody</a><a href="#ryby"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c3-5 9-6 14-1l4-3v8l-4-3c-5 5-11 4-14-1zM7.5 11.2v.1"/></svg>Ryby</a><a href="#dziennik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8 3v18M11 8h5M11 12h5"/></svg>Dziennik</a><a href="#stowarzyszenie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 4.500a3.500 3.500 0 0 1 0 6.300M18 14.500c2.200.8 3.500 2.700 3.500 5.500"/></svg>O nas</a></nav>
 
 <header id="polow">
 <svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -108,7 +113,7 @@ footer{border-top:1px solid var(--line);padding-top:18px;display:grid;gap:10px;f
 <g><path d="M750 322v-46h34v46h-13v-30h-6v30z" fill="#2b3b44"/><path d="M744 280c-2-34 6-52 24-52s26 20 24 52z" fill="#7d8b45"/><path d="M770 228c16 2 24 22 22 52h-18z" fill="#626f33"/><circle cx="766" cy="214" r="14" fill="#e3ab84"/><path d="M750 211c2-17 28-19 31-1zM738 211h16v4h-17z" fill="#8f2a16"/><path d="M764 244 730 260" stroke="#626f33" stroke-width="11" stroke-linecap="round"/><circle cx="729" cy="260" r="6" fill="#e3ab84"/></g>
 <path id="rod" d="" fill="none" stroke="#3a2417" stroke-width="4" stroke-linecap="round"/>
 <path id="line" d="" fill="none" stroke="#fff" stroke-width="1.6" opacity=".85"/>
-<g id="gfish"></g>
+<g id="gfish"><path d="M6 0C-20-34-70-44-122-36S-196-12-206-6L-244-34C-238-14-238 14-244 34L-206 6C-190 14-160 34-112 36S-22 30 6 0Z" fill="#041a22" opacity=".62"/></g>
 <g id="lure"><path d="M-13 0C-6-8 8-8 13 0 8 8-6 8-13 0Z" fill="#e5482d"/><path d="M-13 0l-11-7v14z" fill="#f6c65b"/><circle cx="7" cy="-1" r="2.4" fill="#fff"/></g>
 <g id="splash" fill="none" stroke="#fff" stroke-width="3" opacity="0"><ellipse rx="26" ry="6"/><ellipse rx="46" ry="10" opacity=".5"/></g>
 <!-- trzciny -->
@@ -116,7 +121,7 @@ footer{border-top:1px solid var(--line);padding-top:18px;display:grid;gap:10px;f
 </svg>
 <div class="title"><img src="logo.webp" width="770" height="770" alt="Logo Stowarzyszenia Wędkarskiego Sandacz Mała Wieś"><div><h1>Stowarzyszenie Wędkarskie Sandacz Mała Wieś</h1></div></div>
 <div class="play">
-<output id="msg" aria-live="polite">Masz pięć rzutów. Sandacz już czeka przy dnie.</output>
+<output id="msg" aria-live="polite">Masz pięć rzutów. Co dziś weźmie?</output>
 <div id="mbox" hidden><div class="meter"><i id="needle"></i></div></div>
 <div><button id="act" type="button">Zarzuć wędkę</button></div><div id="score"></div>
 </div>
@@ -139,28 +144,34 @@ footer{border-top:1px solid var(--line);padding-top:18px;display:grid;gap:10px;f
 </div>
 </div></div></section>
 
-<section class="band" id="ryby"><h2 class="hd" style="--f:url(zdjecia/brzeg.jpg)">Siedem ryb, które liczą się w zawodach</h2><div class="in">
-<div class="row" id="chips"></div>
-<div class="two" style="align-items:center"><svg id="fishbig" viewBox="-22 -102 344 187" role="img"></svg><div><h3 id="fname"></h3><dl class="facts" id="ffacts"></dl></div></div>
+<section class="band" id="ryby"><h2 class="hd" style="--f:url(zdjecia/brzeg.jpg)">Baza ryb</h2><div class="in">
+<div class="tiles" id="tiles"></div>
 <div class="quiz two" style="align-items:center">
 <div><h3>Co to za ryba?</h3><p id="qtext"></p><svg id="qfish" viewBox="-22 -102 344 187" role="img" aria-label="Ryba do rozpoznania"></svg></div>
 <div><div class="opts" id="opts"></div><p id="qmsg" aria-live="polite"></p><div class="row"><button type="button" id="qnext" hidden>Następna ryba</button></div></div>
 </div></div></section>
 
 <section class="band" id="dziennik"><h2 class="hd" style="--f:url(zdjecia/staw.jpg)">Dziennik połowów</h2><div class="in">
-<p>Wpisy zostają tylko w tej przeglądarce, na tym urządzeniu.</p>
+<div class="row" id="jt"><button type="button" data-t="jl" aria-pressed="true">Połowy</button><button type="button" data-t="jr" aria-pressed="false">Moje rekordy</button></div>
+<div id="jl" class="pane">
+<p>Wpisy zostają tylko na tym urządzeniu.</p>
 <div class="sum" id="sum"></div>
 <div class="two">
 <form id="form">
-<label for="sp">Gatunek<select id="sp"><option>Sandacz</option><option>Szczupak</option><option>Sum</option><option>Boleń</option><option>Okoń</option><option>Jaź</option><option>Kleń</option><option>Karp</option><option>Lin</option><option>Leszcz</option><option>Karaś</option><option>Amur</option><option>Inny</option></select></label>
+<label for="sp">Gatunek<select id="sp"><option>Sandacz</option><option>Szczupak</option><option>Sum</option><option>Boleń</option><option>Okoń</option><option>Jaź</option><option>Kleń</option><option>Karp</option><option>Płotka</option><option>Jesiotr</option><option>Ukleja</option><option>Węgorz</option><option>Lin</option><option>Amur</option><option>Wzdręga</option><option>Leszcz</option><option>Karaś</option><option>Inny</option></select></label>
 <label for="len">Długość (cm)<input id="len" type="number" inputmode="decimal" min="1" max="300" step="0.5" required></label>
+<label for="kg">Waga (kg)<input id="kg" type="number" inputmode="decimal" min="0.001" max="300" step="any" placeholder="opcjonalnie"></label>
 <label for="day">Data<input id="day" type="date" required></label>
-<label for="spot">Miejsce<input id="spot" maxlength="60" placeholder="np. staw nr 2"></label>
+<label class="w" for="spot">Miejsce<input id="spot" maxlength="60" placeholder="np. staw nr 2"></label>
 <label class="w" for="note">Notatka<input id="note" maxlength="160" placeholder="przynęta, pogoda, pora"></label>
 <div class="w row"><button class="go" id="save">Zapisz połów</button><button type="button" id="copy">Kopiuj dziennik</button></div>
 <p class="w" id="fmsg" aria-live="polite"></p>
 </form>
 <div><ol class="log" id="log"></ol><div><button type="button" id="undo" hidden>Cofnij usunięcie</button></div></div>
+</div></div>
+<div id="jr" class="pane two" hidden>
+<div><h3>Nad wodą</h3><p>Największa ryba każdego gatunku z Twojego dziennika.</p><ol class="log" id="rlog"></ol><p id="rnone"></p></div>
+<div><h3>W grze</h3><p>Najlepsze ryby z zakładki Połów.</p><ol class="log" id="glog"></ol></div>
 </div></div></section>
 
 <section class="band" id="stowarzyszenie"><h2 class="hd" style="--f:url(zdjecia/z-lotu.jpg);--at:22% 40%">O stowarzyszeniu</h2><div class="in">
@@ -176,9 +187,10 @@ footer{border-top:1px solid var(--line);padding-top:18px;display:grid;gap:10px;f
 </div>
 <footer><p>Wersja robocza, przygotowana z publicznych źródeł i jeszcze niezatwierdzona przez stowarzyszenie.</p>
 <p>Źródła: <a href="https://rejestr.io/krs/378196/stowarzyszenie-wedkarskie-sandacz-mala-wies">dane z KRS</a>, <a href="https://tp.com.pl/artykul/ruszaja-zapisy-na-zawody-n1831001">Tygodnik Płocki o zawodach 2026</a>, <a href="https://infoplocktv.pl/2024/10/08/taaaaaaaka-ryba-czyli-zawody-spinningowe-puchar-sandacza-w-malej-wsi/">infoPłockTV o zawodach 2024</a>, <a href="https://infoplocktv.pl/2024/10/28/taaaaaaka-ryba-czyli-zawody-o-puchar-sandacza-zdjecia/">zdjęcia z 2024</a>.</p>
-<p>Zdjęcia stawów: VVerka5, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pl">CC BY-SA 4.0</a>, 2018, zmniejszone i przycięte (<a href="https://commons.wikimedia.org/wiki/File:Budynek_i_stawy_(po_N_stronie_szosy)_dawnej_cukrowni_w_Ma%C5%82ej_Wsi_(powiat_p%C5%82ocki)_w_2018_r._04.jpg">Połów</a>, <a href="https://commons.wikimedia.org/wiki/File:Budynek_i_stawy_(po_N_stronie_szosy)_dawnej_cukrowni_w_Ma%C5%82ej_Wsi_(powiat_p%C5%82ocki)_w_2018_r._10.jpg">Puchar</a>, <a href="https://commons.wikimedia.org/wiki/File:Stawy_(po_N_stronie_szosy)_dawnej_cukrowni_w_Ma%C5%82ej_Wsi_(powiat_p%C5%82ocki)_w_2018_r._02.jpg">Ryby</a>, <a href="https://commons.wikimedia.org/wiki/File:Stawy_(po_N_stronie_szosy)_dawnej_cukrowni_w_Ma%C5%82ej_Wsi_(powiat_p%C5%82ocki)_w_2018_r._01.jpg">Dziennik</a>). Zdjęcie lotnicze: ortofotomapa z <a href="https://www.geoportal.gov.pl/pl/dane/ortofotomapa-orto/">Geoportalu</a>, GUGiK.</p></footer>
+<p>Zdjęcia stawów: VVerka5, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pl">CC BY-SA 4.0</a>, 2018, zmniejszone i przycięte (<a href="https://commons.wikimedia.org/wiki/File:Budynek_i_stawy_(po_N_stronie_szosy)_dawnej_cukrowni_w_Ma%C5%82ej_Wsi_(powiat_p%C5%82ocki)_w_2018_r._04.jpg">Połów</a>, <a href="https://commons.wikimedia.org/wiki/File:Budynek_i_stawy_(po_N_stronie_szosy)_dawnej_cukrowni_w_Ma%C5%82ej_Wsi_(powiat_p%C5%82ocki)_w_2018_r._10.jpg">Zawody</a>, <a href="https://commons.wikimedia.org/wiki/File:Stawy_(po_N_stronie_szosy)_dawnej_cukrowni_w_Ma%C5%82ej_Wsi_(powiat_p%C5%82ocki)_w_2018_r._02.jpg">Ryby</a>, <a href="https://commons.wikimedia.org/wiki/File:Stawy_(po_N_stronie_szosy)_dawnej_cukrowni_w_Ma%C5%82ej_Wsi_(powiat_p%C5%82ocki)_w_2018_r._01.jpg">Dziennik</a>). Zdjęcie lotnicze: ortofotomapa z <a href="https://www.geoportal.gov.pl/pl/dane/ortofotomapa-orto/">Geoportalu</a>, GUGiK.</p></footer>
 </div></section>
 </main>
+<dialog id="sheet" aria-labelledby="sname"><svg id="sfish" viewBox="-22 -102 344 187" aria-hidden="true"></svg><h2 id="sname"></h2><div id="sbody"></div><button class="go" type="button" id="sclose"></button></dialog>
 
 
 <script>
@@ -191,22 +203,46 @@ const points=cm=>cm<45?0:3000+(cm-45)*300;
 
 /* ---------- rysunki ryb: pysk w x=0, ogon w x=300 ---------- */
 const F={
-sandacz:{n:'Sandacz',l:'Sander lucioperca',d:44,top:'#6f7a4a',mid:'#b9b57a',bel:'#f4efd9',fin:'#a99a5e',pat:'bars',dors:'two',eye:'#e9e3c0',
+sandacz:{p:3,len:[30,90],w:[0.0075,3.08],n:'Sandacz',l:'Sander lucioperca',d:44,top:'#6f7a4a',mid:'#b9b57a',bel:'#f4efd9',fin:'#a99a5e',pat:'bars',dors:'two',eye:'#e9e3c0',
  look:'Smukły, z dwiema płetwami grzbietowymi i ciemnymi smugami na bokach.',food:'Drapieżnik, poluje głównie na małe ryby.',fact:'Oczy odbijają światło, dlatego dobrze widzi w mętnej wodzie i po zmroku.',q:'Mam szkliste oczy, które odbijają światło, i kły w pysku.'},
-szczupak:{n:'Szczupak',l:'Esox lucius',d:36,top:'#4d6b3a',mid:'#8fa257',bel:'#f3efcf',fin:'#b8763d',pat:'spots',dors:'back',eye:'#f2c744',
+szczupak:{p:2,len:[35,110],w:[0.0048,3.1],n:'Szczupak',l:'Esox lucius',d:36,top:'#4d6b3a',mid:'#8fa257',bel:'#f3efcf',fin:'#b8763d',pat:'spots',dors:'back',eye:'#f2c744',
  look:'Wydłużony, z płaskim pyskiem i jedną płetwą grzbietową tuż przy ogonie.',food:'Drapieżnik, atakuje z zasadzki wśród roślin.',fact:'Płetwy osadzone daleko z tyłu dają mu gwałtowny zryw do ataku.',q:'Mam pysk jak kaczy dziób, a płetwę grzbietową tuż przy ogonie.'},
-sum:{n:'Sum',l:'Silurus glanis',d:44,top:'#3d4546',mid:'#6f766d',bel:'#d9d6c3',fin:'#4a5150',pat:'marble',dors:'tiny',eye:'#d8cf9a',
+sum:{p:1,len:[50,180],w:[0.0068,3],n:'Sum',l:'Silurus glanis',d:44,top:'#3d4546',mid:'#6f766d',bel:'#d9d6c3',fin:'#4a5150',pat:'marble',dors:'tiny',eye:'#d8cf9a',
  look:'Wielka głowa, wąsy, ciało bez łusek i bardzo długa płetwa odbytowa.',food:'Drapieżnik, żeruje głównie nocą.',fact:'To jedna z największych ryb słodkowodnych Europy.',q:'Nie mam łusek, za to noszę długie wąsy.'},
-bolen:{n:'Boleń',l:'Leuciscus aspius',d:46,top:'#5b6f78',mid:'#c3ced0',bel:'#fbfbf5',fin:'#a78078',pat:'',dors:'mid',eye:'#ecdc9a',
+bolen:{p:1,len:[35,80],w:[0.0085,3.02],n:'Boleń',l:'Leuciscus aspius',d:46,top:'#5b6f78',mid:'#c3ced0',bel:'#fbfbf5',fin:'#a78078',pat:'',dors:'mid',eye:'#ecdc9a',
  look:'Srebrzysty, z dużym pyskiem i mocno wciętym ogonem.',food:'Poluje na drobne ryby przy powierzchni.',fact:'Należy do karpiowatych, choć jest wyspecjalizowanym drapieżnikiem.',q:'Należę do karpiowatych, a mimo to ścigam drobnicę przy powierzchni.'},
-okon:{n:'Okoń',l:'Perca fluviatilis',d:62,top:'#4f6a37',mid:'#a7ad55',bel:'#f6f0d2',fin:'#dd4f2a',pat:'stripes',dors:'two',eye:'#f0b93a',
+okon:{p:3,len:[12,45],w:[0.0115,3.06],n:'Okoń',l:'Perca fluviatilis',d:62,top:'#4f6a37',mid:'#a7ad55',bel:'#f6f0d2',fin:'#dd4f2a',pat:'stripes',dors:'two',eye:'#f0b93a',
  look:'Wygrzbiecony, z ciemnymi pręgami i czerwonymi płetwami.',food:'Larwy, skorupiaki i małe ryby.',fact:'Młode okonie trzymają się w stadach i wspólnie polują.',q:'Noszę ciemne pręgi i czerwone płetwy, a pierwsza płetwa grzbietowa kłuje.'},
-jaz:{n:'Jaź',l:'Leuciscus idus',d:60,top:'#57604a',mid:'#c9bd86',bel:'#faf5e2',fin:'#cf5b3c',pat:'',dors:'mid',eye:'#e8b93c',
+jaz:{p:1,len:[22,55],w:[0.0105,3.08],n:'Jaź',l:'Leuciscus idus',d:60,top:'#57604a',mid:'#c9bd86',bel:'#faf5e2',fin:'#cf5b3c',pat:'',dors:'mid',eye:'#e8b93c',
  look:'Dość wysoki grzbiet, mały pysk, drobne łuski i czerwonawe płetwy.',food:'Owady, mięczaki i rośliny, większe także małe ryby.',fact:'Ozdobna złota odmiana jazia, orfa, pływa w stawach ogrodowych.',q:'Moja złota odmiana, orfa, pływa w stawach ogrodowych.'},
-klen:{n:'Kleń',l:'Squalius cephalus',d:50,top:'#5a5a45',mid:'#bcb489',bel:'#f7f2df',fin:'#c9704a',pat:'scales',dors:'mid',eye:'#e2c65e',
- look:'Walcowate ciało, szeroka głowa i duże łuski z ciemną obwódką.',food:'Wszystkożerny: owady, owoce, małe ryby.',fact:'Lubi wodę płynącą. Od jazia odróżnia go wypukły brzeg płetwy odbytowej.',q:'Mam szeroką głowę i duże łuski z ciemną obwódką. Owocem też nie pogardzę.'}};
+klen:{p:1,len:[20,55],w:[0.0105,3.06],n:'Kleń',l:'Squalius cephalus',d:50,top:'#5a5a45',mid:'#bcb489',bel:'#f7f2df',fin:'#c9704a',pat:'scales',dors:'mid',eye:'#e2c65e',
+ look:'Walcowate ciało, szeroka głowa i duże łuski z ciemną obwódką.',food:'Wszystkożerny: owady, owoce, małe ryby.',fact:'Lubi wodę płynącą. Od jazia odróżnia go wypukły brzeg płetwy odbytowej.',q:'Mam szeroką głowę i duże łuski z ciemną obwódką. Owocem też nie pogardzę.'},
+karp:{p:3,len:[30,90],w:[.0185,3],n:'Karp',l:'Cyprinus carpio',d:62,top:'#6b5426',mid:'#c39a4a',bel:'#f3dfa8',fin:'#9a6636',pat:'scales',dors:'long',barb:1,eye:'#e6b84a',
+ look:'Wysokie ciało, długa płetwa grzbietowa i cztery wąsiki przy pysku.',food:'Bezkręgowce z dna, nasiona i rośliny.',fact:'Odmiana królewska, zwana lustrzeniem, ma tylko pojedyncze duże łuski.',q:'Mam cztery wąsiki i długą płetwę grzbietową. Bywam na wigilijnym stole.'},
+plotka:{p:3,len:[10,38],w:[.0095,3.1],n:'Płotka',l:'Rutilus rutilus',d:52,top:'#4f6470',mid:'#c6d0d0',bel:'#fbfbf6',fin:'#d9713f',pat:'',dors:'mid',eye:'#d8361f',
+ look:'Srebrne boki, czerwona tęczówka oka i pomarańczowe płetwy.',food:'Owady, mięczaki, glony i rośliny.',fact:'Początek płetwy grzbietowej leży nad nasadą płetw brzusznych. Tak odróżnisz ją od wzdręgi.',q:'Mam srebrne boki i czerwone oko, a mylą mnie z wzdręgą.'},
+jesiotr:{p:1,len:[50,130],w:[.0045,3.08],n:'Jesiotr',l:'Acipenser',look:'Wydłużony pysk z wąsikami, rzędy kostnych tarczek i ogon z dłuższym górnym płatem.',food:'Bezkręgowce i drobne ryby zbierane z dna.',fact:'Jego szkielet jest w większości chrzęstny, a przodkowie żyli w czasach dinozaurów.',q:'Zamiast zwykłych łusek mam rzędy kostnych tarczek.'},
+ukleja:{p:3,len:[8,20],w:[.0075,3.05],n:'Ukleja',l:'Alburnus alburnus',d:32,top:'#4e7f86',mid:'#d5dfe0',bel:'#fdfdfa',fin:'#a9b3ae',pat:'',dors:'midback',eye:'#e9e6cf',up:1,
+ look:'Mała, smukła i srebrzysta, z pyskiem skierowanym ku górze.',food:'Plankton i owady spod powierzchni.',fact:'Z jej łusek wyrabiano dawniej masę do sztucznych pereł.',q:'Jestem mała i srebrna, pływam w stadach tuż pod powierzchnią.'},
+wegorz:{p:1,len:[40,100],w:[.0009,3.2],n:'Węgorz',l:'Anguilla anguilla',look:'Wężowate ciało i jedna długa płetwa biegnąca wokół ogona.',food:'Bezkręgowce i małe ryby, żeruje nocą.',fact:'Na tarło płynie aż do Morza Sargassowego.',q:'Wyglądam jak wąż, a na tarło płynę do Morza Sargassowego.'},
+lin:{p:2,len:[18,55],w:[.0135,3.05],n:'Lin',l:'Tinca tinca',d:55,top:'#3f4a22',mid:'#7f8436',bel:'#d3bf62',fin:'#4a4a2c',pat:'',dors:'round',tail:'sq',barb:1,eye:'#e2551f',
+ look:'Oliwkowozłoty, z drobną łuską, grubym śluzem i zaokrąglonymi płetwami.',food:'Bezkręgowce z mulistego dna i rośliny.',fact:'Dobrze znosi wodę ubogą w tlen.',q:'Jestem oliwkowy i śliski, mam zaokrąglone płetwy i czerwone oczko.'},
+amur:{p:1,len:[40,100],w:[.012,3.02],n:'Amur',l:'Ctenopharyngodon idella',d:42,top:'#5d6048',mid:'#b3ab7c',bel:'#f3ecd2',fin:'#6f6a4c',pat:'scales',dors:'mid',eye:'#d9c77a',
+ look:'Wydłużone, walcowate ciało, duże łuski i szeroka głowa bez wąsików.',food:'Głównie rośliny wodne.',fact:'Pochodzi z Azji Wschodniej. Wpuszczano go do stawów, żeby ograniczał zarastanie.',q:'Przybyłem z Azji i jem głównie rośliny wodne.'},
+wzdrega:{p:2,len:[10,35],w:[.0105,3.12],n:'Wzdręga',l:'Scardinius erythrophthalmus',d:60,top:'#6a5a26',mid:'#dcb64e',bel:'#fbf0c4',fin:'#d3261c',pat:'',dors:'midback',eye:'#eda733',up:1,
+ look:'Złociste boki, krwistoczerwone płetwy i pysk skierowany ku górze.',food:'Rośliny i owady zbierane spod powierzchni.',fact:'Płetwa grzbietowa jest wyraźnie przesunięta w stronę ogona.',q:'Mam złote boki, krwistoczerwone płetwy i pysk zwrócony w górę.'}};
+const eel=`<g><path d="M58-26C96-50 128-34 158-10S228 30 262 4 292-34 306-26 296 30 262 38 176 34 138 8 92-14 58 2Z" fill="#59603a"/>
+<path d="M0 2C14-16 44-24 70-24 108-24 130-2 160 14S232 34 258 12 286-24 302-24C300-6 288 30 254 32S170 34 134 12 92 4 64 8 16 14 0 2Z" fill="#3e4a2c"/>
+<path d="M4 5C30 10 48 2 72 0 104-2 128 14 156 24S226 40 254 32C222 44 170 36 134 12 104 4 86 6 64 8 40 14 16 14 4 5Z" fill="#d8c777"/>
+<path d="M70-8q16-6 26 4-10 12-24 6z" fill="#6e7444"/><path d="M1 3q18 4 28 2" stroke="#1c241c" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="27" cy="-8" r="4.6" fill="#e2c65e"/><circle cx="27" cy="-8" r="2.5" fill="#111"/></g>`;
+const sturgeon=`<g><g fill="#7a7466"><path d="M206-20C212-44 224-50 234-46 238-34 242-24 250-14Z"/><path d="M206 16q4 24 18 24 12-12 16-28z"/><path d="M176 20q0 20 14 22 10-10 12-24z"/><path d="M256-8C274-22 288-50 306-60 304-34 294-14 284-2 288 8 288 18 284 28 274 20 264 12 256 8Z"/></g>
+<path d="M-6 6C16-4 34-20 62-30S150-36 206-20L262-8V8C214 20 160 30 110 30S24 20-6 6Z" fill="#8d8572"/>
+<path d="M-6 6C40 12 170 8 262 4V8C214 20 160 30 110 30S24 20-6 6Z" fill="#efe8d4"/>
+<g fill="#5b5546">${[0,1,2,3,4,5,6,7].map(i=>`<path d="M${70+i*17} ${-31+Math.abs(i-2)*1.3+(i>4?(i-4)*2:0)}l8-9 9 10z"/>`).join('')}${Array.from({length:15},(_,i)=>`<path d="M${72+i*12}-3l5-6 5 6-5 6z"/>`).join('')}</g>
+<path d="M60-26q14 24 -2 46" stroke="#0006" stroke-width="2.5" fill="none"/><path d="M68 12q28-2 34 12-20 10-36 0z" fill="#7a7466" stroke="#0003"/>
+<path d="M18 13l-2 14M23 14v14M28 15l1 14M33 16l3 13" stroke="#6b6456" stroke-width="2.4" stroke-linecap="round"/><path d="M34 14q8 5 14 1" stroke="#1c241c" stroke-width="2.4" fill="none"/><circle cx="38" cy="-9" r="4.2" fill="#e2d9a8"/><circle cx="38" cy="-9" r="2.4" fill="#111"/></g>`;
 let uid=0;
-const draw=k=>{const f=F[k],d=f.d,id='c'+(++uid),sum=k==='sum',pike=k==='szczupak';
+const draw=k=>{if(k==='wegorz')return eel;if(k==='jesiotr')return sturgeon;const f=F[k],d=f.d,id='c'+(++uid),sum=k==='sum',pike=k==='szczupak';
 const nose=sum?`M0 4C6-${d*.85} 60-${d*.95} 110-${d*.8}S220-22 262-11V11C200 22 150 ${d*.9} 90 ${d*.85}S6 34 0 4Z`
 :pike?`M0 2C30-10 52-16 78-${d*.8}S190-${d} 262-11V11C190 ${d*.9} 130 ${d} 80 ${d*.8}S30 14 0 2Z`
 :`M0 3C22-${d*.7} 62-${d} 112-${d}S215-26 262-11V11C215 24 165 ${d*.92} 108 ${d*.92}S18 ${d*.55} 0 3Z`;
@@ -220,35 +256,43 @@ const ray=(x,y,w,h,n)=>Array.from({length:n},(_,i)=>`M${x+w*i/n} ${y}l${w/n*.6} 
 const D={two:`<path d="M88-${d-6}C94-${d+26} 104-${d+30} 118-${d+24}L166-${d*.78}V-20H90Z"/><path d="M174-${d*.7}q8-28 22-26l44 34v12h-66z"/>`,
 back:`<path d="M196-${d*.6}q6-30 24-29 18 8 26 32l-6 12h-40z"/><path d="M198 ${d*.55}q6 28 22 27 16-8 24-30l-6-10z"/>`,
 tiny:`<path d="M96-${d*.72}q4-22 14-20 6 8 6 22z"/>`,
+long:`<path d="M96-${d-10}q2-32 14-34 30 14 62 14 30 2 44 20l-6 22h-110z"/>`,
+midback:`<path d="M150-${d*.86}q6-32 18-30 18 12 28 40l-10 14h-36z"/>`,round:`<path d="M122-${d-6}q2-34 26-36 26 6 24 44l-10 12h-40z"/>`,
 mid:`<path d="M126-${d-6}q6-34 18-32 22 12 34 42l-10 14h-40z"/>`}[f.dors];
 const anal=sum?`<path d="M112 26C130 52 210 40 258 9L250 0H112Z"/>`:pike?'':`<path d="M184 ${d*.45}q2 30 14 30 18-10 30-36l-8-8z"/>`;
-const tail=sum?`<path d="M254-10C278-26 300-20 300 0S278 26 254 10Z"/>`:`<path d="M254-10C270-20 284-40 300-42 290-16 288-8 286 0 288 8 290 16 300 42 284 40 270 20 254 10Z"/>`;
+const tail=f.tail==='sq'?`<path d="M254-10C268-20 280-34 294-34 304-14 304 14 294 34 280 34 268 20 254 10Z"/>`:sum?`<path d="M254-10C278-26 300-20 300 0S278 26 254 10Z"/>`:`<path d="M254-10C270-20 284-40 300-42 290-16 288-8 286 0 288 8 290 16 300 42 284 40 270 20 254 10Z"/>`;
 return `<g><clipPath id="${id}"><path d="${nose}"/></clipPath>
 <g fill="${f.fin}">${D}${anal}${tail}<path d="M112 ${d*.7}q2 28 14 30 12-10 14-34z"/></g>
 <path d="${f.dors==='two'?ray(92,-d+8,66,30,8)+ray(180,-d*.62,48,20,6):''}${sum?'':'M258-6 292-34M260 0H284M258 6 292 34'}" stroke="#0005" stroke-width="1.6" fill="none"/>
 <g clip-path="url(#${id})"><path d="${nose}" fill="${f.mid}"/><path d="M-5-90H300V-6C200-26 80-${d*.45} -5 0Z" fill="${f.top}"/><path d="M-5 9C70 ${d*.42} 190 20 300 4V90H-5Z" fill="${f.bel}"/>${p}<path d="M-5 ${d*.75}C80 ${d*.98} 190 34 300 6V90H-5Z" fill="#000" opacity=".12"/><path d="M58-${d*.75}q22 ${d*.8} -4 ${d*1.5}" stroke="#0006" stroke-width="2.5" fill="none"/></g>
 <path d="M72 6q26-3 34 9-14 12-32 5z" fill="${f.fin}" stroke="#0003"/>
-<path d="M1 4q${sum?22:pike?34:20} ${sum?8:4} ${sum?34:pike?48:30} ${sum?4:7}" stroke="#1c241c" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+${f.up?`<path d="M0 1q6 2 11 7" stroke="#1c241c" stroke-width="2.4" fill="none" stroke-linecap="round"/>`:''}${f.barb?`<path d="M7 10q-3 9 -9 12M14 13q1 9 -3 14" stroke="${f.top}" stroke-width="3" fill="none" stroke-linecap="round"/>`:''}<path ${f.up?'visibility="hidden" ':''}d="M1 4q${sum?22:pike?34:20} ${sum?8:4} ${sum?34:pike?48:30} ${sum?4:7}" stroke="#1c241c" stroke-width="2.4" fill="none" stroke-linecap="round"/>
 <circle cx="${pike?52:sum?30:33}" cy="${sum?-9:pike?-8:-8}" r="${sum?4.5:8}" fill="${f.eye}"/><circle cx="${pike?52:sum?30:33}" cy="-8" r="${sum?2.4:4.2}" fill="#111"/>
 ${sum?'<path d="M8-4C-6-30 8-52 40-60M14 18q-8 22 8 32M24 22q0 18 14 26" stroke="#3d4546" stroke-width="3.4" fill="none" stroke-linecap="round"/>':''}</g>`};
+
+const keys=Object.keys(F),cup=['sandacz','szczupak','sum','bolen','okon','jaz','klen'].map(k=>F[k]);
+const kg=v=>v<1?Math.round(v*1000)+' g':v.toLocaleString('pl-PL',{maximumFractionDigits:2})+' kg';
+/* okno z rybą: złowioną albo z bazy */
+let shown=0;const sheet=(k,body,btn)=>{const d=$('sheet');$('sfish').innerHTML=draw(k);$('sname').textContent=F[k].n;$('sbody').innerHTML=body;$('sclose').textContent=btn;shown=performance.now();if(!d.open)d.showModal();d.scrollTop=0};
+$('sclose').addEventListener('click',()=>{if(performance.now()-shown>500)$('sheet').close()});
+$('sheet').addEventListener('click',e=>{if(e.target===$('sheet')&&performance.now()-shown>500)$('sheet').close()});
 
 /* ---------- trzciny ---------- */
 $('reeds').innerHTML=[...Array(17)].map((_,i)=>{const L=i<9,x=L?i*30-6:965+(i-9)*32,h=(L?90:150)+(i*53)%(L?80:130),b=(i%3-1)*16;return `<path d="M${x} 700Q${x} ${700-h} ${x+b} ${640-h*1.45}" stroke="${i%2?'#2f5138':'#47704a'}" stroke-width="6" fill="none"/>${i%2?`<path d="M${x+b} ${640-h*1.45}v42" stroke="#6b3d22" stroke-width="13" stroke-linecap="round"/>`:''}`}).join('');
 
 /* ---------- gra ---------- */
-$('gfish').innerHTML=`<g transform="scale(-.72 .72)">${draw('sandacz')}</g>`;
 const TIP=[626,196],calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const g={s:'idle',t:0,x:470,y:400,fx:560,fy:470,casts:5,sum:0,best:store.get('sandacz.best',0),ten:40,dist:100,hold:false,len:0,slack:0,wait:0,pull:0};
+const g={s:'idle',t:0,x:470,y:400,fx:560,fy:470,casts:5,sum:0,best:store.get('sandacz.bestkg',0),ten:40,dist:100,hold:false,len:0,slack:0,wait:0,pull:0};
 const say=t=>$('msg').textContent=t;
 const label=(t,now)=>{$('act').textContent=t;$('act').classList.toggle('now',!!now)};
-const board=()=>$('score').textContent=`Rzuty: ${g.casts}, punkty: ${nf(g.sum)}${g.best?`, rekord: ${nf(g.best)}`:''}`;
+const board=()=>$('score').textContent=`Rzuty: ${g.casts}, razem: ${kg(g.sum)}${g.best?`, rekord: ${kg(g.best)}`:''}`;
 const ends=()=>{g.hold=false;$('mbox').hidden=true;g.s=g.casts?'idle':'over';
- if(!g.casts){if(g.sum>g.best){g.best=g.sum;store.set('sandacz.best',g.best)}label('Zagraj od nowa')}else label('Zarzuć ponownie');g.lock=performance.now()+500;board()};
+ if(!g.casts){if(g.sum>g.best){g.best=g.sum;store.set('sandacz.bestkg',g.best)}label('Zagraj od nowa')}else label('Zarzuć ponownie');g.lock=performance.now()+500;board()};
 const press=()=>{if(performance.now()<(g.lock||0))return;
  if(g.s==='over'){g.casts=5;g.sum=0;g.s='idle'}
  if(g.s==='idle'){g.casts--;g.s='cast';g.t=0;g.len=0;label('Czekaj na branie');say('Przynęta leci nad staw.');board()}
  else if(g.s==='wait'){say('Za wcześnie. Poczekaj, aż poczujesz branie.');g.wait+=.8}
- else if(g.s==='bite'){g.s='fight';g.t=0;g.ten=38;g.dist=100;g.slack=0;g.hold=true;g.len=Math.round(38+Math.random()**1.5*54);$('mbox').hidden=false;label('Przytrzymaj i zwijaj');say('Siedzi! Trzymaj wskaźnik na zielonym polu. Puść, gdy żyłka się napina.')}
+ else if(g.s==='bite'){g.s='fight';g.t=0;g.ten=38;g.dist=100;g.slack=0;g.hold=true;roll();$('mbox').hidden=false;label('Przytrzymaj i zwijaj');say('Siedzi! Trzymaj wskaźnik na zielonym polu. Puść, gdy żyłka się napina.')}
  else if(g.s==='fight')g.hold=true};
 const act=$('act');
 act.addEventListener('pointerdown',e=>{if(e.button)return;press()});
@@ -257,17 +301,21 @@ act.addEventListener('contextmenu',e=>e.preventDefault());
 act.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)press()}});
 act.addEventListener('keyup',()=>g.hold=false);
 act.addEventListener('click',e=>{if(e.detail===0&&!e.pointerType){press()}});
+/* losowa ryba: długość bliżej dolnej granicy, waga ze wzoru a*L^b z odchyłką 8% */
+const roll=()=>{const o=keys.filter(k=>k!==g.k);let n=Math.random()*o.reduce((x,k)=>x+F[k].p,0);g.k=o.find(k=>(n-=F[k].p)<0)||o[0];const{len:[lo,hi],w:[a,b]}=F[g.k];g.len=Math.round(lo+Math.random()**1.5*(hi-lo));g.kg=Math.max(.005,Math.round(a*g.len**b*(.92+Math.random()*.16))/1000)};
+const landed=()=>{const f=F[g.k],all=store.get('sandacz.gra',{}),old=all[g.k],rec=!old||g.kg>old.kg;all[g.k]={len:Math.max(g.len,old?.len||0),kg:Math.max(g.kg,old?.kg||0),n:(old?.n||0)+1};store.set('sandacz.gra',all);records();
+ sheet(g.k,`<p class="big2"><span><b>${kg(g.kg)}</b>waga</span><span><b>${g.len} cm</b>długość</span></p><p>${!old?`Nowy gatunek w grze: ${Object.keys(all).length} z ${keys.length}.`:rec?'Najcięższa ryba tego gatunku w grze!':`Rekord gatunku w grze: ${kg(old.kg)}.`}</p>`,g.casts?'Łów dalej':'Zakończ rundę')};
 const lost=t=>{say(t);ends()};
 const step=dt=>{g.t+=dt;const T=g.t;
  if(g.s==='cast'){const k=Math.min(T/.8,1);g.x=TIP[0]+(440-TIP[0])*k;g.y=TIP[1]+(334-TIP[1])*k-Math.sin(k*Math.PI)*90;if(k===1){g.s='wait';g.t=0;g.wait=1.6+Math.random()*2.6;g.sp=1;say('Prowadź przynętę spokojnie. Gdy przycisk zmieni kolor, zacinaj.')}}
  else if(g.s==='wait'){g.y=Math.min(334+T*70,412+Math.sin(T*3)*6);g.x=440+Math.min(T*12,30);if(T>g.wait){g.s='bite';g.t=0;label('Zatnij!',true);try{navigator.vibrate?.(120)}catch{}say('Branie!')}}
- else if(g.s==='bite'){g.y=414+Math.sin(T*40)*5;if(T>1.3)lost('Sandacz wypluł przynętę. Następnym razem zatnij szybciej.')}
- else if(g.s==='fight'){g.pull=Math.sin(T*1.7)+Math.sin(T*2.9+1);const w=g.len/60;
-  g.ten+=((g.hold?46:-52)+g.pull*13*w)*dt;g.ten=Math.max(0,g.ten);if(g.hold)g.dist-=20*dt;else g.dist=Math.min(110,g.dist+3*dt);
+ else if(g.s==='bite'){g.y=414+Math.sin(T*40)*5;if(T>1.3)lost('Ryba wypluła przynętę. Następnym razem zatnij szybciej.')}
+ else if(g.s==='fight'){g.pull=Math.sin(T*1.7)+Math.sin(T*2.9+1);const w=Math.min(1.7,.5+Math.cbrt(g.kg)*.45);
+  g.ten+=((g.hold?46:-52)+g.pull*13*w)*dt;g.ten=Math.max(0,g.ten);if(g.hold)g.dist-=(30-7*w)*dt;else g.dist=Math.min(110,g.dist+3*dt);
   g.slack=g.ten<12?g.slack+dt:0;$('needle').style.left=Math.min(100,g.ten)+'%';
   if(g.ten>=100)lost('Żyłka pękła. Puszczaj przycisk, zanim wskaźnik dojdzie do końca.');
-  else if(g.slack>1.2)lost('Za luźno, sandacz się wypiął. Nie puszczaj na zbyt długo.');
-  else if(g.dist<=0){const p=points(g.len);g.sum+=p;say(p?`Sandacz ${g.len} cm! To ${nf(p)} punktów.`:`Sandacz ${g.len} cm. Poniżej 45 cm nie punktuje, wraca do wody.`);ends()}}
+  else if(g.slack>1.2)lost('Za luźno, ryba się wypięła. Nie puszczaj na zbyt długo.');
+  else if(g.dist<=0){g.sum+=g.kg;const f=F[g.k];say(`${f.n}, ${g.len} cm, ${kg(g.kg)}.`);ends();landed()}}
  if(g.sp>0)g.sp-=dt*1.2};
 const show=t=>{const fight=g.s==='fight',b=calm?0:Math.sin(t*1.3)*6;let tx=628,ty=415+b;
  if(g.s==='wait'||g.s==='bite'){tx=g.x-34;ty=g.y+16}
@@ -285,7 +333,7 @@ board();show(0);requestAnimationFrame(loop);
 
 /* ---------- widoki ---------- */
 const views=['polow','puchar','ryby','dziennik','stowarzyszenie'];
-const route=()=>{const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'polow';g.hold=false;for(const x of views)$(x).hidden=x!==v;for(const a of document.querySelectorAll('nav a'))a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');scrollTo(0,0)};
+const route=()=>{if($('sheet').open)$('sheet').close();const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'polow';g.hold=false;for(const x of views)$(x).hidden=x!==v;for(const a of document.querySelectorAll('nav a'))a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');scrollTo(0,0)};
 addEventListener('hashchange',route);route();
 /* instalacja na telefonie działa po umieszczeniu na własnym adresie https */
 if(self===top&&location.hostname!=='appassets.androidplatform.net'&&isSecureContext&&location.protocol!=='file:'&&'serviceWorker'in navigator){for(const[rel,href]of[['manifest','manifest.webmanifest'],['apple-touch-icon','icon-180.png']]){const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)}navigator.serviceWorker.register('sw.js').catch(()=>{})}
@@ -301,31 +349,37 @@ const calc=()=>{const c=+$('cm').value,p=points(c),s=c*4.4;$('pts').textContent=
 $('cm').addEventListener('input',calc);$('cm').addEventListener('change',calc);calc();
 
 /* ---------- atlas i quiz ---------- */
-const keys=Object.keys(F);
-$('chips').innerHTML=keys.map(k=>`<button type="button" data-k="${k}">${F[k].n}</button>`).join('');
-const pick=k=>{const f=F[k];$('fishbig').innerHTML=draw(k);$('fishbig').setAttribute('aria-label','Rysunek: '+f.n);$('fname').textContent=f.n;$('ffacts').innerHTML=`<dt>Łacina</dt><dd lang="la"><i>${f.l}</i></dd><dt>Wygląd</dt><dd>${f.look}</dd><dt>Pokarm</dt><dd>${f.food}</dd><dt>Ciekawostka</dt><dd>${f.fact}</dd>`;for(const b of $('chips').children)b.setAttribute('aria-pressed',b.dataset.k===k)};
-$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.k)});pick('sandacz');
+const info=f=>`<dl class="facts"><dt>Łacina</dt><dd lang="la"><i>${f.l}</i></dd><dt>Wygląd</dt><dd>${f.look}</dd><dt>Pokarm</dt><dd>${f.food}</dd><dt>Ciekawostka</dt><dd>${f.fact}</dd>${cup.includes(f)?'<dt>Zawody</dt><dd>Punktowana w Pucharze Sandacza</dd>':''}</dl>`;
+$('tiles').innerHTML=keys.map(k=>`<button type="button" data-k="${k}"><svg viewBox="-22 -102 344 187" aria-hidden="true">${draw(k)}</svg>${F[k].n}</button>`).join('');
+$('tiles').addEventListener('click',e=>{const b=e.target.closest('button');if(b)sheet(b.dataset.k,info(F[b.dataset.k]),'Zamknij')});
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-let q={};const ask=()=>{const k=q.o[q.i];q.done=false;$('qtext').textContent=F[k].q;$('qfish').innerHTML=draw(k);$('opts').innerHTML=mix([k,...mix(keys.filter(x=>x!==k)).slice(0,3)]).map(x=>`<button type="button" data-k="${x}">${F[x].n}</button>`).join('');$('qmsg').textContent=`Ryba ${q.i+1} z ${keys.length}`;$('qnext').hidden=true};
-const quiz=()=>{q={o:mix(keys),i:0,ok:0};ask()};
+let q={};const ask=()=>{const k=q.o[q.i];q.done=false;$('qtext').textContent=F[k].q;$('qfish').innerHTML=draw(k);$('opts').innerHTML=mix([k,...mix(keys.filter(x=>x!==k)).slice(0,3)]).map(x=>`<button type="button" data-k="${x}">${F[x].n}</button>`).join('');$('qmsg').textContent=`Ryba ${q.i+1} z ${q.o.length}`;$('qnext').hidden=true};
+const quiz=()=>{q={o:mix(keys).slice(0,10),i:0,ok:0};ask()};
 $('opts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||q.done)return;q.done=true;const k=q.o[q.i],ok=b.dataset.k===k;if(ok)q.ok++;for(const x of $('opts').children)if(x.dataset.k===k)x.classList.add('ok');if(!ok)b.classList.add('bad');
- const end=q.i===keys.length-1;$('qmsg').textContent=(ok?'Dobrze!':`To ${F[k].n.toLowerCase()}.`)+(end?` Koniec quizu, wynik: ${q.ok} z ${keys.length}.`:'');$('qnext').textContent=end?'Zagraj jeszcze raz':'Następna ryba';$('qnext').hidden=false});
-$('qnext').addEventListener('click',()=>{if(q.i===keys.length-1)quiz();else{q.i++;ask()}});quiz();
+ const end=q.i===q.o.length-1;$('qmsg').textContent=(ok?'Dobrze!':`To ${F[k].n.toLowerCase()}.`)+(end?` Koniec quizu, wynik: ${q.ok} z ${q.o.length}.`:'');$('qnext').textContent=end?'Zagraj jeszcze raz':'Następna ryba';$('qnext').hidden=false});
+$('qnext').addEventListener('click',()=>{if(q.i===q.o.length-1)quiz();else{q.i++;ask()}});quiz();
 
 /* ---------- dziennik ---------- */
 let log=store.get('sandacz.log',[]),gone=null;if(!Array.isArray(log))log=[];
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 const pl=d=>String(d).split('-').reverse().join('.');
 const cm=n=>Number(n).toLocaleString('pl-PL');
-const paint=()=>{log.sort((a,b)=>a.day<b.day?1:a.day>b.day?-1:b.id-a.id);const L=$('log');L.textContent='';
+const line=(big,small,name,sub)=>{const li=document.createElement('li'),a=document.createElement('strong'),b=document.createElement('span');a.textContent=big;b.textContent=name;for(const[e,t]of[[a,small],[b,sub]])if(t){const x=document.createElement('small');x.textContent=t;e.append(x)}li.append(a,b);return li};
+const empty=t=>{const li=document.createElement('li');li.style.display='block';li.textContent=t;return li};
+function records(){const m=new Map();for(const r of log){const o=m.get(r.sp);if(!o)m.set(r.sp,{top:r,kg:r.kg||0,n:1});else{o.n++;o.kg=Math.max(o.kg,r.kg||0);if(r.len>o.top.len)o.top=r}}
+ const rows=[...m].sort((a,b)=>a[0].localeCompare(b[0],'pl'));$('rlog').replaceChildren(...rows.length?rows.map(([sp,o])=>line(cm(o.top.len)+' cm',o.kg?'maks. '+kg(o.kg):'',sp,[pl(o.top.day),o.top.spot,o.n+' '+plural(o.n,'wpis','wpisy','wpisów')].filter(Boolean).join(', '))):[empty('Zapisz połów, a rekord gatunku pojawi się tutaj.')]);
+ const no=keys.map(k=>F[k].n).filter(n=>!m.has(n));$('rnone').textContent=rows.length&&no.length?'Jeszcze bez rekordu: '+no.join(', ')+'.':'';
+ const gr=store.get('sandacz.gra',{}),gk=keys.filter(k=>gr[k]).sort((a,b)=>F[a].n.localeCompare(F[b].n,'pl'));$('glog').replaceChildren(...gk.length?gk.map(k=>line(gr[k].len+' cm','maks. '+kg(gr[k].kg),F[k].n,`Złowiona ${gr[k].n} ${gr[k].n===1?'raz':'razy'}`)):[empty('Złów pierwszą rybę w zakładce Połów.')])}
+$('jt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const x of $('jt').children){const on=x===b;x.setAttribute('aria-pressed',on);$(x.dataset.t).hidden=!on}});
+const paint=()=>{records();log.sort((a,b)=>a.day<b.day?1:a.day>b.day?-1:b.id-a.id);const L=$('log');L.textContent='';
  if(!log.length){const li=document.createElement('li');li.style.display='block';li.textContent='Dziennik jest pusty. Zapisz pierwszą rybę, a pojawi się tutaj.';L.append(li)}
- for(const r of log){const li=document.createElement('li'),a=document.createElement('strong'),b=document.createElement('span'),c=document.createElement('button');a.textContent=cm(r.len)+' cm';b.textContent=[r.sp,pl(r.day),r.spot,r.note].filter(Boolean).join(', ');c.type='button';c.textContent='Usuń';c.setAttribute('aria-label',`Usuń: ${r.sp} ${r.len} cm`);c.addEventListener('click',()=>{gone=r;log=log.filter(x=>x!==r);store.set('sandacz.log',log);paint()});li.append(a,b,c);L.append(li)}
+ for(const r of log){const li=document.createElement('li'),a=document.createElement('strong'),b=document.createElement('span'),c=document.createElement('button');a.textContent=cm(r.len)+' cm';b.textContent=[r.sp,r.kg?kg(r.kg):'',pl(r.day),r.spot,r.note].filter(Boolean).join(', ');c.type='button';c.textContent='Usuń';c.setAttribute('aria-label',`Usuń: ${r.sp} ${r.len} cm`);c.addEventListener('click',()=>{gone=r;log=log.filter(x=>x!==r);store.set('sandacz.log',log);paint()});li.append(a,b,c);L.append(li)}
  $('undo').hidden=!gone;$('copy').hidden=!log.length;
  const m=log.reduce((a,r)=>r.len>(a?.len||0)?r:a,null),s=$('sum');s.textContent='';
  if(m)for(const[v,t]of[[log.length,plural(log.length,'ryba','ryby','ryb')+' w dzienniku'],[cm(m.len)+' cm','największa: '+m.sp.toLowerCase()],[new Set(log.map(r=>r.sp)).size,plural(new Set(log.map(r=>r.sp)).size,'gatunek','gatunki','gatunków')]]){const d=document.createElement('div'),b=document.createElement('b');b.textContent=v;d.append(b,t);s.append(d)}};
-$('form').addEventListener('submit',e=>{e.preventDefault();log.push({id:Date.now(),sp:$('sp').value,len:+$('len').value,day:$('day').value,spot:$('spot').value.trim(),note:$('note').value.trim()});gone=null;const ok=store.set('sandacz.log',log);$('fmsg').textContent=ok?'Zapisano.':'Przeglądarka blokuje zapis. Wpis zniknie po zamknięciu strony.';e.target.reset();$('day').value=today();paint()});
+$('form').addEventListener('submit',e=>{e.preventDefault();log.push({id:Date.now(),sp:$('sp').value,len:+$('len').value,kg:+$('kg').value||0,day:$('day').value,spot:$('spot').value.trim(),note:$('note').value.trim()});gone=null;const ok=store.set('sandacz.log',log);$('fmsg').textContent=ok?'Zapisano.':'Przeglądarka blokuje zapis. Wpis zniknie po zamknięciu strony.';e.target.reset();$('day').value=today();paint()});
 $('undo').addEventListener('click',()=>{if(gone){log.push(gone);gone=null;store.set('sandacz.log',log);paint()}});
-$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(log.map(r=>[pl(r.day),r.sp,cm(r.len)+' cm',r.spot,r.note].filter(Boolean).join(', ')).join('\n'));$('fmsg').textContent='Skopiowano dziennik.'}catch{$('fmsg').textContent='Nie udało się skopiować.'}});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(log.map(r=>[pl(r.day),r.sp,cm(r.len)+' cm',r.kg?kg(r.kg):'',r.spot,r.note].filter(Boolean).join(', ')).join('\n'));$('fmsg').textContent='Skopiowano dziennik.'}catch{$('fmsg').textContent='Nie udało się skopiować.'}});
 $('day').value=today();paint();
 }
 </script>
