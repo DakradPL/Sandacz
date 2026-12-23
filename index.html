@@ -3,29 +3,32 @@
 <head>
 <meta charset="utf-8">
 <title>Sandacz Mała Wieś</title>
-<meta name="claude:search" content="Interaktywna aplikacja o Stowarzyszeniu Wędkarskim Sandacz Mała Wieś. Zawiera grę w łowienie sandacza, plan zawodów o Puchar Sandacza z kalkulatorem punktów, atlas siedmiu ryb z quizem i dziennik połowów. Ilustrowany staw o świcie, kolory wody i złota. Aplikacja wędkarska, strona klubu, fishing game.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="claude:search" content="Interaktywna aplikacja o Stowarzyszeniu Wędkarskim Sandacz Mała Wieś. Zawiera grę w łowienie sandacza, plan zawodów o Puchar Sandacza z kalkulatorem punktów, atlas siedmiu ryb z quizem i dziennik połowów. Pięć zakładek z dolnym menu, układ na telefon, ilustrowany staw o świcie, kolory wody i złota. Aplikacja wędkarska, strona klubu, fishing game.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Zilla+Slab:wght@600;700&display=swap">
 <style>
-:root{color-scheme:light dark;
+:root{color-scheme:light dark;--nav:62px;--full:calc(100dvh - var(--nav) - env(safe-area-inset-bottom,0px));
 --bg:light-dark(#fff,#0b1d24);--ink:light-dark(#10282f,#e9f1ee);--soft:light-dark(#47616a,#a9bfc2);--line:light-dark(#c9d6d6,#2b4750);
 --gold:light-dark(#f6c65b,#4a3a12);--water:light-dark(#0f4553,#08303b);--red:light-dark(#c93a1e,#ff8264);--onred:light-dark(#fff,#2a0d05);
 --sky1:light-dark(#fbd98a,#0d2433);--sky2:light-dark(#fdf0cf,#3d4a55);--far:light-dark(#b9b98c,#1d3540);--near:light-dark(#5d7a55,#122a2c);
 --w1:light-dark(#4c98a0,#1c5562);--w2:light-dark(#0f4553,#06222b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:64px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(var(--nav) + env(safe-area-inset-bottom,0px));-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
 h1,h2,h3{font-family:"Zilla Slab",Georgia,serif;line-height:1.05;margin:0;text-wrap:balance}
 h1{font-size:clamp(36px,5vw,52px)}h2{font-size:clamp(32px,4vw,44px)}h3{font-size:23px}
 p{margin:0;max-width:66ch}a{color:inherit}
-nav{position:sticky;top:0;z-index:5;background:var(--water);color:#fff;display:flex;gap:4px;overflow-x:auto;padding:0 max(4vw,12px)}
-nav a{flex:none;padding:12px;min-height:48px;text-decoration:none;font-weight:600}nav a:hover{text-decoration:underline}
-.band{padding:clamp(36px,5vw,68px) max(5vw,16px)}.in{max-width:1240px;margin:auto;display:grid;gap:28px}
+nav{position:fixed;inset:auto 0 0;z-index:5;height:calc(var(--nav) + env(safe-area-inset-bottom,0px));padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);background:var(--water);color:#fff;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid #ffffff33}
+nav a{display:grid;place-content:center;justify-items:center;gap:2px;text-decoration:none;font-size:13px;line-height:1.2;font-weight:600;color:#d3e2e3}
+nav svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav a[aria-current]{color:#ffd676;box-shadow:inset 0 3px #ffd676}nav a:focus-visible{outline-offset:-4px}
+[hidden]{display:none!important}
+.band{padding:calc(clamp(24px,5vw,60px) + env(safe-area-inset-top,0px)) max(5vw,16px) clamp(28px,5vw,60px)}main>.band{min-height:var(--full)}.in{max-width:1240px;margin:auto;display:grid;gap:28px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,72px);align-items:start}
 .two>*{display:grid;gap:18px}
 button,select,input{font:inherit;font-size:17px;min-height:46px;border-radius:6px}
-button{cursor:pointer;border:2px solid currentColor;background:none;color:inherit;padding:8px 18px;font-weight:700}
+button{cursor:pointer;touch-action:manipulation;border:2px solid currentColor;background:none;color:inherit;padding:8px 18px;font-weight:700}
 button.go{background:var(--red);color:var(--onred);border-color:var(--red)}
 button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}
@@ -35,16 +38,16 @@ label{font-weight:600;display:grid;gap:4px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 
 /* łowisko */
-#polow{position:relative;height:clamp(660px,88vh,780px);overflow:hidden;background:var(--w2)}
+#polow{position:relative;height:var(--full);min-height:430px;overflow:hidden;background:var(--w2)}
 #polow>svg{position:absolute;inset:0;width:100%;height:100%}
-.title{position:absolute;top:clamp(20px,5vh,52px);left:max(5vw,16px);right:16px;max-width:600px;display:grid;grid-template-columns:clamp(116px,15vw,190px) minmax(0,1fr);gap:clamp(12px,2vw,24px);align-items:center}
-.title h1{font-size:clamp(26px,3vw,42px);margin-bottom:8px}
+.title{position:absolute;top:calc(clamp(12px,3vh,44px) + env(safe-area-inset-top,0px));left:max(5vw,16px);right:16px;max-width:600px;display:grid;grid-template-columns:clamp(88px,15vw,180px) minmax(0,1fr);gap:clamp(12px,2vw,24px);align-items:center}
+.title h1{font-size:clamp(23px,3vw,42px);margin-bottom:6px}
 img{max-width:100%;height:auto;display:block}.big{width:min(100%,380px);justify-self:center}
-.play{position:absolute;bottom:20px;left:max(5vw,16px);right:max(5vw,16px);max-width:560px;color:#fff;display:grid;gap:10px}
+.play{position:absolute;bottom:14px;left:max(5vw,16px);right:max(5vw,16px);max-width:560px;color:#fff;display:grid;gap:10px}
 .play output{font-size:19px;font-weight:600;min-height:2.9em;display:flex;align-items:end;line-height:1.35}
 .meter{height:16px;border-radius:8px;background:linear-gradient(90deg,#6b8f98 0 12%,#7fc79a 12% 72%,#ff8264 72%);position:relative}
 .meter i{position:absolute;top:-5px;width:6px;height:26px;margin-left:-3px;background:#fff;border-radius:3px;box-shadow:0 0 0 2px #06222b}
-#score{white-space:nowrap;font-size:16px}#act{width:min(100%,280px);min-height:54px;font-size:19px;touch-action:none;user-select:none;-webkit-user-select:none;background:#c93a1e;color:#fff;border-color:#c93a1e}
+#score{white-space:nowrap;font-size:16px}#act{width:100%;-webkit-touch-callout:none;min-height:54px;font-size:19px;touch-action:none;user-select:none;-webkit-user-select:none;background:#c93a1e;color:#fff;border-color:#c93a1e}
 #act.now{background:#fff;color:#8f230d;border-color:#fff}
 
 #puchar{background:var(--gold)}
@@ -70,13 +73,15 @@ form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}form .w
 
 .aims{margin:0;padding:0;list-style:none}.aims li{padding:11px 0;border-top:1px solid var(--line)}
 .since{font:700 clamp(84px,15vw,170px)/.85 "Zilla Slab",serif;color:var(--red)}
-footer{background:var(--water);color:#fff}footer p{max-width:85ch}
-@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.sched li{grid-template-columns:122px 1fr}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+footer{border-top:1px solid var(--line);padding-top:18px;display:grid;gap:10px;font-size:15px;color:var(--soft)}footer p{max-width:85ch}
+@media(max-height:620px){.title p{display:none}.title{grid-template-columns:76px minmax(0,1fr)}}
+@media(max-height:480px){#polow{min-height:300px}.play{max-width:340px;gap:6px;bottom:8px}.play output{min-height:0}#act{min-height:48px}}
+@media(max-width:760px){.big{width:min(72%,300px)}.two{gap:30px}button{padding-inline:15px}.two{grid-template-columns:minmax(0,1fr)}.sched li{grid-template-columns:122px 1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<nav aria-label="Sekcje"><a href="#polow">Połów</a><a href="#puchar">Puchar</a><a href="#ryby">Ryby</a><a href="#dziennik">Dziennik</a><a href="#stowarzyszenie">Stowarzyszenie</a></nav>
+<nav aria-label="Menu"><a href="#polow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21 15 3M15 3c4 3 5 7 5 11M20 14v2a2.5 2.5 0 1 1-4 0"/></svg>Połów</a><a href="#puchar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H3c0 3 1 5 4 5M17 6h4c0 3-1 5-4 5M12 14v4M8 21h8"/></svg>Puchar</a><a href="#ryby"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c3-5 9-6 14-1l4-3v8l-4-3c-5 5-11 4-14-1zM7.5 11.2v.1"/></svg>Ryby</a><a href="#dziennik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8 3v18M11 8h5M11 12h5"/></svg>Dziennik</a><a href="#stowarzyszenie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 4.500a3.500 3.500 0 0 1 0 6.300M18 14.500c2.200.8 3.500 2.700 3.500 5.500"/></svg>O nas</a></nav>
 
 <header id="polow">
 <svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -167,11 +172,12 @@ footer{background:var(--water);color:#fff}footer p{max-width:85ch}
 <div class="two">
 <div><h3>Po co działa</h3><ul class="aims"><li>Propaguje wędkarstwo i etykę wędkarską.</li><li>Chroni łowiska i zwalcza kłusownictwo.</li><li>Dba o środowisko i rozwija zainteresowania przyrodnicze.</li><li>Zachęca do wędkowania młodzież.</li><li>Współpracuje z samorządami, zakładami pracy i innymi organizacjami.</li></ul></div>
 <div><h3>Zarząd</h3><dl class="facts"><dt>Prezes</dt><dd>Tadeusz Maćkiewicz</dd><dt>Wiceprezes</dt><dd>Andrzej Grzelecki</dd><dt>Skarbnik</dt><dd>Tadeusz Adamski</dd><dt>Sekretarz</dt><dd>Kamil Bernacki</dd><dt>Gospodarz</dt><dd>Mirosław Szymański</dd><dt>Członkowie</dt><dd>Piotr Simaczenko, Adam Pielat</dd></dl><h3>Komisja Rewizyjna</h3><p>Stanisław Piegat, Robert Chojnacki, Damian Korzeniewski</p><p>Skład władz według KRS, stan na 14 kwietnia 2026 r.</p></div>
-</div></div></section>
+</div>
+<footer><p>Wersja robocza, przygotowana z publicznych źródeł i jeszcze niezatwierdzona przez stowarzyszenie.</p>
+<p>Źródła: <a href="https://rejestr.io/krs/378196/stowarzyszenie-wedkarskie-sandacz-mala-wies">dane z KRS</a>, <a href="https://tp.com.pl/artykul/ruszaja-zapisy-na-zawody-n1831001">Tygodnik Płocki o zawodach 2026</a>, <a href="https://infoplocktv.pl/2024/10/08/taaaaaaaka-ryba-czyli-zawody-spinningowe-puchar-sandacza-w-malej-wsi/">infoPłockTV o zawodach 2024</a>, <a href="https://infoplocktv.pl/2024/10/28/taaaaaaka-ryba-czyli-zawody-o-puchar-sandacza-zdjecia/">zdjęcia z 2024</a>.</p></footer>
+</div></section>
 </main>
 
-<footer class="band"><div class="in"><p>Wersja robocza, przygotowana z publicznych źródeł i jeszcze niezatwierdzona przez stowarzyszenie.</p>
-<p>Źródła: <a href="https://rejestr.io/krs/378196/stowarzyszenie-wedkarskie-sandacz-mala-wies">dane z KRS</a>, <a href="https://tp.com.pl/artykul/ruszaja-zapisy-na-zawody-n1831001">Tygodnik Płocki o zawodach 2026</a>, <a href="https://infoplocktv.pl/2024/10/08/taaaaaaaka-ryba-czyli-zawody-spinningowe-puchar-sandacza-w-malej-wsi/">infoPłockTV o zawodach 2024</a>, <a href="https://infoplocktv.pl/2024/10/28/taaaaaaka-ryba-czyli-zawody-o-puchar-sandacza-zdjecia/">zdjęcia z 2024</a>.</p></div></footer>
 
 <script>
 {
@@ -252,8 +258,8 @@ act.addEventListener('click',e=>{if(e.detail===0&&!e.pointerType){press()}});
 const lost=t=>{say(t);ends()};
 const step=dt=>{g.t+=dt;const T=g.t;
  if(g.s==='cast'){const k=Math.min(T/.8,1);g.x=TIP[0]+(440-TIP[0])*k;g.y=TIP[1]+(334-TIP[1])*k-Math.sin(k*Math.PI)*90;if(k===1){g.s='wait';g.t=0;g.wait=1.6+Math.random()*2.6;g.sp=1;say('Prowadź przynętę spokojnie. Gdy przycisk zmieni kolor, zacinaj.')}}
- else if(g.s==='wait'){g.y=Math.min(334+T*70,452+Math.sin(T*3)*6);g.x=440+Math.min(T*12,30);if(T>g.wait){g.s='bite';g.t=0;label('Zatnij!',true);say('Branie!')}}
- else if(g.s==='bite'){g.y=458+Math.sin(T*40)*5;if(T>1.3)lost('Sandacz wypluł przynętę. Następnym razem zatnij szybciej.')}
+ else if(g.s==='wait'){g.y=Math.min(334+T*70,412+Math.sin(T*3)*6);g.x=440+Math.min(T*12,30);if(T>g.wait){g.s='bite';g.t=0;label('Zatnij!',true);try{navigator.vibrate?.(120)}catch{}say('Branie!')}}
+ else if(g.s==='bite'){g.y=414+Math.sin(T*40)*5;if(T>1.3)lost('Sandacz wypluł przynętę. Następnym razem zatnij szybciej.')}
  else if(g.s==='fight'){g.pull=Math.sin(T*1.7)+Math.sin(T*2.9+1);const w=g.len/60;
   g.ten+=((g.hold?46:-52)+g.pull*13*w)*dt;g.ten=Math.max(0,g.ten);if(g.hold)g.dist-=20*dt;else g.dist=Math.min(110,g.dist+3*dt);
   g.slack=g.ten<12?g.slack+dt:0;$('needle').style.left=Math.min(100,g.ten)+'%';
@@ -261,9 +267,9 @@ const step=dt=>{g.t+=dt;const T=g.t;
   else if(g.slack>1.2)lost('Za luźno, sandacz się wypiął. Nie puszczaj na zbyt długo.');
   else if(g.dist<=0){const p=points(g.len);g.sum+=p;say(p?`Sandacz ${g.len} cm! To ${nf(p)} punktów.`:`Sandacz ${g.len} cm. Poniżej 45 cm nie punktuje, wraca do wody.`);ends()}}
  if(g.sp>0)g.sp-=dt*1.2};
-const show=t=>{const fight=g.s==='fight',b=calm?0:Math.sin(t*1.3)*6;let tx=628,ty=445+b;
+const show=t=>{const fight=g.s==='fight',b=calm?0:Math.sin(t*1.3)*6;let tx=628,ty=415+b;
  if(g.s==='wait'||g.s==='bite'){tx=g.x-34;ty=g.y+16}
- if(fight){tx=530+(100-g.dist)*1.2+g.pull*9;ty=432-(100-g.dist)*.4+g.pull*8}
+ if(fight){tx=530+(100-g.dist)*1.2+g.pull*9;ty=408-(100-g.dist)*.4+g.pull*8}
  const k=g.s==='bite'||fight?.25:.03;g.fx+=(tx-g.fx)*k;g.fy+=(ty-g.fy)*k;if(fight){g.x=g.fx+4;g.y=g.fy}
  const idle=g.s==='idle'||g.s==='over';
  $('gfish').setAttribute('transform',`translate(${g.fx.toFixed(1)} ${g.fy.toFixed(1)}) rotate(${fight?-16+g.pull*5:b*.3})`);
@@ -272,8 +278,15 @@ const show=t=>{const fight=g.s==='fight',b=calm?0:Math.sin(t*1.3)*6;let tx=628,t
  $('rod').setAttribute('d',`M744 268Q${676-bend*.1} 218 ${tp[0]} ${tp[1]}`);
  $('line').setAttribute('d',`M${tp[0]} ${tp[1]}Q${(tp[0]+X)/2} ${(tp[1]+Y)/2+(idle||fight?0:18)} ${X} ${Y}`);
  $('splash').setAttribute('transform','translate(440 338)');$('splash').setAttribute('opacity',Math.max(0,g.sp||0).toFixed(2))};
-let last=0;const loop=ms=>{const dt=Math.min(.05,(ms-last)/1000);last=ms;if(scrollY<innerHeight*1.1){step(dt);show(ms/1000)}requestAnimationFrame(loop)};
+let last=0;const loop=ms=>{const dt=Math.min(.05,(ms-last)/1000);last=ms;if(!$('polow').hidden){step(dt);show(ms/1000)}requestAnimationFrame(loop)};
 board();show(0);requestAnimationFrame(loop);
+
+/* ---------- widoki ---------- */
+const views=['polow','puchar','ryby','dziennik','stowarzyszenie'];
+const route=()=>{const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'polow';g.hold=false;for(const x of views)$(x).hidden=x!==v;for(const a of document.querySelectorAll('nav a'))a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');scrollTo(0,0)};
+addEventListener('hashchange',route);route();
+/* instalacja na telefonie działa po umieszczeniu na własnym adresie https */
+if(self===top&&isSecureContext&&location.protocol!=='file:'&&'serviceWorker'in navigator){for(const[rel,href]of[['manifest','manifest.webmanifest'],['apple-touch-icon','icon-180.png']]){const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)}navigator.serviceWorker.register('sw.js').catch(()=>{})}
 
 /* ---------- puchar ---------- */
 const Y={2026:{i:'Zapowiedziane na sobotę 24 października 2026, na wszystkich wodach stowarzyszenia w Małej Wsi. Wpisowe 150 zł. Nagrody dla miejsc 1–6 oraz za największego sandacza, szczupaka i okonia.',s:[['7:00–7:45','Zbiórka i oficjalne otwarcie'],['8:00–13:00','Łowienie, zgłoszenia ryb do sędziego telefonem'],['od 13:00','Podliczenie wyników i wspólny poczęstunek'],['14:00–15:00','Wręczenie nagród']]},

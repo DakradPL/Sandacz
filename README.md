@@ -4,6 +4,12 @@ Interaktywna aplikacja o Stowarzyszeniu Wędkarskim Sandacz Mała Wieś: gra w �
 
 Aplikacja to `index.html` i logo w pliku `logo.webp`. Trzymaj je w jednym folderze. Otwórz `index.html` w przeglądarce albo opublikuj na dowolnym hostingu stron statycznych. Nie wymaga budowania ani serwera.
 
+## Na telefonie
+
+Po umieszczeniu na adresie https (na przykład w GitHub Pages) aplikację można dodać do ekranu głównego: w Androidzie z menu Chrome, na iPhonie przez Udostępnij i Do ekranu początkowego. Działa wtedy na pełnym ekranie i bez zasięgu. Potrzebne są wszystkie pliki z tego folderu.
+
+## Dane
+
 - Dziennik i rekord gry zapisują się w `localStorage` przeglądarki.
 - Dane o zawodach są w obiekcie `Y`, a opisy ryb w obiekcie `F` w `index.html`.
 - Treści pochodzą z publicznych źródeł podanych w stopce i wymagają zatwierdzenia przez stowarzyszenie.
