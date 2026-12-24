@@ -156,7 +156,7 @@ nav a{transition:color .25s}nav a svg{transition:transform .3s cubic-bezier(.3,1
 dialog{border:0;border-radius:24px;padding:0 20px 20px;box-shadow:0 24px 60px #0008}dialog[open]{animation:pop .38s cubic-bezier(.2,1.35,.4,1)}@keyframes pop{from{opacity:0;transform:translateY(40px) scale(.93)}}
 #baits{padding-top:18px}
 .tank{position:relative;overflow:hidden;margin:0 -20px 14px;padding:14px 14px 18px;background:radial-gradient(120% 90% at 30% 0,#7ccbd0,#2b8293 45%,#0c4353);border-radius:24px 24px 0 0}
-.tank svg{max-height:30vh}#sfish{animation:swim 4s ease-in-out infinite}
+.zl .tank{background:radial-gradient(120% 90% at 40% 10%,#fff3b8,#e79a12 55%,#8a4a04)}.tank svg{max-height:30vh}#sfish{animation:swim 4s ease-in-out infinite}
 @keyframes swim{0%,to{transform:translate(1.5%,1%) rotate(-1.2deg)}50%{transform:translate(-1.5%,-2%) rotate(1.4deg)}}
 .tank u{position:absolute;bottom:-14px;width:var(--s);height:var(--s);left:var(--x);border-radius:50%;border:1.5px solid #ffffffb0;background:#fff3;animation:up var(--d) linear infinite;animation-delay:var(--w)}
 @keyframes up{to{transform:translate(14px,-46vh)}}
@@ -383,6 +383,8 @@ amur:{p:1,len:[40,100],w:[.012,3.02],n:'Amur',l:'Ctenopharyngodon idella',d:42,t
  look:'Wydłużone, walcowate ciało, duże łuski i szeroka głowa bez wąsików.',food:'Głównie rośliny wodne.',fact:'Pochodzi z Azji Wschodniej. Wpuszczano go do stawów, żeby ograniczał zarastanie.',q:'Przybyłem z Azji i jem głównie rośliny wodne.'},
 wzdrega:{p:2,len:[10,35],w:[.0105,3.12],n:'Wzdręga',l:'Scardinius erythrophthalmus',d:60,top:'#6a5a26',mid:'#dcb64e',bel:'#fbf0c4',fin:'#d3261c',pat:'',dors:'midback',eye:'#eda733',up:1,
  look:'Złociste boki, krwistoczerwone płetwy i pysk skierowany ku górze.',food:'Rośliny i owady zbierane spod powierzchni.',fact:'Płetwa grzbietowa jest wyraźnie przesunięta w stronę ogona.',q:'Mam złote boki, krwistoczerwone płetwy i pysk zwrócony w górę.'}};
+/* złota ryba jest tylko w grze: pole niewyliczalne, więc nie trafia do bazy, quizu ani przynęt */
+Object.defineProperty(F,'zlota',{value:{n:'Złota ryba',d:60,top:'#d98a06',mid:'#ffc62e',bel:'#fff3b0',fin:'#ff9d1c',pat:'scales',dors:'long',eye:'#fff'}});
 const eel=`<g><path d="M58-26C96-50 128-34 158-10S228 30 262 4 292-34 306-26 296 30 262 38 176 34 138 8 92-14 58 2Z" fill="#59603a"/>
 <path d="M0 2C14-16 44-24 70-24 108-24 130-2 160 14S232 34 258 12 286-24 302-24C300-6 288 30 254 32S170 34 134 12 92 4 64 8 16 14 0 2Z" fill="#3e4a2c"/>
 <path d="M4 5C30 10 48 2 72 0 104-2 128 14 156 24S226 40 254 32C222 44 170 36 134 12 104 4 86 6 64 8 40 14 16 14 4 5Z" fill="#d8c777"/>
@@ -453,7 +455,7 @@ jesien:()=>pic('#ffc873','#f2934a',`<path d="M-400 74V52Q-300 30-200 50T0 44 120
 const keys=Object.keys(F),cup=['sandacz','szczupak','sum','bolen','okon','jaz','klen'].map(k=>F[k]);
 const kg=v=>v<1?Math.round(v*1000)+' g':v.toLocaleString('pl-PL',{maximumFractionDigits:2})+' kg';
 /* okno z rybą: złowioną albo z bazy */
-let shown=0;const sheet=(k,body,btn,base)=>{const d=$('sheet');$('sfish').innerHTML=draw(k);$('sname').textContent=F[k].n;$('sbody').innerHTML=body;$('sclose').textContent=btn;d.dataset.k=base?k:'';$('sprev').hidden=$('snext').hidden=!base;shown=performance.now();if(!d.open)d.showModal();d.scrollTop=0};
+let shown=0;const sheet=(k,body,btn,base)=>{const d=$('sheet');$('sfish').innerHTML=draw(k);$('sname').textContent=F[k].n;$('sbody').innerHTML=body;$('sclose').textContent=btn;d.dataset.k=base?k:'';d.classList.toggle('zl',k==='zlota');$('sprev').hidden=$('snext').hidden=!base;shown=performance.now();if(!d.open)d.showModal();d.scrollTop=0};
 $('tank').insertAdjacentHTML('beforeend',Array.from({length:9},(_,i)=>`<u style="--s:${5+i*7%12}px;--x:${6+i*41%88}%;--d:${4+i%4}s;--w:-${i*1.3}s"></u>`).join(''));
 /* przeglądanie bazy strzałkami lub przesunięciem palca */
 const flip=n=>{const k=$('sheet').dataset.k;if(!k)return;const v=[...$('tiles').children].filter(b=>!b.hidden).map(b=>b.dataset.k),x=v[(v.indexOf(k)+n+v.length)%v.length];sheet(x,info(F[x]),'Zamknij',true);$('sfish').parentNode.animate?.([{transform:`translateX(${n*40}px)`,opacity:.2},{transform:'none',opacity:1}],{duration:260,easing:'ease-out'})};
@@ -575,18 +577,20 @@ cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect(),x=(e.cl
  if(y>SURF-8){if(y<SURF+30)splash(x,8,.6);else bubbles(x,y,9);noise(.18,700,.08,300);for(const f of swim)if(Math.hypot(f.x-x,f.y-y)<130){f.d=f.x>x?1:-1;f.fl=1.6}}
  else if(!bird.length){for(let i=0;i<5;i++)bird.push({x:x+i*16+R(-6,6),y:y+Math.abs(i-2)*9,p:R(0,6),v:R(62,78)});tone(2100,0,.07,'sine',.04,2700);tone(2300,.12,.08,'sine',.04,2900)}});
 /* losowa ryba: gatunek zależy od przynęty i pory dnia, daleki rzut częściej daje duże sztuki; waga ze wzoru a*L^b z odchyłką 8% */
-const roll=()=>{const t=B[bait].f,m=PORY[pora].f,wt=k=>t[k]*(m[k]||1),o=Object.keys(t).filter(k=>k!==g.k);let n=Math.random()*o.reduce((x,k)=>x+wt(k),0);g.k=o.find(k=>(n-=wt(k))<0)||o[0];const{len:[lo,hi],w:[a,b]}=F[g.k];g.len=Math.round(lo+Math.random()**(1.9-g.pow*.8)*(hi-lo));g.kg=Math.max(.005,Math.round(a*g.len**b*(.92+Math.random()*.16))/1000);g.fw=clamp(56+g.len*.95,64,170);g.full=svgimg(BOX,688,374,draw(g.k))};
-const confetti=(d,n=34)=>{if(calm)return;const e=document.createElement('div');e.className='cf';e.innerHTML=Array.from({length:n},()=>`<i style="--x:${R(0,98)}%;--c:${['#f6c65b','#e5482d','#5fd6c8','#fff','#7fb23c'][Math.random()*5|0]};--d:${R(1.3,2.8)}s;--w:${R(0,.5)}s;--mx:${R(-50,50)}px;--r:${R(-700,700)}deg"></i>`).join('');d.append(e);setTimeout(()=>e.remove(),3600)};
+/* złota ryba: jedno z każdych 20 brań, w losowym miejscu dwudziestki; 20-30 kg, bierze na każdą przynętę */
+const golden=()=>{let z=store.get('sandacz.zlota',null);if(!z||!(z.n<20))z={n:0,at:Math.floor(Math.random()*20)};const hit=z.n===z.at;z.n++;store.set('sandacz.zlota',z);return hit};
+const roll=()=>{if(golden()){g.k='zlota';g.kg=Math.round(R(20,30)*100)/100;g.len=Math.round(Math.cbrt(g.kg*1000/.0185));g.fw=195;g.full=svgimg(BOX,688,374,draw('zlota'));return}const t=B[bait].f,m=PORY[pora].f,wt=k=>t[k]*(m[k]||1),o=Object.keys(t).filter(k=>k!==g.k);let n=Math.random()*o.reduce((x,k)=>x+wt(k),0);g.k=o.find(k=>(n-=wt(k))<0)||o[0];const{len:[lo,hi],w:[a,b]}=F[g.k];g.len=Math.round(lo+Math.random()**(1.9-g.pow*.8)*(hi-lo));g.kg=Math.max(.005,Math.round(a*g.len**b*(.92+Math.random()*.16))/1000);g.fw=clamp(56+g.len*.95,64,170);g.full=svgimg(BOX,688,374,draw(g.k))};
+const confetti=(d,n=34,gold)=>{if(calm)return;const e=document.createElement('div');e.className='cf';e.innerHTML=Array.from({length:n},()=>`<i style="--x:${R(0,98)}%;--c:${(gold?['#ffd54a','#ffb300','#fff2b0','#fff','#ffc62e']:['#f6c65b','#e5482d','#5fd6c8','#fff','#7fb23c'])[Math.random()*5|0]};--d:${R(1.3,2.8)}s;--w:${R(0,.5)}s;--mx:${R(-50,50)}px;--r:${R(-700,700)}deg"></i>`).join('');d.append(e);setTimeout(()=>e.remove(),3600)};
 const landed=()=>{const f=F[g.k],all=store.get('sandacz.gra',{}),old=all[g.k],rec=!old||g.kg>old.kg;all[g.k]={len:Math.max(g.len,old?.len||0),kg:Math.max(g.kg,old?.kg||0),n:(old?.n||0)+1};store.set('sandacz.gra',all);records();
- sheet(g.k,`${rec?`<span class="badge">${old?'Nowy rekord':'Nowy gatunek'}</span>`:''}<p class="big2"><span><b id="ckg">${kg(g.kg)}</b>waga</span><span><b id="ccm">${g.len} cm</b>długość</span></p><p>${!old?`Masz już ${Object.keys(all).length} z ${keys.length} gatunków w grze.`:rec?'Najcięższa ryba tego gatunku w grze!':`Rekord gatunku w grze: ${kg(old.kg)}.`}</p>`,g.casts?'Łów dalej':'Zakończ rundę');
- count($('ckg'),g.kg,kg);count($('ccm'),g.len,v=>Math.round(v)+' cm');if(rec)confetti($('sheet'));[523,659,784,...rec?[1047]:[]].forEach((n,i)=>tone(n,i*.11,.32,'triangle',.11))};
+ const gold=g.k==='zlota';sheet(g.k,`${gold||rec?`<span class="badge">${gold?'Trafia się raz na 20 brań':old?'Nowy rekord':'Nowy gatunek'}</span>`:''}<p class="big2"><span><b id="ckg">${kg(g.kg)}</b>waga</span><span><b id="ccm">${g.len} cm</b>długość</span></p><p>${gold?`Pomyśl trzy życzenia. ${old?`Twoja największa złota ryba: ${kg(all.zlota.kg)}.`:'To Twoja pierwsza złota ryba!'}`:!old?`Masz już ${keys.filter(k=>all[k]).length} z ${keys.length} gatunków w grze.`:rec?'Najcięższa ryba tego gatunku w grze!':`Rekord gatunku w grze: ${kg(old.kg)}.`}</p>`,g.casts?'Łów dalej':'Zakończ rundę');
+ count($('ckg'),g.kg,kg);count($('ccm'),g.len,v=>Math.round(v)+' cm');if(gold||rec)confetti($('sheet'),gold?80:34,gold);[523,659,784,...gold?[1047,1319,1568]:rec?[1047]:[]].forEach((n,i)=>tone(n,i*.11,.32,'triangle',.11))};
 const lost=t=>{say(t);tone(300,0,.4,'sawtooth',.05,90);buzz(30);ends()};
 const step=dt=>{g.t+=dt;const T=g.t;
  if(g.s==='charge'){const k=(T/.95)%2;g.pow=k<1?k:2-k;g.rod=lerp(g.rod,1.35*g.pow+.2,Math.min(1,dt*14))}
  else if(g.s==='cast'){g.rod=T<.16?lerp(g.rod,-.35,.45):lerp(g.rod,0,dt*4);const k=clamp((T-.1)/.85,0,1);if(!g.o)g.o=tip();const A=g.o;g.x=lerp(A[0],g.tx,k);g.y=lerp(A[1],SURF,k*k)-Math.sin(k*Math.PI)*(60+g.pow*60);
   if(k===1){g.o=null;g.s='wait';g.t=0;roll();g.wait=2+Math.random()*3.2;g.nib=g.wait>3?R(1.1,g.wait-1.5):9;g.side=g.tx-L>150?-1:1;say(`Rzut na ${g.m} m. Zacinaj dopiero, gdy przycisk zmieni kolor.`);splash(g.x,16,.9);noise(.35,1400,.22,350);tone(210,0,.16,'sine',.1,80)}}
- else if(g.s==='wait'){g.y=Math.min(SURF+T*75,g.deep())+Math.sin(T*2.4)*3;if(g.nib<T){g.nib=99;ripple(g.x,.35);g.tw=.45;tone(420,0,.05);buzz(18)}if(T>g.wait){g.s='bite';g.t=0;label('Zatnij!',true);buzz([90,50,90]);say('Branie!');ripple(g.x,.9);tone(880,0,.12,'square',.05);tone(1175,.13,.18,'square',.05)}}
- else if(g.s==='bite'){g.y=g.deep()+12+Math.sin(T*40)*4;if(T>1.3)lost('Ryba wypluła przynętę. Następnym razem zatnij szybciej.')}
+ else if(g.s==='wait'){g.y=Math.min(SURF+T*75,g.deep())+Math.sin(T*2.4)*3;if(g.nib<T){g.nib=99;ripple(g.x,.35);g.tw=.45;tone(420,0,.05);buzz(18)}if(T>g.wait){g.s='bite';g.t=0;label('Zatnij!',true);buzz([90,50,90]);say(g.k==='zlota'?'Złota ryba! Zacinaj!':'Branie!');if(g.k==='zlota')[1319,1568,2093].forEach((n,i)=>tone(n,.3+i*.09,.3,'sine',.07));ripple(g.x,.9);tone(880,0,.12,'square',.05);tone(1175,.13,.18,'square',.05)}}
+ else if(g.s==='bite'){g.y=g.deep()+12+Math.sin(T*40)*4;if(T>1.3)lost(g.k==='zlota'?'Złota ryba odpłynęła. Jeszcze wróci.':'Ryba wypluła przynętę. Następnym razem zatnij szybciej.')}
  else if(g.s==='fight'){g.pull=Math.sin(T*1.7)+Math.sin(T*2.9+1);const w=Math.min(1.7,.5+Math.cbrt(g.kg)*.45);
   g.ten+=((g.hold?46:-52)+g.pull*13*w)*dt;g.ten=Math.max(0,g.ten);if(g.hold)g.dist-=(30-7*w)*dt;else g.dist=Math.min(110,g.dist+3*dt);
   g.slack=g.ten<12?g.slack+dt:0;$('needle').style.left=Math.min(100,g.ten)+'%';$('near').style.width=clamp(100-g.dist,0,100)+'%';$('far').textContent=`do brzegu ${Math.max(1,Math.ceil(g.m*g.dist/100))} m`;
@@ -602,6 +606,8 @@ g.deep=()=>Math.max(SURF+34,Math.min(SURF+96,YB-26));
 const rodA=()=>-2.585+g.rod,tip=()=>{const a=rodA(),bend=g.s==='fight'?g.ten*.45:g.s==='bite'?12:g.tw>0?5:0;return[HAND[0]+Math.cos(a)*122-bend*.12,HAND[1]+Math.sin(a)*122+bend]};
 const seg=(x0,y0,x1,y1,x2,y2)=>{c.beginPath();c.moveTo(x0,y0);c.quadraticCurveTo(x1,y1,x2,y2);c.stroke()};
 const flt=k=>{c.scale(k,k);c.strokeStyle='#ffe08a';c.lineWidth=2.6;c.beginPath();c.moveTo(0,-24);c.lineTo(0,-8);c.stroke();c.fillStyle='#e5482d';c.beginPath();c.ellipse(0,1,7,11,0,Math.PI,TAU);c.fill();c.fillStyle='#fff';c.beginPath();c.ellipse(0,1,7,13,0,0,Math.PI);c.fill()};
+/* blask i iskry wokół złotej ryby */
+const glow=(x,y,t)=>{const q=c.createRadialGradient(x,y,8,x,y,130);q.addColorStop(0,'#ffe27acc');q.addColorStop(1,'#ffd24a00');c.fillStyle=q;c.fillRect(x-130,y-130,260,260);c.fillStyle='#fffbe0';for(let i=0;i<9;i++){const a=i*2.4+t*.5,d=48+(i*31)%62,r=5*Math.abs(Math.sin(t*3+i*1.7)),u=x+Math.cos(a)*d*1.2,v=y+Math.sin(a)*d*.7;c.beginPath();c.moveTo(u,v-r);c.lineTo(u+r*.25,v-r*.25);c.lineTo(u+r,v);c.lineTo(u+r*.25,v+r*.25);c.lineTo(u,v+r);c.lineTo(u-r*.25,v+r*.25);c.lineTo(u-r,v);c.lineTo(u-r*.25,v-r*.25);c.fill()}};
 const show=(t,dt)=>{if(!bgA||!grad)return;const P=PORY[pora],bot=TOP+VH,R0=L+VW,night=pora==='noc';if(calm)t=0;
  c.setTransform(1,0,0,1,0,0);c.drawImage(bgA,0,0);c.setTransform(PX,0,0,PX,-L*PX,-TOP*PX);c.lineCap='round';
  /* ptaki i śnieg */
@@ -622,8 +628,8 @@ const show=(t,dt)=>{if(!bgA||!grad)return;const P=PORY[pora],bot=TOP+VH,R0=L+VW,
  /* wędka, żyłka, spławik, przynęta */
  const idle=g.s==='idle'||g.s==='over'||g.s==='charge',[tx,ty]=tip(),fight=g.s==='fight',live=g.s==='wait'||g.s==='bite',flo=bait!=='guma'&&bait!=='wobler';
  let X=g.x,Y=g.y;if(idle){X=tx+Math.sin(t*1.6)*5-(g.s==='charge'?-g.pow*14:0);Y=ty+56}
- if(live){const p=g.s==='bite'?1:clamp((g.t-g.wait+1.7)/1.7,0,1);if(p>0){const e=p*p*(3-2*p);wr(sil[g.len%2],lerp(L+(g.side<0?-90:VW+90),X+g.side*4,e),Y+(1-e)*36,g.fw,-g.side,t*7,.07,0,0)}c.globalAlpha=1}
- if(fight){const want=g.hold?1:-1;g.face+=(want-g.face)*Math.min(1,dt*6);const q=Math.abs(g.face)<.4?.4*Math.sign(g.face||1):g.face;c.save();c.translate(X,Y);c.scale(Math.abs(q),1);wr(sil[0],0,0,g.fw,Math.sign(q),t*15,.12,-.24*Math.sign(q)+g.pull*.08,0);c.restore();c.globalAlpha=1}
+ if(live){const p=g.s==='bite'?1:clamp((g.t-g.wait+1.7)/1.7,0,1);if(p>0){const e=p*p*(3-2*p);const ax=lerp(L+(g.side<0?-90:VW+90),X+g.side*4,e),ay=Y+(1-e)*36;if(g.k==='zlota')glow(ax+g.side*90,ay,t);wr(g.k==='zlota'?g.full:sil[g.len%2],ax,ay,g.fw,-g.side,t*7,.07,0,0)}c.globalAlpha=1}
+ if(fight){const want=g.hold?1:-1;g.face+=(want-g.face)*Math.min(1,dt*6);const q=Math.abs(g.face)<.4?.4*Math.sign(g.face||1):g.face;c.save();c.translate(X,Y);c.scale(Math.abs(q),1);if(g.k==='zlota')glow(-90*Math.sign(q),0,t);wr(g.k==='zlota'?g.full:sil[0],0,0,g.fw,Math.sign(q),t*15,.12,-.24*Math.sign(q)+g.pull*.08,0);c.restore();c.globalAlpha=1}
  c.strokeStyle=fight&&g.ten>74?'#ffb09c':'#fff';c.globalAlpha=.85;c.lineWidth=1.2;const ws=live&&flo?wave(X,t):0,fl=live&&flo?(g.s==='bite'?16+Math.sin(g.t*30)*3:g.tw>0?7:0):0;
  if(g.s!=='leap'){if(live&&flo){seg(tx,ty,(tx+X)/2,(ty+ws)/2+22,X,ws+fl-20);c.beginPath();c.moveTo(X,ws+fl+10);c.lineTo(X,Y-6);c.stroke()}else seg(tx,ty,(tx+X)/2,(ty+Y)/2+(idle||fight?0:g.s==='cast'?-10:20),X,Y)}c.globalAlpha=1;
  if(!fight&&g.s!=='leap'){const im=bimg[bait];if(im.naturalWidth){c.save();c.translate(X,Y);if(idle)c.rotate(Math.PI/2);c.drawImage(im,-20,-14,40,28);c.restore()}
@@ -637,7 +643,7 @@ const show=(t,dt)=>{if(!bgA||!grad)return;const P=PORY[pora],bot=TOP+VH,R0=L+VW,
  /* bąbelki, krople, powierzchnia */
  if(!calm&&Math.random()<dt*.9)bubbles(R(L,R0),bot-70,3);c.strokeStyle='#e4fbfb';c.lineWidth=1.1;for(const b of bub){b.y-=(16+b.r*9)*dt;b.x+=Math.sin(t*3+b.p)*8*dt;c.globalAlpha=.65;c.beginPath();c.arc(b.x,b.y,b.r,0,TAU);c.stroke()}bub=bub.filter(b=>b.y>SURF+4).slice(-90);
  c.globalAlpha=night?.45:.8;c.strokeStyle='#e9fbfb';c.lineWidth=1.8;c.beginPath();top.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke();for(const r of rip){r.t+=dt;const q=clamp(1-r.t/1.5,0,1)*r.a;if(q){c.globalAlpha=q*.8;c.lineWidth=1.6;for(const m of[1,.55]){c.beginPath();c.ellipse(r.x,SURF+3,(12+r.t*56)*m,(3+r.t*8)*m,0,0,TAU);c.stroke()}}}rip=rip.filter(r=>r.t<3);c.globalAlpha=1;
- if(g.s==='leap'){const k=clamp(g.t/1.35,0,1),x=lerp(655,wide?590:L+VW*.42,k),y=SURF+16-Math.sin(Math.min(1,k*1.08)*Math.PI*.8)*(wide?110:150);c.strokeStyle='#fff';c.lineWidth=1.2;const w=Math.max(120,g.fw*1.15);seg(tx,ty,(tx+x)/2,(ty+y)/2,x,y);wr(g.full,x,y,w,1,t*24,.13,-.95+k*.9,0);if(Math.random()<dt*36)drop.push({x:x-R(0,w*.7),y:y+R(0,30),vx:R(-20,20),vy:R(0,40),r:R(1,2.6)})}
+ if(g.s==='leap'){const k=clamp(g.t/1.35,0,1),x=lerp(655,wide?590:L+VW*.42,k),y=SURF+16-Math.sin(Math.min(1,k*1.08)*Math.PI*.8)*(wide?110:150);c.strokeStyle='#fff';c.lineWidth=1.2;const w=Math.max(120,g.fw*1.15);if(g.k==='zlota')glow(x-w*.35,y+20,t);seg(tx,ty,(tx+x)/2,(ty+y)/2,x,y);wr(g.full,x,y,w,1,t*24,.13,-.95+k*.9,0);if(Math.random()<dt*36)drop.push({x:x-R(0,w*.7),y:y+R(0,30),vx:R(-20,20),vy:R(0,40),r:R(1,2.6)})}
  c.fillStyle='#e9fbfb';for(const d of drop){d.vy+=520*dt;d.x+=d.vx*dt;d.y+=d.vy*dt;c.beginPath();c.arc(d.x,d.y,d.r,0,TAU);c.fill()}drop=drop.filter(d=>d.y<SURF+4);
  /* trzciny z przodu */
  const rd=(x,h,i)=>{const s=Math.sin(t*.8+i)*8,y=bot-h;c.strokeStyle=night?'#0c2620':i%2?'#2f5f3c':'#4b8048';c.lineWidth=5;seg(x,bot,x,bot-h*.5,x+s+(i%3-1)*14,y);if(i%2){c.strokeStyle=night?'#22140c':'#6b3d22';c.lineWidth=11;const q=x+s+(i%3-1)*14;c.beginPath();c.moveTo(q,y+4);c.lineTo(q-s*.1,y+36);c.stroke()}};
@@ -708,14 +714,14 @@ let log=store.get('sandacz.log',[]),gone=null,fresh=null;if(!Array.isArray(log))
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 const pl=d=>String(d).split('-').reverse().join('.');
 const cm=n=>Number(n).toLocaleString('pl-PL');
-const NAME=Object.fromEntries(keys.map(k=>[F[k].n,k]));
+const NAME=Object.fromEntries([...keys,'zlota'].map(k=>[F[k].n,k]));
 const thumb=sp=>{const t=document.createElement('template');t.innerHTML=`<svg viewBox="${BOX}" aria-hidden="true">${NAME[sp]?draw(NAME[sp]):'<path d="M0 0C60-60 180-60 250-6L300-40V40L250 6C180 60 60 60 0 0Z" fill="#7f9ba1"/>'}</svg>`;return t.content.firstChild};
 const line=(big,small,name,sub)=>{const li=document.createElement('li'),a=document.createElement('strong'),b=document.createElement('span');a.textContent=big;b.textContent=name;for(const[e,t]of[[a,small],[b,sub]])if(t){const x=document.createElement('small');x.textContent=t;e.append(x)}li.append(thumb(name),a,b);return li};
 const empty=t=>{const li=document.createElement('li');li.style.display='block';li.textContent=t;return li};
 function records(){album();const m=new Map();for(const r of log){const o=m.get(r.sp);if(!o)m.set(r.sp,{top:r,kg:r.kg||0,n:1});else{o.n++;o.kg=Math.max(o.kg,r.kg||0);if(r.len>o.top.len)o.top=r}}
  const rows=[...m].sort((a,b)=>a[0].localeCompare(b[0],'pl'));$('rlog').replaceChildren(...rows.length?rows.map(([sp,o])=>line(cm(o.top.len)+' cm',o.kg?'maks. '+kg(o.kg):'',sp,[pl(o.top.day),o.top.spot,o.n+' '+plural(o.n,'wpis','wpisy','wpisów')].filter(Boolean).join(', '))):[empty('Zapisz połów, a rekord gatunku pojawi się tutaj.')]);
  const no=keys.map(k=>F[k].n).filter(n=>!m.has(n));$('rnone').textContent=rows.length&&no.length?'Jeszcze bez rekordu: '+no.join(', ')+'.':'';
- const gr=store.get('sandacz.gra',{}),gk=keys.filter(k=>gr[k]).sort((a,b)=>F[a].n.localeCompare(F[b].n,'pl'));$('glog').replaceChildren(...gk.length?gk.map(k=>line(gr[k].len+' cm','maks. '+kg(gr[k].kg),F[k].n,`Złowiona ${gr[k].n} ${gr[k].n===1?'raz':'razy'}`)):[empty('Złów pierwszą rybę w zakładce Połów.')])}
+ const gr=store.get('sandacz.gra',{}),gk=keys.filter(k=>gr[k]).sort((a,b)=>F[a].n.localeCompare(F[b].n,'pl'));if(gr.zlota)gk.unshift('zlota');$('glog').replaceChildren(...gk.length?gk.map(k=>line(gr[k].len+' cm','maks. '+kg(gr[k].kg),F[k].n,`Złowiona ${gr[k].n} ${gr[k].n===1?'raz':'razy'}`)):[empty('Złów pierwszą rybę w zakładce Połów.')])}
 $('jt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const x of $('jt').children){const on=x===b;x.setAttribute('aria-pressed',on);$(x.dataset.t).hidden=!on}});
 const paint=()=>{records();log.sort((a,b)=>a.day<b.day?1:a.day>b.day?-1:b.id-a.id);const L=$('log');L.textContent='';
  if(!log.length){const li=document.createElement('li');li.style.display='block';li.textContent='Dziennik jest pusty. Zapisz pierwszą rybę, a pojawi się tutaj.';L.append(li)}
