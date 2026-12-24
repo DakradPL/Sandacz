@@ -1,6 +1,6 @@
 # Sandacz Mała Wieś
 
-Interaktywna aplikacja o Stowarzyszeniu Wędkarskim Sandacz Mała Wieś: gra w łowienie losowych ryb, aktualności, rodzaje zawodów, plan zawodów o Puchar Sandacza z kalkulatorem punktów, baza 15 ryb z quizem i dziennik połowów z rekordami.
+Interaktywna aplikacja o Stowarzyszeniu Wędkarskim Sandacz Mała Wieś: gra w łowienie losowych ryb, aktualności, rodzaje zawodów, plan zawodów o Puchar Sandacza z kalkulatorem punktów, baza 20 ryb z quizem i dziennik połowów z rekordami.
 
 Aplikacja to `index.html`, logo w pliku `logo.webp` i zdjęcia w folderze `zdjecia` oraz czcionki (licencja OFL) w folderze `czcionki`. Trzymaj je w jednym folderze. Otwórz `index.html` w przeglądarce albo opublikuj na dowolnym hostingu stron statycznych. Nie wymaga budowania ani serwera.
 
@@ -17,6 +17,9 @@ Folder `android` zawiera małą aplikację, która wyświetla tę stronę z plik
 - Dziennik i rekordy gry zapisują się w `localStorage` przeglądarki.
 - Streszczenia aktualności są w tablicy `NEWS`. Najnowsze posty wczytuje oficjalna wtyczka strony Facebooka, po zgodzie użytkownika.
 - Przynęty i to, jakie ryby na nie biorą, są w obiekcie `B`, a wpływ pory dnia w obiekcie `PORY`.
+- Zanęty są w obiekcie `Z`. Każda działa na trzy rzuty (`FEED`) i dodaje swoje gatunki do losowania.
+- Szerokość zielonego pola przy holu liczy funkcja `zone` z wagi ryby: od 56% paska do 20% przy 30 kg.
+- Ekran startowy z logo to element `#start` na początku `index.html`.
 - Złota ryba (20–30 kg) trafia się w jednym z każdych 20 brań, losuje ją funkcja `golden`. Po wyłowieniu okazuje się karpiem, szczupakiem, amurem albo linem (lista `GOLD`).
 - Scenę łowienia rysuje na płótnie funkcja `show`, przebieg gry liczy `step`. Dźwięki są syntezowane w przeglądarce, bez plików.
 - Obrazki do aktualności i zawodów są w obiekcie `PIC`. Animacje wyłączają się przy systemowym ograniczeniu ruchu.

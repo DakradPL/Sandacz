@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Sandacz Mała Wieś</title>
-<meta name="claude:search" content="Interaktywna aplikacja Stowarzyszenia Wędkarskiego Sandacz Mała Wieś. Zawiera animowaną grę w łowienie z wyborem przynęty, siły rzutu i pory dnia, aktualności, sześć rodzajów zawodów z kalkulatorem punktów, bazę piętnastu ryb z quizem cieni i dziennik połowów z rekordami. Sześć zakładek z dolnym menu i spławikiem, zdjęcia stawów, fale, pływające ryby, kolory wody i złota. Aplikacja wędkarska, strona klubu, fishing game.">
+<meta name="claude:search" content="Interaktywna aplikacja Stowarzyszenia Wędkarskiego Sandacz Mała Wieś. Zawiera animowaną grę w łowienie z wyborem przynęty, siły rzutu i pory dnia, aktualności, sześć rodzajów zawodów z kalkulatorem punktów, bazę dwudziestu ryb z quizem cieni i dziennik połowów z rekordami. Sześć zakładek z dolnym menu i spławikiem, zdjęcia stawów, fale, pływające ryby, kolory wody i złota. Aplikacja wędkarska, strona klubu, fishing game.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
 @font-face{font-family:"Source Sans 3";font-weight:400;font-display:swap;src:url(czcionki/source-sans-3-latin-400-normal.woff2) format("woff2");unicode-range:U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
@@ -55,8 +55,8 @@ img{max-width:100%;height:auto;display:block}.big{width:min(100%,380px);justify-
 .play{position:absolute;left:max(5vw,16px);right:max(5vw,16px);max-width:560px;color:#fff;display:grid}
 .play output{font-weight:600;display:flex;align-items:end;line-height:1.35}
 .meter{position:relative}.meter i{position:absolute;background:#fff;border-radius:4px;box-shadow:0 0 0 2px #06222b}
-#bait svg,#blist svg{flex:none;width:44px;height:30px}
-#blist button{display:flex;align-items:center;gap:14px;width:100%;margin-top:8px;padding:10px 12px;border-color:var(--line);text-align:left;font-weight:400;line-height:1.35}#blist b{display:block;font-size:18px}#blist button[aria-pressed=true]{border-color:var(--ink)}
+#blist svg,#zlist svg{flex:none;width:44px;height:30px}
+#blist button,#zlist button{display:flex;align-items:center;gap:14px;width:100%;margin-top:8px;padding:10px 12px;border-color:var(--line);text-align:left;font-weight:400;line-height:1.35}#blist b,#zlist b{display:block;font-size:18px}#blist button[aria-pressed=true],#zlist button[aria-pressed=true]{border-color:var(--ink)}
 #act{width:100%;-webkit-touch-callout:none;touch-action:none;user-select:none;-webkit-user-select:none;color:#fff}
 
 .types{border-bottom:2px solid var(--ink)}details{border-top:2px solid var(--ink)}
@@ -122,6 +122,8 @@ nav a{transition:color .25s}nav a svg{transition:transform .3s cubic-bezier(.3,1
 #bob svg{width:20px;height:30px;stroke:none;animation:bobb 2.2s ease-in-out infinite;transform-origin:50% 80%}
 @keyframes bobb{0%,to{transform:rotate(-9deg)}50%{transform:translateY(3px) rotate(9deg)}}
 
+#start{position:fixed;inset:0;z-index:99;background:#000;display:grid;place-items:center;transition:opacity .4s}#start.off{opacity:0;pointer-events:none}#start img{width:min(78vw,72vh,520px);height:auto}
+
 /* ---------- łowisko ---------- */
 #polow{background:#0f4553;user-select:none;-webkit-user-select:none}
 #scene{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation}
@@ -135,8 +137,8 @@ nav a{transition:color .25s}nav a svg{transition:transform .3s cubic-bezier(.3,1
 .hud button{width:46px;padding:0;justify-content:center}.hud svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .play{z-index:2;gap:10px;bottom:16px}
 .play output{min-height:2.7em;font-size:18px;text-shadow:0 1px 5px #001b24,0 0 14px #001b24}
-.ctl{display:grid;grid-template-columns:92px 1fr;gap:10px}
-#bait{display:grid;justify-items:center;gap:0;padding:4px;width:auto;border-color:#ffffff70;font-size:14px;line-height:1.1;background:#06222bcc;border-radius:18px;transition:opacity .25s,transform .12s}#bait:disabled{opacity:.4}
+.ctl{display:grid;grid-template-columns:118px 1fr;gap:8px 10px}#act{grid-area:1/2/3/3}
+#bait,#feed{display:flex;align-items:center;gap:5px;padding:3px 6px;min-height:48px;white-space:nowrap;border-color:#ffffff70;font-size:14px;line-height:1.1;text-align:left;background:#06222bcc;border-radius:16px;transition:opacity .25s,transform .12s}#bait:disabled,#feed:disabled{opacity:.45}#bait svg,#feed svg{width:27px;height:24px;flex:none}#bait span,#feed span{flex:1}
 #act{min-height:66px;font-size:20px;border-radius:18px;border:0;background:linear-gradient(#e2502f,#bd3216);box-shadow:0 6px 0 #7c1e0a,0 10px 22px #0006;transition:none}
 #act:active{transform:translateY(5px);box-shadow:0 1px 0 #7c1e0a}
 #act.now{background:linear-gradient(#ffe48f,#f6b93b);color:#3b2100;box-shadow:0 6px 0 #a36a08;animation:shake .16s linear infinite}
@@ -146,15 +148,15 @@ nav a{transition:color .25s}nav a svg{transition:transform .3s cubic-bezier(.3,1
 .meter{height:20px;border-radius:10px;background:linear-gradient(90deg,#6b8f98 0 12%,#4fbf7c 12% 66%,#f6c65b 74%,#e5482d 86%)}
 .meter i{top:-6px;width:8px;height:32px;margin-left:-4px}
 .near{height:6px;border-radius:3px;background:#ffffff30;overflow:hidden}.near i{display:block;height:100%;background:#ffd676;border-radius:3px;width:0}
-@media(max-height:480px){#polow{min-height:300px}.title{grid-template-columns:46px 1fr;top:6px;right:auto;max-width:350px}.title h1{font-size:17px;color:#fff}.hud{top:6px;left:auto}#score{margin:0}.play{max-width:340px;gap:7px;bottom:12px}#act{min-height:56px}#bait svg{height:24px}.play output{font-size:16px;min-height:2.7em}}
+@media(max-height:480px){#polow{min-height:300px}.title{grid-template-columns:46px 1fr;top:6px;right:auto;max-width:350px}.title h1{font-size:17px;color:#fff}.hud{top:6px;left:auto}#score{margin:0}.play{max-width:340px;gap:7px;bottom:12px}#act{min-height:56px;grid-area:auto}.ctl{grid-template-columns:104px 104px 1fr}.play{max-width:430px!important}.play output{font-size:16px;min-height:2.7em}}
 @media(max-height:560px) and (max-width:480px){.title{grid-template-columns:50px 1fr}.title h1{font-size:17px}.hud{top:66px}}
 
 @media(max-height:700px){#mbox:not([hidden])+output{position:absolute;clip-path:inset(50%);width:1px;height:1px;min-height:0;overflow:hidden}}
-@media(max-width:340px){#act{font-size:18px;padding-inline:8px}.ctl{grid-template-columns:84px 1fr}}
+@media(max-width:340px){#act{font-size:18px;padding-inline:8px}.ctl{grid-template-columns:112px 1fr}}
 
 /* ---------- okna ---------- */
 dialog{border:0;border-radius:24px;padding:0 20px 20px;box-shadow:0 24px 60px #0008}dialog[open]{animation:pop .38s cubic-bezier(.2,1.35,.4,1)}@keyframes pop{from{opacity:0;transform:translateY(40px) scale(.93)}}
-#baits{padding-top:18px}
+#baits,#feeds{padding-top:18px}#zlist small{display:block;font-size:15px;opacity:.8}
 .tank{position:relative;overflow:hidden;margin:0 -20px 14px;padding:14px 14px 18px;background:radial-gradient(120% 90% at 30% 0,#7ccbd0,#2b8293 45%,#0c4353);border-radius:24px 24px 0 0}
 .zl .tank{background:radial-gradient(120% 90% at 40% 10%,#fff3b8,#e79a12 55%,#8a4a04)}.tank svg{max-height:30vh}#sfish{animation:swim 4s ease-in-out infinite}
 @keyframes swim{0%,to{transform:translate(1.5%,1%) rotate(-1.2deg)}50%{transform:translate(-1.5%,-2%) rotate(1.4deg)}}
@@ -162,7 +164,7 @@ dialog{border:0;border-radius:24px;padding:0 20px 20px;box-shadow:0 24px 60px #0
 @keyframes up{to{transform:translate(14px,-46vh)}}
 .badge{display:inline-block;justify-self:start;background:#f6c65b;color:#2d1d00;font-weight:700;border-radius:20px;padding:5px 14px;animation:pop .5s .5s cubic-bezier(.2,1.8,.4,1) backwards}
 .pn{display:flex;gap:10px;margin-top:18px}.pn button{flex:1;margin:0!important}.pn .ar{flex:0 0 56px;padding:0;font-size:24px}
-#blist button{border-radius:16px;transition:transform .12s}#blist svg{width:62px;height:46px;border-radius:12px;background:linear-gradient(#4f9fae,#125061)}
+#blist button,#zlist button{border-radius:16px;transition:transform .12s}#blist svg,#zlist svg{width:62px;height:46px;border-radius:12px;background:linear-gradient(#4f9fae,#125061)}
 .cf{position:fixed;inset:0;pointer-events:none;overflow:hidden;border-radius:24px}.cf i{position:absolute;left:var(--x);top:-20px;width:11px;height:14px;border-radius:60% 60% 50% 50%;background:var(--c);animation:fall var(--d) cubic-bezier(.3,.2,.7,1) var(--w) forwards}
 @keyframes fall{to{transform:translate(var(--mx),105vh) rotate(var(--r))}}
 
@@ -223,6 +225,8 @@ form{background:light-dark(#e8f3f3,#14323c);border-radius:22px;padding:18px}
 </style>
 </head>
 <body>
+<div id="start"><img src="logo.webp" width="770" height="770" alt="Sandacz Mała Wieś"></div>
+<script>/* logo na czarnym tle przez 3 sekundy od chwili, gdy je widać */{const e=document.getElementById('start'),i=e.firstElementChild,go=()=>requestAnimationFrame(()=>setTimeout(()=>{e.classList.add('off');setTimeout(()=>e.remove(),450)},3000));i.decode().then(go,go)}</script>
 <nav aria-label="Menu"><a href="#aktualnosci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2h-1M7.500 9h6M7.500 12.500h6M7.500 16h4"/></svg>Aktualności</a><a href="#polow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21 15 3M15 3c4 3 5 7 5 11M20 14v2a2.5 2.5 0 1 1-4 0"/></svg>Połów</a><a href="#puchar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H3c0 3 1 5 4 5M17 6h4c0 3-1 5-4 5M12 14v4M8 21h8"/></svg>Zawody</a><a href="#ryby"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c3-5 9-6 14-1l4-3v8l-4-3c-5 5-11 4-14-1zM7.5 11.2v.1"/></svg>Ryby</a><a href="#dziennik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8 3v18M11 8h5M11 12h5"/></svg>Dziennik</a><a href="#stowarzyszenie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 4.500a3.500 3.500 0 0 1 0 6.300M18 14.500c2.200.8 3.500 2.700 3.500 5.500"/></svg>O nas</a><span id="bob"></span></nav>
 
 <header id="polow">
@@ -232,7 +236,7 @@ form{background:light-dark(#e8f3f3,#14323c);border-radius:22px;padding:18px}
 <div class="play">
 <div id="mbox" hidden><div><span>Napięcie żyłki</span><span id="far"></span></div><div class="meter"><i id="needle"></i></div><div class="near"><i id="near"></i></div></div>
 <output id="msg" aria-live="polite"></output>
-<div class="ctl"><button id="bait" type="button" aria-haspopup="dialog"></button><button id="act" type="button">Zarzuć wędkę</button></div>
+<div class="ctl"><button id="bait" type="button" aria-haspopup="dialog"></button><button id="feed" type="button" aria-haspopup="dialog"></button><button id="act" type="button">Zarzuć wędkę</button></div>
 </div>
 </header>
 
@@ -312,7 +316,7 @@ form{background:light-dark(#e8f3f3,#14323c);border-radius:22px;padding:18px}
 <div class="sum" id="sum"></div>
 <div class="two">
 <form id="form">
-<label for="sp">Gatunek<select id="sp"><option>Sandacz</option><option>Szczupak</option><option>Sum</option><option>Boleń</option><option>Okoń</option><option>Jaź</option><option>Kleń</option><option>Karp</option><option>Płotka</option><option>Jesiotr</option><option>Ukleja</option><option>Węgorz</option><option>Lin</option><option>Amur</option><option>Wzdręga</option><option>Leszcz</option><option>Karaś</option><option>Inny</option></select></label>
+<label for="sp">Gatunek<select id="sp"><option>Sandacz</option><option>Szczupak</option><option>Sum</option><option>Boleń</option><option>Okoń</option><option>Jaź</option><option>Kleń</option><option>Karp</option><option>Płotka</option><option>Jesiotr</option><option>Ukleja</option><option>Węgorz</option><option>Lin</option><option>Amur</option><option>Wzdręga</option><option>Ciosa</option><option>Tołpyga</option><option>Piskorz</option><option>Sielawa</option><option>Leszcz</option><option>Karaś</option><option>Inny</option></select></label>
 <label for="len">Długość (cm)<input id="len" type="number" inputmode="decimal" min="1" max="300" step="0.5" required></label>
 <label for="kg">Waga (kg)<input id="kg" type="number" inputmode="decimal" min="0.001" max="300" step="any" placeholder="opcjonalnie"></label>
 <label for="day">Data<input id="day" type="date" required></label>
@@ -345,6 +349,7 @@ form{background:light-dark(#e8f3f3,#14323c);border-radius:22px;padding:18px}
 <p>Zdjęcia stawów: VVerka5, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pl">CC BY-SA 4.0</a>, 2018, zmniejszone i przycięte (<a href="https://commons.wikimedia.org/wiki/File:Budynek_i_stawy_(po_N_stronie_szosy)_dawnej_cukrowni_w_Ma%C5%82ej_Wsi_(powiat_p%C5%82ocki)_w_2018_r._04.jpg">Połów</a>, <a href="https://commons.wikimedia.org/wiki/File:Budynek_i_stawy_(po_N_stronie_szosy)_dawnej_cukrowni_w_Ma%C5%82ej_Wsi_(powiat_p%C5%82ocki)_w_2018_r._10.jpg">Zawody</a>, <a href="https://commons.wikimedia.org/wiki/File:Stawy_(po_N_stronie_szosy)_dawnej_cukrowni_w_Ma%C5%82ej_Wsi_(powiat_p%C5%82ocki)_w_2018_r._02.jpg">Ryby</a>, <a href="https://commons.wikimedia.org/wiki/File:Stawy_(po_N_stronie_szosy)_dawnej_cukrowni_w_Ma%C5%82ej_Wsi_(powiat_p%C5%82ocki)_w_2018_r._01.jpg">Dziennik</a>). Zdjęcie lotnicze: ortofotomapa z <a href="https://www.geoportal.gov.pl/pl/dane/ortofotomapa-orto/">Geoportalu</a>, GUGiK.</p></footer>
 </div></section>
 </main>
+<dialog id="feeds" aria-labelledby="zh"><h2 id="zh">Wrzuć zanętę</h2><p>Działa na trzy rzuty. Zwabia wybrane gatunki, także takie, których sama przynęta nie skusi.</p><div id="zlist"></div></dialog>
 <dialog id="baits" aria-labelledby="bh"><h2 id="bh">Wybierz przynętę</h2><div id="blist"></div></dialog>
 <dialog id="sheet" aria-labelledby="sname"><div class="tank" id="tank"><svg id="sfish" viewBox="-22 -102 344 187" aria-hidden="true"></svg></div><h2 id="sname"></h2><div id="sbody"></div><div class="pn"><button class="ar" type="button" id="sprev" aria-label="Poprzednia ryba">‹</button><button class="go" type="button" id="sclose"></button><button class="ar" type="button" id="snext" aria-label="Następna ryba">›</button></div></dialog>
 
@@ -386,7 +391,16 @@ lin:{p:2,len:[18,55],w:[.0135,3.05],n:'Lin',l:'Tinca tinca',d:55,top:'#3f4a22',m
 amur:{p:1,len:[40,100],w:[.012,3.02],n:'Amur',l:'Ctenopharyngodon idella',d:42,top:'#5d6048',mid:'#b3ab7c',bel:'#f3ecd2',fin:'#6f6a4c',pat:'scales',dors:'mid',eye:'#d9c77a',
  look:'Wydłużone, walcowate ciało, duże łuski i szeroka głowa bez wąsików.',food:'Głównie rośliny wodne.',fact:'Pochodzi z Azji Wschodniej. Wpuszczano go do stawów, żeby ograniczał zarastanie.',q:'Przybyłem z Azji i jem głównie rośliny wodne.'},
 wzdrega:{p:2,len:[10,35],w:[.0105,3.12],n:'Wzdręga',l:'Scardinius erythrophthalmus',d:60,top:'#6a5a26',mid:'#dcb64e',bel:'#fbf0c4',fin:'#d3261c',pat:'',dors:'midback',eye:'#eda733',up:1,
- look:'Złociste boki, krwistoczerwone płetwy i pysk skierowany ku górze.',food:'Rośliny i owady zbierane spod powierzchni.',fact:'Płetwa grzbietowa jest wyraźnie przesunięta w stronę ogona.',q:'Mam złote boki, krwistoczerwone płetwy i pysk zwrócony w górę.'}};
+ look:'Złociste boki, krwistoczerwone płetwy i pysk skierowany ku górze.',food:'Rośliny i owady zbierane spod powierzchni.',fact:'Płetwa grzbietowa jest wyraźnie przesunięta w stronę ogona.',q:'Mam złote boki, krwistoczerwone płetwy i pysk zwrócony w górę.'},
+leszcz:{p:2,len:[20,70],w:[.0085,3.1],n:'Leszcz',l:'Abramis brama',d:71,top:'#5c5636',mid:'#bfae78',bel:'#f3ecd2',fin:'#5d5a52',pat:'',dors:'mid',anal:'long',eye:'#d9c77a',
+ look:'Bardzo wysokie, bocznie spłaszczone ciało, ciemne płetwy i długa płetwa odbytowa.',food:'Larwy, ślimaki i inne bezkręgowce wybierane z mułu.',fact:'Pysk wysuwa jak rurkę i wsysa nim pokarm z dna.',q:'Mam wysokie, płaskie ciało, a pysk wysuwam jak rurkę, żeby żerować w mule.'},
+ciosa:{p:1,len:[20,48],w:[.0045,3.05],n:'Ciosa',l:'Pelecus cultratus',d:32,top:'#46666a',mid:'#cfdad9',bel:'#fcfdfb',fin:'#98a09d',pat:'',dors:'midback',dx:26,anal:'long',pec:1,eye:'#e9e6cf',up:1,shape:'M0-15C50-22 130-23 262-10V9C205 26 150 42 96 37S18 12 0-15Z',
+ look:'Prosty grzbiet, wypukły brzuch z ostrym kilem, długie płetwy piersiowe i pysk skierowany ku górze.',food:'Skorupiaki i owady, większe osobniki także drobne ryby.',fact:'W Polsce stałą populację tworzy tylko w Zalewie Wiślanym.',prot:'Częściowa, poza populacją Zalewu Wiślanego',q:'Grzbiet mam prosty jak od linijki, a brzuch wypukły i ostry jak nóż.'},
+tolpyga:{p:1,len:[50,115],w:[.0115,3],n:'Tołpyga',l:'Hypophthalmichthys',d:61,top:'#53635f',mid:'#aebab4',bel:'#eff1ea',fin:'#5f6865',pat:'cloud',dors:'mid',anal:'long',ey:9,eye:'#d8cf9a',up:1,
+ look:'Wielka głowa, drobne łuski i oczy osadzone nisko, poniżej linii pyska.',food:'Plankton odfiltrowywany z wody.',fact:'Pochodzi z Azji. Na Pucharze Sandacza w 2026 roku złowiono dwie dłuższe niż metr.',q:'Filtruję plankton, a oczy mam niżej niż pysk.'},
+piskorz:{p:1,len:[12,28],w:[.0045,3],n:'Piskorz',l:'Misgurnus fossilis',look:'Węgorzowate ciało z podłużnymi, ciemnymi pasami i dziesięć wąsików wokół pyska.',food:'Drobne bezkręgowce z mulistego dna.',fact:'Gdy brakuje tlenu, połyka powietrze i oddycha jelitem.',prot:'Częściowa',q:'Mam dziesięć wąsików i pasy wzdłuż ciała, a powietrzem oddycham przez jelito.'},
+sielawa:{p:1,len:[14,32],w:[.006,3.1],n:'Sielawa',l:'Coregonus albula',d:35,top:'#3f6a70',mid:'#d3dedd',bel:'#fdfdfa',fin:'#8f9a98',pat:'',dors:'mid',adip:1,eye:'#ece8cf',up:1,
+ look:'Smukła i srebrna, z małą płetwą tłuszczową przed ogonem i żuchwą wysuniętą do przodu.',food:'Plankton zwierzęcy.',fact:'Należy do łososiowatych i zwykle żyje w chłodnych, głębokich jeziorach.',q:'Jestem srebrną krewną łososia i mam małą płetwę tłuszczową przed ogonem.'}};
 /* wygląd złotej ryby pod wodą: pole niewyliczalne, więc nie trafia do bazy, quizu ani przynęt */
 Object.defineProperty(F,'zlota',{value:{n:'Złota ryba',d:60,top:'#d98a06',mid:'#ffc62e',bel:'#fff3b0',fin:'#ff9d1c',pat:'scales',dors:'long',eye:'#fff'}});
 const eel=`<g><path d="M58-26C96-50 128-34 158-10S228 30 262 4 292-34 306-26 296 30 262 38 176 34 138 8 92-14 58 2Z" fill="#59603a"/>
@@ -399,9 +413,13 @@ const sturgeon=`<g><g fill="#7a7466"><path d="M206-20C212-44 224-50 234-46 238-3
 <g fill="#5b5546">${[0,1,2,3,4,5,6,7].map(i=>`<path d="M${70+i*17} ${-31+Math.abs(i-2)*1.3+(i>4?(i-4)*2:0)}l8-9 9 10z"/>`).join('')}${Array.from({length:15},(_,i)=>`<path d="M${72+i*12}-3l5-6 5 6-5 6z"/>`).join('')}</g>
 <path d="M60-26q14 24 -2 46" stroke="#0006" stroke-width="2.5" fill="none"/><path d="M68 12q28-2 34 12-20 10-36 0z" fill="#7a7466" stroke="#0003"/>
 <path d="M18 13l-2 14M23 14v14M28 15l1 14M33 16l3 13" stroke="#6b6456" stroke-width="2.4" stroke-linecap="round"/><path d="M34 14q8 5 14 1" stroke="#1c241c" stroke-width="2.4" fill="none"/><circle cx="38" cy="-9" r="4.2" fill="#e2d9a8"/><circle cx="38" cy="-9" r="2.4" fill="#111"/></g>`;
+const loach=`<g><g class="tl"><path d="M250-13C270-26 302-22 304 0 302 22 270 26 250 13Z" fill="#8a6a34"/></g><path d="M158-20q8-22 22-20 12 6 16 22z" fill="#8a6a34"/><path d="M168 18q6 20 18 18 10-8 12-20zM196 14q8 20 20 16 8-8 10-18z" fill="#8a6a34"/>
+<path d="M0 4C10-14 34-22 66-23 130-26 200-20 262-14V14C200 24 130 27 66 24 34 22 10 18 0 4Z" fill="#c49a4c"/><path d="M0 4C10-14 34-22 66-23 130-26 200-20 262-14V-8C200-14 130-19 66-16 34-14 12-6 0 4Z" fill="#5d4420"/>
+<path d="M22 0C70-9 160-9 262-3V5C160 3 70 3 22 6Z" fill="#4a3418"/><path d="M40 17C100 20 190 17 262 9V12C190 21 100 25 40 21Z" fill="#6d5024"/><path d="M8 11C60 26 190 26 262 13V14C200 24 130 27 66 24 34 22 16 18 8 11Z" fill="#f0d492"/><path d="M60-19C120-22 190-18 250-12" stroke="#fff" stroke-width="3" opacity=".25" fill="none"/>
+<path d="M56 6q22-2 26 8-14 8-28 2z" fill="#8a6a34" stroke="#0003"/><path d="M3-1C-8-8-14-6-18-12M4 1C-8-1-14 2-20-1M5 7C-4 12-10 11-14 18M9 10C4 17-2 18-3 26M14 12q0 9 -2 14" stroke="#7a5a2a" stroke-width="2.600" fill="none" stroke-linecap="round"/><path d="M1 5q8 4 14 3" stroke="#2a1c0c" stroke-width="2.200" fill="none"/><circle cx="27" cy="-6" r="4.400" fill="#e8c65a"/><circle cx="27" cy="-6" r="2.400" fill="#111"/></g>`;
 let uid=0;
-const draw=k=>{if(k==='wegorz')return eel;if(k==='jesiotr')return sturgeon;const f=F[k],d=f.d,id='c'+(++uid),sum=k==='sum',pike=k==='szczupak';
-const nose=sum?`M0 4C6-${d*.85} 60-${d*.95} 110-${d*.8}S220-22 262-11V11C200 22 150 ${d*.9} 90 ${d*.85}S6 34 0 4Z`
+const draw=k=>{if(k==='piskorz')return loach;if(k==='wegorz')return eel;if(k==='jesiotr')return sturgeon;const f=F[k],d=f.d,id='c'+(++uid),sum=k==='sum',pike=k==='szczupak';
+const nose=f.shape?f.shape:sum?`M0 4C6-${d*.85} 60-${d*.95} 110-${d*.8}S220-22 262-11V11C200 22 150 ${d*.9} 90 ${d*.85}S6 34 0 4Z`
 :pike?`M0 2C30-10 52-16 78-${d*.8}S190-${d} 262-11V11C190 ${d*.9} 130 ${d} 80 ${d*.8}S30 14 0 2Z`
 :`M0 3C22-${d*.7} 62-${d} 112-${d}S215-26 262-11V11C215 24 165 ${d*.92} 108 ${d*.92}S18 ${d*.55} 0 3Z`;
 let p='';
@@ -409,6 +427,7 @@ if(f.pat==='bars')for(let i=0;i<9;i++)p+=`<path d="M${74+i*21} -70q9 34 ${i%2?-3
 if(f.pat==='stripes')for(let i=0;i<6;i++)p+=`<path d="M${72+i*32}-80h17l-9 ${108-i*6}z" fill="#26361d" opacity=".72"/>`;
 if(f.pat==='spots')for(let i=0;i<42;i++)p+=`<ellipse cx="${76+(i%14)*14+(i/14|0)*5}" cy="${-20+(i/14|0)*13+(i%2)*6}" rx="6" ry="3" fill="#f0eab0" opacity=".75"/>`;
 if(f.pat==='marble')for(let i=0;i<30;i++)p+=`<ellipse cx="${60+(i*43)%196}" cy="${-34+(i*19)%50}" rx="10" ry="5" fill="#2a3131" opacity=".4"/>`;
+if(f.pat==='cloud')for(let i=0;i<22;i++)p+=`<ellipse cx="${70+(i*47)%180}" cy="${-40+(i*23)%44}" rx="${9+i%4*3}" ry="5" fill="#33433f" opacity=".22"/>`;
 const big=f.pat==='scales',sc=sum||f.tail==='sq'?'':`<rect x="58" y="-90" width="210" height="180" fill="url(#s${id})" opacity="${big?.5:.17}"/>`;
 const ray=(x,y,w,h,n)=>Array.from({length:n},(_,i)=>`M${x+w*i/n} ${y}l${w/n*.6} ${-h*(1-i/n*.6)}`).join('');
 const D={two:`<path d="M88-${d-6}C94-${d+26} 104-${d+30} 118-${d+24}L166-${d*.78}V-20H90Z"/><path d="M174-${d*.7}q8-28 22-26l44 34v12h-66z"/>`,
@@ -417,24 +436,24 @@ tiny:`<path d="M96-${d*.72}q4-22 14-20 6 8 6 22z"/>`,
 long:`<path d="M96-${d-10}q2-32 14-34 30 14 62 14 30 2 44 20l-6 22h-110z"/>`,
 midback:`<path d="M150-${d*.86}q6-32 18-30 18 12 28 40l-10 14h-36z"/>`,round:`<path d="M122-${d-6}q2-34 26-36 26 6 24 44l-10 12h-40z"/>`,
 mid:`<path d="M126-${d-6}q6-34 18-32 22 12 34 42l-10 14h-40z"/>`}[f.dors];
-const anal=sum?`<path d="M112 26C130 52 210 40 258 9L250 0H112Z"/>`:pike?'':`<path d="M184 ${d*.45}q2 30 14 30 18-10 30-36l-8-8z"/>`;
+const anal=sum?`<path d="M112 26C130 52 210 40 258 9L250 0H112Z"/>`:f.anal==='long'?`<path d="M148 ${d*.5}Q152 ${d*1.14} 166 ${d*1.1} 204 ${d*.62} 256 17L250 4Z"/>`:pike?'':`<path d="M184 ${d*.45}q2 30 14 30 18-10 30-36l-8-8z"/>`;
 const tail=f.tail==='sq'?`<path d="M254-10C268-20 280-34 294-34 304-14 304 14 294 34 280 34 268 20 254 10Z"/>`:sum?`<path d="M254-10C278-26 300-20 300 0S278 26 254 10Z"/>`:`<path d="M254-10C270-20 284-40 300-42 290-16 288-8 286 0 288 8 290 16 300 42 284 40 270 20 254 10Z"/>`;
-const ex=pike?52:sum?30:33;
+const ex=pike?52:sum?30:33,ey=f.ey||(sum?-9:-8);
 return `<g><defs><clipPath id="${id}"><path d="${nose}"/></clipPath>
 <linearGradient id="b${id}" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${-d}" y2="${d*.92}"><stop offset=".06" stop-color="${f.top}"/><stop offset=".3" stop-color="${f.top}" stop-opacity=".9"/><stop offset=".52" stop-color="${f.mid}"/><stop offset=".76" stop-color="${f.bel}"/><stop offset="1" stop-color="${f.mid}"/></linearGradient>
 <linearGradient id="f${id}" gradientUnits="userSpaceOnUse" x1="60" y1="0" x2="300" y2="0"><stop stop-color="${f.fin}"/><stop offset="1" stop-color="${f.fin}" stop-opacity=".82"/></linearGradient>
 <pattern id="s${id}" width="${big?14:9}" height="${big?12:8}" patternUnits="userSpaceOnUse"><path d="${big?'M14 0q-10 6 0 12M7-6q-10 6 0 12M7 6q-10 6 0 12':'M9 0q-6 4 0 8M4.5-4q-6 4 0 8M4.500 4q-6 4 0 8'}" fill="none" stroke="#2b2716" stroke-width="1.300"/></pattern></defs>
-<g fill="url(#f${id})">${D}${anal}<path d="M112 ${d*.7}q2 28 14 30 12-10 14-34z"/></g>
+<g fill="url(#f${id})">${f.dx?`<g transform="translate(${f.dx} 5)">${D}</g>`:D}${anal}${f.adip?'<path d="M218-19q6-15 17-15 1 9-3 18z"/>':''}<path d="M112 ${d*.7}q2 28 14 30 12-10 14-34z"/></g>
 <g class="tl"><g fill="url(#f${id})">${tail}</g><path d="${sum?'':'M260-6 292-34M262-3 288-14M262 0H284M262 3 288 14M260 6 292 34'}" stroke="#0004" stroke-width="1.500" fill="none"/></g>
-<path d="${f.dors==='two'?ray(92,-d+8,66,30,8)+ray(180,-d*.62,48,20,6):f.dors==='long'?ray(104,-d+8,100,34,11):f.dors==='tiny'?'':ray(f.dors==='midback'?156:f.dors==='back'?202:132,-d*(f.dors==='back'?.6:.9),34,28,6)}" stroke="#0004" stroke-width="1.500" fill="none"/>
+<path d="${f.dors==='two'?ray(92,-d+8,66,30,8)+ray(180,-d*.62,48,20,6):f.dors==='long'?ray(104,-d+8,100,34,11):f.dors==='tiny'?'':f.dx?'':ray(f.dors==='midback'?156:f.dors==='back'?202:132,-d*(f.dors==='back'?.6:.9),34,28,6)}" stroke="#0004" stroke-width="1.500" fill="none"/>
 <g clip-path="url(#${id})"><path d="${nose}" fill="${f.mid}"/><path d="${nose}" fill="url(#b${id})"/>${sc}${p}
 <path d="M-5 ${d*.72}C80 ${d*.98} 190 34 300 6V90H-5Z" fill="#000" opacity=".14"/>
 <path d="M66-${d*.62}C110-${d*.86} 170-${d*.62} 236-16 170-${d*.4} 110-${d*.56} 66-${d*.62}Z" fill="#fff" opacity=".3"/>
 <path d="M70-3C130-13 200-5 262 0" stroke="#0004" stroke-width="1.500" stroke-dasharray="5 3" fill="none"/>
 <path d="M0-90H60q20 ${90} -4 180H0Z" fill="${f.top}" opacity=".2"/><path d="M58-${d*.75}q22 ${d*.8} -4 ${d*1.5}" stroke="#0007" stroke-width="2.500" fill="none"/><path d="M54-${d*.7}q22 ${d*.75} -4 ${d*1.4}" stroke="#fff5" stroke-width="2" fill="none"/></g>
-<path d="M72 6q26-3 34 9-14 12-32 5z" fill="${f.fin}" stroke="#0004"/><path d="M78 9l22 5M78 12l16 7" stroke="#0004" stroke-width="1.200"/>
-${f.up?`<path d="M0 1q6 2 11 7" stroke="#1c241c" stroke-width="2.4" fill="none" stroke-linecap="round"/>`:''}${f.barb?`<path d="M7 10q-3 9 -9 12M14 13q1 9 -3 14" stroke="${f.top}" stroke-width="3" fill="none" stroke-linecap="round"/>`:''}<path ${f.up?'visibility="hidden" ':''}d="M1 4q${sum?22:pike?34:20} ${sum?8:4} ${sum?34:pike?48:30} ${sum?4:7}" stroke="#1c241c" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-<circle cx="${ex}" cy="${sum?-9:-8}" r="${sum?4.5:8.5}" fill="${f.eye}" stroke="#0005"/><circle cx="${ex}" cy="-8" r="${sum?2.4:4.6}" fill="#111"/><circle cx="${ex-1.6}" cy="-10" r="${sum?.9:1.8}" fill="#fff"/>
+${f.pec?`<path d="M66 4C100 2 128 14 146 32 118 32 86 24 66 14Z" fill="${f.fin}" stroke="#0004"/>`:`<path d="M72 6q26-3 34 9-14 12-32 5z" fill="${f.fin}" stroke="#0004"/>`}<path d="M78 9l22 5M78 12l16 7" stroke="#0004" stroke-width="1.200"/>
+${f.up?`<path ${f.shape?'transform="translate(0 -15)" ':''}d="M0 1q6 2 11 7" stroke="#1c241c" stroke-width="2.4" fill="none" stroke-linecap="round"/>`:''}${f.barb?`<path d="M7 10q-3 9 -9 12M14 13q1 9 -3 14" stroke="${f.top}" stroke-width="3" fill="none" stroke-linecap="round"/>`:''}<path ${f.up?'visibility="hidden" ':''}d="M1 4q${sum?22:pike?34:20} ${sum?8:4} ${sum?34:pike?48:30} ${sum?4:7}" stroke="#1c241c" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<circle cx="${ex}" cy="${ey}" r="${sum?4.5:8.5}" fill="${f.eye}" stroke="#0005"/><circle cx="${ex}" cy="${f.ey||-8}" r="${sum?2.4:4.6}" fill="#111"/><circle cx="${ex-1.6}" cy="${(f.ey||-8)-2}" r="${sum?.9:1.8}" fill="#fff"/>
 ${sum?'<path d="M8-4C-6-30 8-52 40-60M14 18q-8 22 8 32M24 22q0 18 14 26" stroke="#3d4546" stroke-width="3.4" fill="none" stroke-linecap="round"/>':''}</g>`};
 
 /* ---------- animowane obrazki do aktualności i zawodów ---------- */
@@ -493,6 +512,9 @@ const load=src=>{const i=new Image;i.onload=()=>bake();i.src=src;return i};
 const photo=load('zdjecia/polow.jpg');
 const svgimg=(vb,w,h,body)=>load('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" width="${w}" height="${h}">${body}</svg>`));
 const BOX='-22 -102 344 187';
+const silc={};/* sylwetki gatunków zwabionych zanętą */
+const tint=g=>{const x=canvas(344,187),k=x.getContext('2d');k.drawImage(g,0,0,344,187);k.globalCompositeOperation='source-in';k.fillStyle={rano:'#144653',dzien:'#12505f',wieczor:'#182f42',noc:'#010910'}[pora];k.fillRect(0,0,344,187);return x};
+const silOf=k=>{const o=silc[k]??={img:svgimg(BOX,344,187,draw(k))};return()=>{if(!o.img.naturalWidth)return null;if(o.pora!==pora){o.pora=pora;o.c=tint(o.img)}return o.c}};
 const ghost=['jaz','sandacz','karp','szczupak'].map(k=>svgimg(BOX,344,187,draw(k)));let sil=[];
 const man=svgimg('690 170 160 160',480,480,`<defs><linearGradient id="v" x2="1"><stop stop-color="#98a653"/><stop offset="1" stop-color="#4f5c28"/></linearGradient></defs>
 <path d="M800 290h34v32h-34z" fill="#c9d3d6"/><path d="M820 290h14v32h-14z" fill="#8c9a9f"/><path d="M800 292q17-26 34 0" fill="none" stroke="#66757b" stroke-width="2.500"/><path d="M806 290q3-13 9-13t9 13z" fill="#7fa3a6"/>
@@ -502,7 +524,7 @@ const man=svgimg('690 170 160 160',480,480,`<defs><linearGradient id="v" x2="1">
 <path d="M768 243 745 262 729 262" stroke="#6b7a35" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M768 239 746 257" stroke="#a7b562" stroke-width="3" stroke-linecap="round"/><circle cx="727" cy="262" r="6.500" fill="#eab590"/>`);
 let manT=man;
 const bake=()=>{if(!W0)return;
- sil=ghost.map(g=>{if(!g.naturalWidth)return null;const x=canvas(344,187),k=x.getContext('2d');k.drawImage(g,0,0,344,187);k.globalCompositeOperation='source-in';k.fillStyle={rano:'#144653',dzien:'#12505f',wieczor:'#182f42',noc:'#010910'}[pora];k.fillRect(0,0,344,187);return x});
+ sil=ghost.map(g=>g.naturalWidth?tint(g):null);
  const P=PORY[pora];
  if(man.naturalWidth){manT=canvas(480,480);const k=manT.getContext('2d');k.drawImage(man,0,0,480,480);if(P.ang){k.globalCompositeOperation='source-atop';k.fillStyle=P.ang;k.fillRect(0,0,480,480)}}
  bgA=canvas(cv.width,(SURF+14-TOP)*PX);const a=bgA.getContext('2d');a.setTransform(PX,0,0,PX,-L*PX,-TOP*PX);
@@ -523,7 +545,7 @@ addEventListener('resize',()=>size());
 
 const R=(a,b)=>a+Math.random()*(b-a),lerp=(a,b,k)=>a+(b-a)*k,clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 let swim=[],fry=[],bub=[],drop=[],rip=[],bird=[],flake=[];
-const spawn=()=>{swim=Array.from({length:wide?8:5},(_,i)=>({k:i%4,x:R(L,L+VW),y:R(SURF+40,Math.max(SURF+70,YB+40)),d:i%2?1:-1,v:R(9,24),w:R(46,112),p:R(0,9),fl:0}));fry=Array.from({length:16},()=>({a:R(0,TAU),r:R(6,44),p:R(0,9)}));flake=Array.from({length:winter?46:0},()=>({x:R(0,VW),y:R(0,SURF-TOP),v:R(14,34),r:R(.8,2.4)}))};
+const spawn=()=>{swim=swim.filter(f=>f.z);swim.push(...Array.from({length:wide?8:5},(_,i)=>({k:i%4,x:R(L,L+VW),y:R(SURF+40,Math.max(SURF+70,YB+40)),d:i%2?1:-1,v:R(9,24),w:R(46,112),p:R(0,9),fl:0})));fry=Array.from({length:16},()=>({a:R(0,TAU),r:R(6,44),p:R(0,9)}));flake=Array.from({length:winter?46:0},()=>({x:R(0,VW),y:R(0,SURF-TOP),v:R(14,34),r:R(.8,2.4)}))};
 /* ryba falująca od głowy do ogona; pysk w punkcie zaczepienia, gdy o=0 */
 const wr=(im,x,y,w,face,ph,amp,rot=0,o=.5)=>{if(!im||!im.width)return;const n=16,h=w*187/344,s=im.width/n,ih=im.height;c.save();c.translate(x,y);c.rotate(rot);c.scale(-face,1);for(let i=0;i<n;i++){const k=i/n;c.drawImage(im,i*s,0,Math.min(s*(1+2*n/w),im.width-i*s),ih,(k-o)*w,-h*.545+Math.sin(ph-k*4)*amp*k*k*w,i<n-1?w/n+2:w/n,h)}c.restore()};
 const ripple=(x,a=1)=>{rip.push({x,a,t:0});if(rip.length>7)rip.shift()};
@@ -536,25 +558,41 @@ const g={s:'idle',t:0,x:470,y:400,casts:5,sum:0,best:store.get('sandacz.bestkg',
 const say=t=>$('msg').textContent=t;
 const label=(t,now)=>{$('act').textContent=t;$('act').classList.toggle('now',!!now)};
 const board=()=>{$('casts').innerHTML=[0,1,2,3,4].map(i=>`<i class="${i<g.casts?'':'x'}"></i>`).join('');$('casts').setAttribute('aria-label',`Rzuty: ${g.casts}`);$('sumkg').textContent=kg(g.sum);$('bestkg').textContent=g.best?`rekord ${kg(g.best)}`:'złowione'};
-const ends=()=>{g.hold=false;$('mbox').hidden=true;$('bait').disabled=false;g.s=g.casts?'idle':'over';g.t=0;
+const ends=()=>{g.hold=false;$('mbox').hidden=true;busy(false);if(g.feed&&--g.fn<=0){g.feed=null;for(const f of swim)if(f.z)f.out=1}setFeed();g.s=g.casts?'idle':'over';g.t=0;
  if(!g.casts){if(g.sum>g.best){g.best=g.sum;store.set('sandacz.bestkg',g.best)}label('Zagraj od nowa')}else label('Zarzuć ponownie');g.lock=performance.now()+500;board()};
 /* wersja 1.5 zapisywała złotą rybę osobno; teraz liczy się jako karp */
 {const a=store.get('sandacz.gra',{}),z=a.zlota;if(z){const o=a.karp;a.karp={len:Math.max(z.len,o?.len||0),kg:Math.max(z.kg,o?.kg||0),n:z.n+(o?.n||0)};delete a.zlota;store.set('sandacz.gra',a)}}
 /* przynęty: gatunek i waga losowania; większa liczba oznacza częstsze brania */
 const B={
-robak:{n:'Czerwony robak',f:{plotka:3,okon:3,ukleja:2,wzdrega:2,lin:2,wegorz:2,jaz:1,jesiotr:1,sum:.5},d:'<path d="M-13 3C-9-8-4-8-1 0S8 9 13-3" fill="none" stroke="#b8453a" stroke-width="5" stroke-linecap="round"/><path d="M-4-5l3 5" stroke="#e59a8c" stroke-width="5"/>'},
-kukurydza:{n:'Kukurydza',f:{karp:4,lin:2,amur:2,plotka:2,wzdrega:1,jaz:1},d:'<path d="M-13-1q0-7 7-7t6 8-6 7-7-8z" fill="#f4c430"/><path d="M0 0q0-8 7-8t6 8-6 8-7-8z" fill="#ffd84d"/><path d="M-10-3q2-3 5-2M4-4q2-2 5-1" stroke="#fff6c4" stroke-width="2" fill="none"/>'},
-ciasto:{n:'Ciasto wędkarskie',f:{ukleja:3,plotka:3,wzdrega:2,klen:2,karp:2,amur:1},d:'<path d="M-10 1C-10-8-3-11 3-9S12-2 10 4 2 11-4 9-10 6-10 1Z" fill="#ead9a8"/><path d="M-5-4q4-3 7-1" stroke="#fffbe8" stroke-width="2.4" fill="none"/>'},
+robak:{n:'Czerwony robak',f:{plotka:3,okon:3,ukleja:2,wzdrega:2,lin:2,wegorz:2,leszcz:2,jaz:1,jesiotr:1,sum:.5,piskorz:.5},d:'<path d="M-13 3C-9-8-4-8-1 0S8 9 13-3" fill="none" stroke="#b8453a" stroke-width="5" stroke-linecap="round"/><path d="M-4-5l3 5" stroke="#e59a8c" stroke-width="5"/>'},
+kukurydza:{n:'Kukurydza',f:{karp:4,lin:2,amur:2,plotka:2,leszcz:1,wzdrega:1,jaz:1},d:'<path d="M-13-1q0-7 7-7t6 8-6 7-7-8z" fill="#f4c430"/><path d="M0 0q0-8 7-8t6 8-6 8-7-8z" fill="#ffd84d"/><path d="M-10-3q2-3 5-2M4-4q2-2 5-1" stroke="#fff6c4" stroke-width="2" fill="none"/>'},
+ciasto:{n:'Ciasto wędkarskie',f:{ukleja:3,plotka:3,wzdrega:2,leszcz:2,klen:2,karp:2,amur:1},d:'<path d="M-10 1C-10-8-3-11 3-9S12-2 10 4 2 11-4 9-10 6-10 1Z" fill="#ead9a8"/><path d="M-5-4q4-3 7-1" stroke="#fffbe8" stroke-width="2.4" fill="none"/>'},
 kulka:{n:'Kulka proteinowa',f:{karp:5,amur:2,jesiotr:2},d:'<circle r="10" fill="#a8482a"/><circle cx="-3" cy="-3" r="3" fill="#dd8a66"/>'},
 guma:{n:'Gumowa rybka',f:{sandacz:4,okon:3,szczupak:2,sum:1},d:'<path d="M-9 0C-4-8 8-8 14 0 8 7-4 7-9 0Z" fill="#7fd0a0"/><path d="M-8 0l-7-8q-2 8 0 16z" fill="#4aa57a"/><circle cx="9" cy="-1" r="5" fill="#8a969c"/><circle cx="10" cy="-2" r="1.6" fill="#fff"/>'},
 wobler:{n:'Wobler',f:{szczupak:4,bolen:3,klen:2,sandacz:2,okon:2,jaz:1},d:'<path d="M-13 0C-6-8 8-8 13 0 8 8-6 8-13 0Z" fill="#e5482d"/><path d="M-13 0l-11-7v14z" fill="#f6c65b"/><circle cx="7" cy="-1" r="2.4" fill="#fff"/>'}};
+/* zanęty: gatunki, które zwabiają na FEED rzutów, także takie, których sama przynęta nie skusi */
+const FEED=3,Z={
+leszczowa:{n:'Leszczowa',t:'słodka i ciężka, leży na dnie',f:{leszcz:5,jaz:2,plotka:2},c:'#b98a3e'},
+karpiowa:{n:'Karpiowa',t:'kukurydza i pellet',f:{karp:4,amur:3,lin:2},c:'#e0b437'},
+mleczna:{n:'Pylista',t:'tworzy chmurę pod powierzchnią',f:{tolpyga:4,ukleja:2,ciosa:2.5,sielawa:2.5},c:'#efe7cf'},
+denna:{n:'Z robakami',t:'glina, muł i ochotka',f:{piskorz:3.5,wegorz:2.5,jesiotr:2.5,lin:2},c:'#6d4a2c'},
+rybna:{n:'Rybna',t:'siekane ryby, zapach dla drapieżników',f:{sandacz:3,sum:3,szczupak:3,okon:1.5,bolen:1.5},c:'#a5534a'}};
+const zicon=k=>`<svg viewBox="-26 -18 52 36" aria-hidden="true">${k?`<g fill="${Z[k].c}"><circle cx="-9" cy="4" r="9"/><circle cx="9" cy="5" r="8"/><circle cy="-6" r="9"/></g><path d="M-14 1l3 2M-3-9l3 2M7 3l3 2M-9 8l2 1M3-3l2 1" stroke="#0006" stroke-width="2.500" stroke-linecap="round"/>`:'<path d="M-13-5H13L9 13H-9Z" fill="#7f9ba1"/><path d="M-13-5Q0-24 13-5" fill="none" stroke="#dfe9ea" stroke-width="2.500"/><ellipse cy="-5" rx="13" ry="4" fill="#c8a25a"/>'}</svg>`;
+const setFeed=()=>{$('feed').innerHTML=`${zicon(g.feed)}<span>${g.feed?`Jeszcze ${g.fn}`:'Zanęta'}</span>`;$('feed').setAttribute('aria-label',g.feed?`Zanęta: ${Z[g.feed].n}, działa jeszcze ${g.fn} ${plural(g.fn,'rzut','rzuty','rzutów')}. Zmień`:'Zanęta: brak. Wybierz');
+ $('zlist').innerHTML=Object.keys(Z).map(k=>`<button type="button" data-z="${k}" aria-pressed="${k===g.feed}">${zicon(k)}<span><b>${Z[k].n}</b><small>${Z[k].t}</small>${Object.entries(Z[k].f).sort((x,y)=>y[1]-x[1]).map(([f])=>F[f].n.toLowerCase()).join(', ')}</span></button>`).join('')};
+const busy=v=>{$('bait').disabled=$('feed').disabled=v};
+/* wrzucenie zanęty: kule lecą z pomostu, chmura rozchodzi się w wodzie, a nowe ryby wpływają z boku */
+const throwFeed=k=>{g.feed=k;g.fn=FEED;g.s='feed';g.t=0;busy(true);g.zx=lerp(near(),farX(),.55);g.balls=Array.from({length:6},(_,i)=>({d:i*.13,x:g.zx+R(-46,46),h:R(70,120),on:0}));cloud=[];swim=swim.filter(f=>!f.z);label('Nęcenie');say(`Zanęta: ${Z[k].n.toLowerCase()}.`);setFeed()};
+let cloud=[];
 let bait=store.get('sandacz.przyneta','robak');if(!B[bait])bait='robak';
 const bicon=k=>`<svg viewBox="-26 -18 52 36" aria-hidden="true">${B[k].d}</svg>`;
 const bimg=Object.fromEntries(Object.keys(B).map(k=>[k,svgimg('-26 -18 52 36',156,108,B[k].d)]));
-const setBait=()=>{$('bait').innerHTML=`${bicon(bait)}Przynęta`;$('bait').setAttribute('aria-label',`Przynęta: ${B[bait].n}. Zmień`);
+const setBait=()=>{$('bait').innerHTML=`${bicon(bait)}<span>Przynęta</span>`;$('bait').setAttribute('aria-label',`Przynęta: ${B[bait].n}. Zmień`);
  $('blist').innerHTML=Object.keys(B).map(k=>`<button type="button" data-b="${k}" aria-pressed="${k===bait}">${bicon(k)}<span><b>${B[k].n}</b>${Object.entries(B[k].f).sort((x,y)=>y[1]-x[1]).map(([f])=>F[f].n.toLowerCase()).join(', ')}</span></button>`).join('')};
-setBait();
-const hint=()=>say(`${B[bait].n} na haczyku. Im dłużej trzymasz przycisk, tym dalej rzucisz.`);hint();
+setBait();setFeed();
+const hint=()=>say(g.feed?`Zanęta działa. W pobliżu: ${Object.keys(Z[g.feed].f).slice(0,3).map(f=>F[f].n.toLowerCase()).join(', ')}.`:`${B[bait].n} na haczyku. Im dłużej trzymasz przycisk, tym dalej rzucisz.`);hint();
+$('feed').addEventListener('click',()=>$('feeds').showModal());
+$('feeds').addEventListener('click',e=>{const b=e.target.closest('button');if(b||e.target===$('feeds'))$('feeds').close();if(b&&(g.s==='idle'||g.s==='over')){if(g.s==='over'){g.casts=5;g.sum=0;board()}throwFeed(b.dataset.z)}});
 $('bait').addEventListener('click',()=>$('baits').showModal());
 $('baits').addEventListener('click',e=>{const b=e.target.closest('button');if(b){bait=b.dataset.b;store.set('sandacz.przyneta',bait);setBait();tone(520,0,.08);if(g.s==='idle')hint()}if(b||e.target===$('baits'))$('baits').close()});
 const icon=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
@@ -565,10 +603,12 @@ $('snd').addEventListener('click',()=>{son=!son;store.set('sandacz.dzwiek',son);
 const near=()=>wide?600:585,farX=()=>wide?330:L+36;
 const press=()=>{if(performance.now()<(g.lock||0))return;
  if(g.s==='over'){g.casts=5;g.sum=0;g.s='idle';board()}
- if(g.s==='idle'){g.s='charge';g.t=0;g.pow=0;g.hold=true;$('bait').disabled=true;label('Puść, żeby rzucić')}
+ if(g.s==='idle'){g.s='charge';g.t=0;g.pow=0;g.hold=true;busy(true);label('Puść, żeby rzucić')}
  else if(g.s==='wait'){say('Za wcześnie, spłoszysz rybę. Poczekaj na wyraźne branie.');g.wait+=.8;tone(180,0,.12,'triangle')}
- else if(g.s==='bite'){g.s='fight';g.t=0;g.ten=38;g.dist=100;g.slack=0;g.hold=true;$('mbox').hidden=false;label('Trzymaj i zwijaj');say('Siedzi! Trzymaj wskaźnik na zielonym. Puść, gdy żyłka się napina.');splash(g.x,14,.8);tone(240,0,.2,'square',.05,520);buzz(60)}
+ else if(g.s==='bite'){g.s='fight';g.t=0;g.dist=100;g.slack=g.over=0;zone();g.ten=(g.lo+g.hi)/2;g.hold=true;$('mbox').hidden=false;label('Trzymaj i zwijaj');say(g.kg>=5?'Duża sztuka! Zielone pole jest węższe, trzymaj na nim wskaźnik.':'Siedzi! Trzymaj wskaźnik na zielonym. Puść, gdy żyłka się napina.');splash(g.x,14,.8);tone(240,0,.2,'square',.05,520);buzz(60)}
  else if(g.s==='fight')g.hold=true};
+/* zielone pole: od 56% paska dla drobnicy do 20% dla ryb 30 kg i cięższych */
+const zone=()=>{const z=g.z=Math.sqrt(Math.min(1,g.kg/30)),w=56-36*z,a=g.lo=42-w/2,b=g.hi=42+w/2;document.querySelector('.meter').style.background=`linear-gradient(90deg,#6b8f98 0 ${a}%,#4fbf7c ${a}% ${b}%,#f6c65b ${b}% ${b+4}%,#e5482d ${b+16}%)`};
 const cast=()=>{if(g.s!=='charge')return;g.casts--;g.s='cast';g.t=0;g.tx=lerp(near(),farX(),g.pow);g.m=Math.round(8+g.pow*32);label('Czekaj na branie');say('Przynęta leci nad staw.');board();noise(.4,900,.12,2600)};
 const release=()=>{g.hold=false;cast()};
 const act=$('act');
@@ -587,25 +627,28 @@ cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect(),x=(e.cl
    Pod wodą jest złota, a po wyłowieniu okazuje się jednym z gatunków z listy GOLD */
 const GOLD=['karp','szczupak','amur','lin'],goldImg=svgimg(BOX,688,374,draw('zlota'));
 const golden=()=>{let z=store.get('sandacz.zlota',null);if(!z||!(z.n<20))z={n:0,at:Math.floor(Math.random()*20)};const hit=z.n===z.at;z.n++;store.set('sandacz.zlota',z);return hit};
-const roll=()=>{g.gold=golden();if(g.gold){g.k=GOLD[Math.floor(Math.random()*GOLD.length)];const[a,b]=F[g.k].w;g.kg=Math.round(R(20,30)*100)/100;g.len=Math.round((g.kg*1000/a)**(1/b));g.fw=195;g.full=svgimg(BOX,688,374,draw(g.k));return}const t=B[bait].f,m=PORY[pora].f,wt=k=>t[k]*(m[k]||1),o=Object.keys(t).filter(k=>k!==g.k);let n=Math.random()*o.reduce((x,k)=>x+wt(k),0);g.k=o.find(k=>(n-=wt(k))<0)||o[0];const{len:[lo,hi],w:[a,b]}=F[g.k];g.len=Math.round(lo+Math.random()**(1.9-g.pow*.8)*(hi-lo));g.kg=Math.max(.005,Math.round(a*g.len**b*(.92+Math.random()*.16))/1000);g.fw=clamp(56+g.len*.95,64,170);g.full=svgimg(BOX,688,374,draw(g.k))};
+const roll=()=>{g.gold=golden();if(g.gold){g.k=GOLD[Math.floor(Math.random()*GOLD.length)];const[a,b]=F[g.k].w;g.kg=Math.round(R(20,30)*100)/100;g.len=Math.round((g.kg*1000/a)**(1/b));g.fw=195;g.full=svgimg(BOX,688,374,draw(g.k));return}const t={...B[bait].f},m=PORY[pora].f;if(g.feed)for(const[k,v]of Object.entries(Z[g.feed].f))t[k]=(t[k]||0)*2+v*2;const wt=k=>t[k]*(m[k]||1),o=Object.keys(t).filter(k=>k!==g.k);let n=Math.random()*o.reduce((x,k)=>x+wt(k),0);g.k=o.find(k=>(n-=wt(k))<0)||o[0];const{len:[lo,hi],w:[a,b]}=F[g.k];g.len=Math.round(lo+Math.random()**(1.9-g.pow*.8)*(hi-lo));g.kg=Math.max(.005,Math.round(a*g.len**b*(.92+Math.random()*.16))/1000);g.fw=clamp(56+g.len*.95,64,170);g.full=svgimg(BOX,688,374,draw(g.k))};
 const confetti=(d,n=34,gold)=>{if(calm)return;const e=document.createElement('div');e.className='cf';e.innerHTML=Array.from({length:n},()=>`<i style="--x:${R(0,98)}%;--c:${(gold?['#ffd54a','#ffb300','#fff2b0','#fff','#ffc62e']:['#f6c65b','#e5482d','#5fd6c8','#fff','#7fb23c'])[Math.random()*5|0]};--d:${R(1.3,2.8)}s;--w:${R(0,.5)}s;--mx:${R(-50,50)}px;--r:${R(-700,700)}deg"></i>`).join('');d.append(e);setTimeout(()=>e.remove(),3600)};
 const landed=()=>{const f=F[g.k],all=store.get('sandacz.gra',{}),old=all[g.k],rec=!old||g.kg>old.kg;all[g.k]={len:Math.max(g.len,old?.len||0),kg:Math.max(g.kg,old?.kg||0),n:(old?.n||0)+1};store.set('sandacz.gra',all);records();
- const gold=g.gold;sheet(g.k,`${gold||rec?`<span class="badge">${gold?'Złota ryba':old?'Nowy rekord':'Nowy gatunek'}</span>`:''}<p class="big2"><span><b id="ckg">${kg(g.kg)}</b>waga</span><span><b id="ccm">${g.len} cm</b>długość</span></p><p>${gold?`Złota ryba to ${f.n.toLowerCase()}! Pomyśl trzy życzenia.`:!old?`Masz już ${keys.filter(k=>all[k]).length} z ${keys.length} gatunków w grze.`:rec?'Najcięższa ryba tego gatunku w grze!':`Rekord gatunku w grze: ${kg(old.kg)}.`}</p>`,g.casts?'Łów dalej':'Zakończ rundę',false,gold);
+ const gold=g.gold;sheet(g.k,`${gold||rec?`<span class="badge">${gold?'Złota ryba':old?'Nowy rekord':'Nowy gatunek'}</span>`:''}<p class="big2"><span><b id="ckg">${kg(g.kg)}</b>waga</span><span><b id="ccm">${g.len} cm</b>długość</span></p><p>${gold?`Złota ryba to ${f.n.toLowerCase()}! Pomyśl trzy życzenia.`:!old?`Masz już ${keys.filter(k=>all[k]).length} z ${keys.length} gatunków w grze.`:rec?'Najcięższa ryba tego gatunku w grze!':`Rekord gatunku w grze: ${kg(old.kg)}.`}${f.prot?' To gatunek chroniony, w naturze trzeba go wypuścić.':''}</p>`,g.casts?'Łów dalej':'Zakończ rundę',false,gold);
  count($('ckg'),g.kg,kg);count($('ccm'),g.len,v=>Math.round(v)+' cm');if(gold||rec)confetti($('sheet'),gold?80:34,gold);[523,659,784,...gold?[1047,1319,1568]:rec?[1047]:[]].forEach((n,i)=>tone(n,i*.11,.32,'triangle',.11))};
 const lost=t=>{say(t);tone(300,0,.4,'sawtooth',.05,90);buzz(30);ends()};
 const step=dt=>{g.t+=dt;const T=g.t;
  if(g.s==='charge'){const k=(T/.95)%2;g.pow=k<1?k:2-k;g.rod=lerp(g.rod,1.35*g.pow+.2,Math.min(1,dt*14))}
+ else if(g.s==='feed'){for(const b of g.balls)if(!b.on&&T>b.d+.75){b.on=1;splash(b.x,7,.6);noise(.14,900,.12,300);for(let i=0;i<9;i++)cloud.push({x:b.x+R(-10,10),y:SURF+R(4,20),vx:R(-9,9),vy:R(9,26),r:R(5,15),a:R(.3,.6)})}
+  if(T>1.7&&!g.zin){g.zin=1;const ks=Object.keys(Z[g.feed].f);swim.push(...Array.from({length:wide?7:5},(_,i)=>{const d=i%2?1:-1,q=F[ks[i%ks.length]];return{z:1,im:silOf(ks[i%ks.length]),k:0,x:d>0?L-R(40,150):L+VW+R(40,150),y:R(SURF+46,Math.max(SURF+76,YB+30)),d,v:R(26,44),w:clamp(40+(q.len[0]+q.len[1])*.45,46,120),p:R(0,9),fl:0}}))}
+  if(T>2.7){g.zin=0;g.s='idle';g.t=0;busy(false);label('Zarzuć wędkę');hint()}}
  else if(g.s==='cast'){g.rod=T<.16?lerp(g.rod,-.35,.45):lerp(g.rod,0,dt*4);const k=clamp((T-.1)/.85,0,1);if(!g.o)g.o=tip();const A=g.o;g.x=lerp(A[0],g.tx,k);g.y=lerp(A[1],SURF,k*k)-Math.sin(k*Math.PI)*(60+g.pow*60);
-  if(k===1){g.o=null;g.s='wait';g.t=0;roll();g.wait=2+Math.random()*3.2;g.nib=g.wait>3?R(1.1,g.wait-1.5):9;g.side=g.tx-L>150?-1:1;say(`Rzut na ${g.m} m. Zacinaj dopiero, gdy przycisk zmieni kolor.`);splash(g.x,16,.9);noise(.35,1400,.22,350);tone(210,0,.16,'sine',.1,80)}}
+  if(k===1){g.o=null;g.s='wait';g.t=0;roll();g.wait=2+Math.random()*(g.feed?2:3.2);g.nib=g.wait>3?R(1.1,g.wait-1.5):9;g.side=g.tx-L>150?-1:1;say(`Rzut na ${g.m} m. Zacinaj dopiero, gdy przycisk zmieni kolor.`);splash(g.x,16,.9);noise(.35,1400,.22,350);tone(210,0,.16,'sine',.1,80)}}
  else if(g.s==='wait'){g.y=Math.min(SURF+T*75,g.deep())+Math.sin(T*2.4)*3;if(g.nib<T){g.nib=99;ripple(g.x,.35);g.tw=.45;tone(420,0,.05);buzz(18)}if(T>g.wait){g.s='bite';g.t=0;label('Zatnij!',true);buzz([90,50,90]);say(g.gold?'Złota ryba! Zacinaj!':'Branie!');if(g.gold)[1319,1568,2093].forEach((n,i)=>tone(n,.3+i*.09,.3,'sine',.07));ripple(g.x,.9);tone(880,0,.12,'square',.05);tone(1175,.13,.18,'square',.05)}}
  else if(g.s==='bite'){g.y=g.deep()+12+Math.sin(T*40)*4;if(T>1.3)lost(g.gold?'Złota ryba odpłynęła. Jeszcze wróci.':'Ryba wypluła przynętę. Następnym razem zatnij szybciej.')}
  else if(g.s==='fight'){g.pull=Math.sin(T*1.7)+Math.sin(T*2.9+1);const w=Math.min(1.7,.5+Math.cbrt(g.kg)*.45);
-  g.ten+=((g.hold?46:-52)+g.pull*13*w)*dt;g.ten=Math.max(0,g.ten);if(g.hold)g.dist-=(30-7*w)*dt;else g.dist=Math.min(110,g.dist+3*dt);
-  g.slack=g.ten<12?g.slack+dt:0;$('needle').style.left=Math.min(100,g.ten)+'%';$('near').style.width=clamp(100-g.dist,0,100)+'%';$('far').textContent=`do brzegu ${Math.max(1,Math.ceil(g.m*g.dist/100))} m`;
+  g.ten+=((g.hold?46:-52)+g.pull*13*w)*dt;g.ten=Math.max(0,g.ten);if(g.hold)g.dist-=(30-7*w-5*g.z)*dt;else g.dist=Math.min(110,g.dist+3*dt);
+  g.slack=g.ten<g.lo?g.slack+dt:Math.max(0,g.slack-dt*2);g.over=g.ten>g.hi?g.over+dt:Math.max(0,g.over-dt*2);$('needle').style.left=Math.min(100,g.ten)+'%';$('near').style.width=clamp(100-g.dist,0,100)+'%';$('far').textContent=`do brzegu ${Math.max(1,Math.ceil(g.m*g.dist/100))} m`;
   const k=clamp(1-g.dist/100,0,1),e=Math.min(1,dt*5);g.x=lerp(g.x,lerp(g.tx,655,k)+g.pull*13,e);g.y=lerp(g.y,lerp(g.deep(),SURF+22,k*k)+Math.cos(T*2.3)*10,e);
   if(g.hold&&(g.tick-=dt)<0){g.tick=.075;tone(1500,0,.018,'square',.018)}if(Math.random()<dt*7)bubbles(g.x,g.y,1);if(g.y<SURF+34&&Math.random()<dt*5)splash(g.x,5,.5);
-  if(g.ten>=100)lost('Żyłka pękła. Puszczaj przycisk, zanim wskaźnik dojdzie do końca.');
-  else if(g.slack>1.2)lost('Za luźno, ryba się wypięła. Nie puszczaj na zbyt długo.');
+  if(g.ten>=100||g.over>1.4-.5*g.z)lost('Żyłka pękła. Puszczaj przycisk, gdy wskaźnik wychodzi z zielonego pola w prawo.');
+  else if(g.slack>1.4-.5*g.z)lost('Za luźno, ryba się wypięła. Nie puszczaj na zbyt długo.');
   else if(g.dist<=0){g.sum+=g.kg;g.s='leap';g.t=0;g.hold=false;$('mbox').hidden=true;label('Jest!');say('Wychodzi z wody!');board();splash(g.x,34,1.25);noise(.5,1100,.3,300);buzz([40,40,120])}}
  else if(g.s==='leap'&&T>1.35){const f=F[g.k];say(`${f.n}, ${g.len} cm, ${kg(g.kg)}.`);ends();landed()}
  if(g.tw>0)g.tw-=dt;if(g.s!=='charge'&&g.s!=='cast')g.rod=lerp(g.rod,g.s==='fight'?.3+(g.hold?.12:0):g.s==='leap'?.6:0,Math.min(1,dt*6))};
@@ -632,13 +675,16 @@ const show=(t,dt)=>{if(!bgA||!grad)return;const P=PORY[pora],bot=TOP+VH,R0=L+VW,
  for(let i=0;i<VW/19;i++){const x=L+i*19+(i*7)%11,h=46+(i*37)%72,s=Math.sin(t*.9+i*.7)*13;c.strokeStyle=night?'#0d3036':i%3?'#1f6a55':'#2f8560';c.lineWidth=3+(i%3)*1.6;c.globalAlpha=.8;seg(x,bot-50,x-s*.4,bot-50-h*.6,x+s,bot-56-h)}c.globalAlpha=1;
  /* ławica i cienie ryb */
  const fx=L-60+(t*15)%(VW+120),fy=SURF+62+Math.sin(t*.4)*12;c.fillStyle='#d9f2f2';c.globalAlpha=night?.22:.5;for(const f of fry){const x=fx+Math.cos(f.a+t*.25)*f.r*1.7,y=fy+Math.sin(f.a+t*.25)*f.r*.55;c.beginPath();c.ellipse(x,y,5.4,1.7,Math.sin(t*5+f.p)*.14,0,TAU);c.fill()}
- c.globalAlpha=1;for(const f of swim){f.fl=Math.max(0,f.fl-dt);if(!calm)f.x+=f.d*f.v*(1+f.fl*7)*dt;if(f.x>R0+90)f.x=L-85;if(f.x<L-90)f.x=R0+85;const y=f.y+Math.sin(t*.6+f.p)*7;wr(sil[f.k],f.x,y,f.w,f.d,t*(5+f.fl*8)+f.p,.055);if(night){c.globalAlpha=.8;c.fillStyle='#e7f2a0';c.beginPath();c.arc(f.x+f.d*f.w*.34,y-f.w*.02,1.500,0,TAU);c.fill()}}c.globalAlpha=1;
+ c.globalAlpha=1;for(const f of swim){f.fl=Math.max(0,f.fl-dt);if(!calm)f.x+=f.d*f.v*(1+f.fl*7)*dt;if(f.z&&!f.out){const h=g.zx||600;if((f.x-h)*f.d>70+f.p*9)f.d*=-1;if(Math.abs(f.x-h)<150)f.v=lerp(f.v,16,.02)}else if(!f.z){if(f.x>R0+90)f.x=L-85;if(f.x<L-90)f.x=R0+85}else f.v=50;const y=f.y+Math.sin(t*.6+f.p)*7;wr(f.im?f.im():sil[f.k],f.x,y,f.w,f.d,t*(5+f.fl*8)+f.p,.055);if(night){c.globalAlpha=.8;c.fillStyle='#e7f2a0';c.beginPath();c.arc(f.x+f.d*f.w*.34,y-f.w*.02,1.500,0,TAU);c.fill()}}c.globalAlpha=1;
+ swim=swim.filter(f=>!f.out||(f.x>L-140&&f.x<R0+140));
+ /* chmura zanęty */
+ if(g.feed||cloud.length){if(g.feed&&!calm&&g.s!=='feed'&&cloud.length<46&&Math.random()<dt*9)cloud.push({x:g.zx+R(-70,70),y:SURF+R(20,90),vx:R(-7,7),vy:R(2,9),r:R(4,12),a:R(.15,.4)});if(g.feed)g.zc=Z[g.feed].c;c.fillStyle=g.zc;for(const q of cloud){q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy*=1-dt*.5;q.r+=dt*2.2;q.a-=dt*.07;c.globalAlpha=Math.max(0,q.a)*(night?.5:.8);c.beginPath();c.arc(q.x,q.y,q.r,0,TAU);c.fill();c.globalAlpha=Math.min(1,Math.max(0,q.a)*2);c.beginPath();c.arc(q.x+q.r*.5,q.y,1.5,0,TAU);c.fill()}c.globalAlpha=1;cloud=cloud.filter(q=>q.a>0)}
  /* wędka, żyłka, spławik, przynęta */
- const idle=g.s==='idle'||g.s==='over'||g.s==='charge',[tx,ty]=tip(),fight=g.s==='fight',live=g.s==='wait'||g.s==='bite',flo=bait!=='guma'&&bait!=='wobler';
+ const idle=g.s==='idle'||g.s==='over'||g.s==='charge'||g.s==='feed',[tx,ty]=tip(),fight=g.s==='fight',live=g.s==='wait'||g.s==='bite',flo=bait!=='guma'&&bait!=='wobler';
  let X=g.x,Y=g.y;if(idle){X=tx+Math.sin(t*1.6)*5-(g.s==='charge'?-g.pow*14:0);Y=ty+56}
  if(live){const p=g.s==='bite'?1:clamp((g.t-g.wait+1.7)/1.7,0,1);if(p>0){const e=p*p*(3-2*p);const ax=lerp(L+(g.side<0?-90:VW+90),X+g.side*4,e),ay=Y+(1-e)*36;if(g.gold)glow(ax+g.side*90,ay,t);wr(g.gold?goldImg:sil[g.len%2],ax,ay,g.fw,-g.side,t*7,.07,0,0)}c.globalAlpha=1}
  if(fight){const want=g.hold?1:-1;g.face+=(want-g.face)*Math.min(1,dt*6);const q=Math.abs(g.face)<.4?.4*Math.sign(g.face||1):g.face;c.save();c.translate(X,Y);c.scale(Math.abs(q),1);if(g.gold)glow(-90*Math.sign(q),0,t);wr(g.gold?goldImg:sil[0],0,0,g.fw,Math.sign(q),t*15,.12,-.24*Math.sign(q)+g.pull*.08,0);c.restore();c.globalAlpha=1}
- c.strokeStyle=fight&&g.ten>74?'#ffb09c':'#fff';c.globalAlpha=.85;c.lineWidth=1.2;const ws=live&&flo?wave(X,t):0,fl=live&&flo?(g.s==='bite'?16+Math.sin(g.t*30)*3:g.tw>0?7:0):0;
+ c.strokeStyle=fight&&g.ten>g.hi?'#ffb09c':'#fff';c.globalAlpha=.85;c.lineWidth=1.2;const ws=live&&flo?wave(X,t):0,fl=live&&flo?(g.s==='bite'?16+Math.sin(g.t*30)*3:g.tw>0?7:0):0;
  if(g.s!=='leap'){if(live&&flo){seg(tx,ty,(tx+X)/2,(ty+ws)/2+22,X,ws+fl-20);c.beginPath();c.moveTo(X,ws+fl+10);c.lineTo(X,Y-6);c.stroke()}else seg(tx,ty,(tx+X)/2,(ty+Y)/2+(idle||fight?0:g.s==='cast'?-10:20),X,Y)}c.globalAlpha=1;
  if(!fight&&g.s!=='leap'){const im=bimg[bait];if(im.naturalWidth){c.save();c.translate(X,Y);if(idle)c.rotate(Math.PI/2);c.drawImage(im,-20,-14,40,28);c.restore()}
   if(flo&&!live){c.save();c.translate(lerp(tx,X,.55),lerp(ty,Y,.55));flt(.8);c.restore()}
@@ -657,6 +703,7 @@ const show=(t,dt)=>{if(!bgA||!grad)return;const P=PORY[pora],bot=TOP+VH,R0=L+VW,
  const rd=(x,h,i)=>{const s=Math.sin(t*.8+i)*8,y=bot-h;c.strokeStyle=night?'#0c2620':i%2?'#2f5f3c':'#4b8048';c.lineWidth=5;seg(x,bot,x,bot-h*.5,x+s+(i%3-1)*14,y);if(i%2){c.strokeStyle=night?'#22140c':'#6b3d22';c.lineWidth=11;const q=x+s+(i%3-1)*14;c.beginPath();c.moveTo(q,y+4);c.lineTo(q-s*.1,y+36);c.stroke()}};
  const rh=wide?300:Math.max(110,bot-YB+30);for(let i=0;i<(wide?9:4);i++)rd(L+2+i*(wide?22:11),rh+(i*53)%90,i);for(let i=0;i<(wide?6:4);i++)rd(R0-3-i*(wide?26:11),rh+40+(i*47)%100,i+5);
  c.fillStyle='#fff';for(const f of flake){f.y+=f.v*dt;f.x+=Math.sin(t+f.r*9)*7*dt;if(f.y>SURF-TOP){f.y=0;f.x=R(0,VW)}c.globalAlpha=.85;c.beginPath();c.arc(L+f.x,TOP+f.y,f.r,0,TAU);c.fill()}c.globalAlpha=1;
+ if(g.s==='feed'){c.fillStyle=Z[g.feed].c;for(const b of g.balls){const k=clamp((g.t-b.d)/.75,0,1);if(k>0&&k<1){c.beginPath();c.arc(lerp(745,b.x,k),lerp(245,SURF,k*k)-Math.sin(k*Math.PI)*b.h,5.500,0,TAU);c.fill()}}}
  /* celowanie i branie */
  if(g.s==='charge'){const x=lerp(near(),farX(),g.pow),y=wave(x,t),h=60+g.pow*60;c.fillStyle='#ffd676';for(let i=1;i<14;i++){const k=i/14;c.globalAlpha=.35+k*.6;c.beginPath();c.arc(lerp(620,x,k),lerp(200,SURF,k*k)-Math.sin(k*Math.PI)*h,2.3,0,TAU);c.fill()}c.globalAlpha=1;c.strokeStyle='#ffd676';c.lineWidth=3.5;c.beginPath();c.ellipse(x,y+2,24,7,0,0,TAU);c.stroke();c.font='700 20px "Zilla Slab",serif';c.textAlign='center';c.lineWidth=5;c.strokeStyle='#04202bcc';const m=Math.round(8+g.pow*32)+' m';c.strokeText(m,x,y+34);c.fillStyle='#fff';c.fillText(m,x,y+34)}
  if(g.s==='bite'){const y=SURF-52+Math.sin(g.t*20)*4;c.fillStyle='#e5482d';c.beginPath();c.arc(X,y,19,0,TAU);c.moveTo(X-7,y+15);c.lineTo(X,y+31);c.lineTo(X+7,y+15);c.fill();c.fillStyle='#fff';c.font='700 27px "Zilla Slab",serif';c.textAlign='center';c.fillText('!',X,y+9)}};
@@ -674,7 +721,7 @@ function jump(h){h.classList.remove('go');void h.offsetWidth;h.classList.add('go
 $('bob').innerHTML='<svg viewBox="-10 -36 20 64" aria-hidden="true"><path d="M0-34V-12" stroke="#ffe08a" stroke-width="3"/><path d="M-9 2C-9-17 9-17 9 2Z" fill="#e5482d"/><path d="M-9 2C-9 17 0 22 0 27 0 22 9 17 9 2Z" fill="#fff"/></svg>';
 let cur=-1;const floatTo=()=>{const a=document.querySelector('nav a[aria-current]');if(a)$('bob').style.transform=`translateX(${a.offsetLeft+a.offsetWidth/2}px)`};addEventListener('resize',floatTo);
 const count=(el,to,f=v=>Math.round(v))=>{if(calm||document.hidden){el.textContent=f(to);return}const s=performance.now(),go=n=>{const k=Math.min(1,(n-s)/900);el.textContent=f(k===1?to:to*(1-(1-k)**3));if(k<1&&el.isConnected)requestAnimationFrame(go)};go(s)};
-const route=()=>{for(const d of['sheet','baits'])if($(d).open)$(d).close();const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'aktualnosci',n=views.indexOf(v);if(g.s==='charge'){g.s='idle';label('Zarzuć wędkę');$('bait').disabled=false}g.hold=false;document.body.style.setProperty('--dx',cur<0||cur===n?'0':n>cur?'36px':'-36px');cur=n;for(const x of views)$(x).hidden=x!==v;for(const a of document.querySelectorAll('nav a'))a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');scrollTo(0,0);floatTo();size();const h=bands.find(h=>h.parentNode.id===v);if(h)jump(h);if(v==='stowarzyszenie')count(document.querySelector('.since'),2011)};
+const route=()=>{for(const d of['sheet','baits','feeds'])if($(d).open)$(d).close();const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'aktualnosci',n=views.indexOf(v);if(g.s==='charge'){g.s='idle';label('Zarzuć wędkę');busy(false)}g.hold=false;document.body.style.setProperty('--dx',cur<0||cur===n?'0':n>cur?'36px':'-36px');cur=n;for(const x of views)$(x).hidden=x!==v;for(const a of document.querySelectorAll('nav a'))a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');scrollTo(0,0);floatTo();size();const h=bands.find(h=>h.parentNode.id===v);if(h)jump(h);if(v==='stowarzyszenie')count(document.querySelector('.since'),2011)};
 addEventListener('hashchange',route);route();document.fonts?.ready.then(floatTo);
 /* instalacja na telefonie działa po umieszczeniu na własnym adresie https */
 if(self===top&&location.hostname!=='appassets.androidplatform.net'&&isSecureContext&&location.protocol!=='file:'&&'serviceWorker'in navigator){for(const[rel,href]of[['manifest','manifest.webmanifest'],['apple-touch-icon','icon-180.png']]){const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)}navigator.serviceWorker.register('sw.js').catch(()=>{})}
@@ -705,7 +752,7 @@ const calc=()=>{const c=+$('cm').value,p=points(c),s=c*4.4;$('pts').textContent=
 $('cm').addEventListener('input',calc);$('cm').addEventListener('change',calc);calc();
 
 /* ---------- atlas i quiz ---------- */
-const info=f=>`<dl class="facts"><dt>Łacina</dt><dd lang="la"><i>${f.l}</i></dd><dt>Wygląd</dt><dd>${f.look}</dd><dt>Pokarm</dt><dd>${f.food}</dd><dt>Ciekawostka</dt><dd>${f.fact}</dd>${cup.includes(f)?'<dt>Zawody</dt><dd>Punktowana w Pucharze Sandacza</dd>':''}</dl>`;
+const info=f=>`<dl class="facts"><dt>Łacina</dt><dd lang="la"><i>${f.l}</i></dd><dt>Wygląd</dt><dd>${f.look}</dd><dt>Pokarm</dt><dd>${f.food}</dd><dt>Ciekawostka</dt><dd>${f.fact}</dd>${f.prot?`<dt>Ochrona</dt><dd>${f.prot}. Złowioną rybę trzeba wypuścić.</dd>`:''}${cup.includes(f)?'<dt>Zawody</dt><dd>Punktowana w Pucharze Sandacza</dd>':''}</dl>`;
 $('tiles').innerHTML=keys.map(k=>`<button type="button" data-k="${k}"><svg viewBox="-22 -102 344 187" aria-hidden="true">${draw(k)}</svg>${F[k].n}</button>`).join('');
 $('tiles').addEventListener('click',e=>{const b=e.target.closest('button');if(b)sheet(b.dataset.k,info(F[b.dataset.k]),'Zamknij',true)});
 let filt='all';function album(){const got=store.get('sandacz.gra',{}),n=keys.filter(k=>got[k]).length;$('albt').innerHTML=`<b>${n} z ${keys.length}</b> gatunków złowionych w grze`;$('albb').style.width=n/keys.length*100+'%';let v=0;for(const b of $('tiles').children){const k=b.dataset.k;b.classList.toggle('got',!!got[k]);b.hidden=filt==='cup'?!cup.includes(F[k]):filt==='got'&&!got[k];if(!b.hidden)b.style.animationDelay=v++*.03+'s'}$('tnone').hidden=v>0}

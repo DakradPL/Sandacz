@@ -3,6 +3,7 @@ package pl.sandacz.malawies;
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.graphics.Color;
 import android.graphics.Insets;
 import android.net.Uri;
 import android.os.Build;
@@ -23,13 +24,16 @@ import java.io.IOException;
 /** Wyświetla stronę zapisaną w pliku APK. Internet służy tylko do wczytania postów z Facebooka na życzenie. */
 public class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
+    /** Strona przez 3 sekundy pokazuje logo na czarnym tle, potem przez 0,4 sekundy je wygasza. */
+    private static final long LOGO_MS = 3400;
     private WebView web;
+    private FrameLayout root;
 
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         web = new WebView(this);
-        web.setBackgroundColor(0xff0f4553);
+        web.setBackgroundColor(Color.BLACK);
         web.setOverScrollMode(WebView.OVER_SCROLL_NEVER);
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
@@ -37,8 +41,8 @@ public class MainActivity extends Activity {
         s.setAllowFileAccess(false);
         s.setAllowContentAccess(false);
         web.setWebViewClient(new Client());
-        FrameLayout root = new FrameLayout(this);
-        root.setBackgroundColor(0xff0a3541);
+        root = new FrameLayout(this);
+        root.setBackgroundColor(Color.BLACK);
         root.addView(web);
         // Od Androida 15 okno sięga pod paski systemowe, więc treść trzeba od nich odsunąć.
         if (Build.VERSION.SDK_INT >= 35) {
@@ -99,7 +103,28 @@ public class MainActivity extends Activity {
         else finish();
     }
 
+    /** Po ekranie z logo paski systemowe i tło przechodzą z czerni w kolor wody. */
+    private void showWater() {
+        web.setBackgroundColor(0xff0f4553);
+        root.setBackgroundColor(0xff0a3541);
+        getWindow().setBackgroundDrawableResource(R.color.water);
+        if (Build.VERSION.SDK_INT < 35) {
+            getWindow().setStatusBarColor(0xff0f4553);
+            getWindow().setNavigationBarColor(0xff0f4553);
+        }
+    }
+
     private class Client extends WebViewClient {
+        @Override
+        public void onPageFinished(WebView view, String url) {
+            view.postDelayed(new Runnable() {
+                @Override
+                public void run() {
+                    showWater();
+                }
+            }, LOGO_MS);
+        }
+
         @Override
         public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
             Uri u = request.getUrl();
