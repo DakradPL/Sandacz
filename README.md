@@ -16,7 +16,9 @@ Folder `android` zawiera małą aplikację, która wyświetla tę stronę z plik
 
 - Dziennik i rekordy gry zapisują się w `localStorage` przeglądarki.
 - Streszczenia aktualności są w tablicy `NEWS`. Najnowsze posty wczytuje oficjalna wtyczka strony Facebooka, po zgodzie użytkownika.
-- Przynęty i to, jakie ryby na nie biorą, są w obiekcie `B`.
+- Przynęty i to, jakie ryby na nie biorą, są w obiekcie `B`, a wpływ pory dnia w obiekcie `PORY`.
+- Scenę łowienia rysuje na płótnie funkcja `show`, przebieg gry liczy `step`. Dźwięki są syntezowane w przeglądarce, bez plików.
+- Obrazki do aktualności i zawodów są w obiekcie `PIC`. Animacje wyłączają się przy systemowym ograniczeniu ruchu.
 - Dane o zawodach są w obiekcie `Y`, a opisy, wymiary i wzory wagi ryb w obiekcie `F` w `index.html`.
 - Treści pochodzą z publicznych źródeł podanych w stopce i wymagają zatwierdzenia przez stowarzyszenie.
 
