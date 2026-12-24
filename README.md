@@ -17,7 +17,7 @@ Folder `android` zawiera małą aplikację, która wyświetla tę stronę z plik
 - Dziennik i rekordy gry zapisują się w `localStorage` przeglądarki.
 - Streszczenia aktualności są w tablicy `NEWS`. Najnowsze posty wczytuje oficjalna wtyczka strony Facebooka, po zgodzie użytkownika.
 - Przynęty i to, jakie ryby na nie biorą, są w obiekcie `B`, a wpływ pory dnia w obiekcie `PORY`.
-- Złota ryba (20–30 kg) trafia się w jednym z każdych 20 brań, losuje ją funkcja `golden`.
+- Złota ryba (20–30 kg) trafia się w jednym z każdych 20 brań, losuje ją funkcja `golden`. Po wyłowieniu okazuje się karpiem, szczupakiem, amurem albo linem (lista `GOLD`).
 - Scenę łowienia rysuje na płótnie funkcja `show`, przebieg gry liczy `step`. Dźwięki są syntezowane w przeglądarce, bez plików.
 - Obrazki do aktualności i zawodów są w obiekcie `PIC`. Animacje wyłączają się przy systemowym ograniczeniu ruchu.
 - Dane o zawodach są w obiekcie `Y`, a opisy, wymiary i wzory wagi ryb w obiekcie `F` w `index.html`.
