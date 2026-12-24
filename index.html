@@ -180,6 +180,7 @@ summary{position:relative;min-height:122px;padding:16px 18px;color:#fff;isolatio
 summary .pic{position:absolute;inset:0;z-index:-1}summary .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#04202bd9 12%,#04202b00 68%)}
 summary::after{border-color:#fff;margin-bottom:8px;transition:transform .3s}summary b{font-size:27px}
 summary span{max-width:62%}summary:focus-visible{outline-offset:-5px}
+@media(min-width:760px){.types{grid-template-columns:1fr 1fr;align-items:start}details[open]{grid-column:1/-1}}
 .typ{padding:18px 18px 26px}details[open] .typ{animation:rise .4s}
 .sched li{border-top:1px solid var(--line)}.sched b{color:var(--red)}
 .pts{color:var(--red)}
@@ -214,6 +215,7 @@ form{background:light-dark(#e8f3f3,#14323c);border-radius:22px;padding:18px}
 .pane{animation:rise .35s}
 
 /* ---------- o nas ---------- */
+#prywatnosc{display:grid;gap:18px}
 .since{background:linear-gradient(#f0633f,#b52d10);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em}
 .big{animation:swim 7s ease-in-out infinite}.aims{display:grid;gap:10px}.aims li{border:0;border-radius:16px;background:light-dark(#e8f3f3,#14323c);padding:12px 16px}
 #stowarzyszenie .two>div>.facts{border-radius:20px}
@@ -238,8 +240,9 @@ form{background:light-dark(#e8f3f3,#14323c);border-radius:22px;padding:18px}
 <section class="band" id="aktualnosci"><h2 class="hd logo" style="--f:url(zdjecia/cukrownia.jpg)"><img src="logo.webp" width="770" height="770" alt="Logo Stowarzyszenia Wędkarskiego Sandacz Mała Wieś">Aktualności</h2><div class="in">
 <ol class="news" id="news"></ol>
 <div class="live"><h3>Najnowsze posty z Facebooka</h3>
-<div id="fbask"><p id="fbtxt">Wczytaj je prosto z profilu stowarzyszenia. Potrzebny jest internet, a Facebook odnotuje, że otwierasz jego treść.</p><button class="go" type="button" id="fbload">Wczytaj posty</button></div>
+<div id="fbask"><p id="fbtxt">Wczytaj je prosto z profilu stowarzyszenia. Potrzebny jest internet. Facebook otrzyma Twój adres IP i dane o urządzeniu, a posty będą się wczytywać przy każdym uruchomieniu, dopóki tego nie wyłączysz.</p><button class="go" type="button" id="fbload">Wczytaj posty</button></div>
 <div id="fbbox"></div>
+<div><button type="button" id="fboff" hidden>Przestań wczytywać posty</button></div>
 <p><a href="https://www.facebook.com/people/Stowarzyszenie-W%C4%99dkarskie-Sandacz-Ma%C5%82a-Wie%C5%9B/100063455501282/">Otwórz profil na Facebooku</a></p></div>
 </div></section>
 
@@ -336,6 +339,7 @@ form{background:light-dark(#e8f3f3,#14323c);border-radius:22px;padding:18px}
 <div><h3>Po co działa</h3><ul class="aims"><li>Propaguje wędkarstwo i etykę wędkarską.</li><li>Chroni łowiska i zwalcza kłusownictwo.</li><li>Dba o środowisko i rozwija zainteresowania przyrodnicze.</li><li>Zachęca do wędkowania młodzież.</li><li>Współpracuje z samorządami, zakładami pracy i innymi organizacjami.</li></ul></div>
 <div><h3>Zarząd</h3><dl class="facts"><dt>Prezes</dt><dd>Tadeusz Maćkiewicz</dd><dt>Wiceprezes</dt><dd>Andrzej Grzelecki</dd><dt>Skarbnik</dt><dd>Tadeusz Adamski</dd><dt>Sekretarz</dt><dd>Kamil Bernacki</dd><dt>Gospodarz</dt><dd>Mirosław Szymański</dd><dt>Członkowie</dt><dd>Piotr Simaczenko, Adam Pielat</dd></dl><h3>Komisja Rewizyjna</h3><p>Stanisław Piegat, Robert Chojnacki, Damian Korzeniewski</p><p>Skład władz według KRS, stan na 14 kwietnia 2026 r.</p></div>
 </div>
+<div id="prywatnosc"><h3>Prywatność</h3><ul class="aims"><li>Dziennik, rekordy i ustawienia zapisują się w pamięci telefonu. Aplikacja nie wysyła ich wydawcy ani nikomu innemu. Jeśli masz włączoną kopię zapasową Androida, mogą trafić do niej na Twoim koncie Google.</li><li>Aplikacja nie ma reklam, kont użytkowników ani narzędzi śledzących.</li><li>Posty z Facebooka wczytują się dopiero po Twojej zgodzie. Meta otrzymuje wtedy między innymi adres IP i dane o urządzeniu. Zgodę wycofasz przyciskiem pod postami w Aktualnościach.</li><li>Wpisy usuniesz w dzienniku, a wszystkie dane w ustawieniach telefonu, czyszcząc pamięć aplikacji.</li></ul></div>
 <footer><p>Wersja robocza, przygotowana z publicznych źródeł i jeszcze niezatwierdzona przez stowarzyszenie.</p>
 <p>Źródła: <a href="https://rejestr.io/krs/378196/stowarzyszenie-wedkarskie-sandacz-mala-wies">dane z KRS</a>, <a href="https://tp.com.pl/artykul/ruszaja-zapisy-na-zawody-n1831001">Tygodnik Płocki o zawodach 2026</a>, <a href="https://infoplocktv.pl/2024/10/08/taaaaaaaka-ryba-czyli-zawody-spinningowe-puchar-sandacza-w-malej-wsi/">infoPłockTV o zawodach 2024</a>, <a href="https://infoplocktv.pl/2024/10/28/taaaaaaka-ryba-czyli-zawody-o-puchar-sandacza-zdjecia/">zdjęcia z 2024</a>, <a href="https://tp.com.pl/artykul/zawody-spinningowe-w-n1880953">Tygodnik Płocki o Jesiennym Sandaczu</a>, <a href="https://www.facebook.com/people/Stowarzyszenie-W%C4%99dkarskie-Sandacz-Ma%C5%82a-Wie%C5%9B/100063455501282/">Facebook stowarzyszenia</a> (stan na 23 grudnia 2026).</p>
 <p>Zdjęcia stawów: VVerka5, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pl">CC BY-SA 4.0</a>, 2018, zmniejszone i przycięte (<a href="https://commons.wikimedia.org/wiki/File:Budynek_i_stawy_(po_N_stronie_szosy)_dawnej_cukrowni_w_Ma%C5%82ej_Wsi_(powiat_p%C5%82ocki)_w_2018_r._04.jpg">Połów</a>, <a href="https://commons.wikimedia.org/wiki/File:Budynek_i_stawy_(po_N_stronie_szosy)_dawnej_cukrowni_w_Ma%C5%82ej_Wsi_(powiat_p%C5%82ocki)_w_2018_r._10.jpg">Zawody</a>, <a href="https://commons.wikimedia.org/wiki/File:Stawy_(po_N_stronie_szosy)_dawnej_cukrowni_w_Ma%C5%82ej_Wsi_(powiat_p%C5%82ocki)_w_2018_r._02.jpg">Ryby</a>, <a href="https://commons.wikimedia.org/wiki/File:Stawy_(po_N_stronie_szosy)_dawnej_cukrowni_w_Ma%C5%82ej_Wsi_(powiat_p%C5%82ocki)_w_2018_r._01.jpg">Dziennik</a>). Zdjęcie lotnicze: ortofotomapa z <a href="https://www.geoportal.gov.pl/pl/dane/ortofotomapa-orto/">Geoportalu</a>, GUGiK.</p></footer>
@@ -685,7 +689,8 @@ for(const s of document.querySelectorAll('[data-pic]'))s.insertAdjacentHTML('aft
 const longDate=d=>new Date(d+'T12:00').toLocaleDateString('pl-PL',{day:'numeric',month:'long',year:'numeric'});
 $('news').innerHTML=NEWS.map(([d,p,t,x])=>`<li>${PIC[p]()}<time datetime="${d}">${longDate(d)}</time><h3>${t}</h3><p>${x}</p></li>`).join('');
 /* oficjalna wtyczka strony Facebooka; działa poza podglądem w Claude */
-const fbShow=()=>{if($('fbbox').firstChild)return;const w=Math.min(500,Math.max(180,Math.floor($('news').clientWidth||innerWidth-32))),f=document.createElement('iframe');f.title='Posty stowarzyszenia na Facebooku';f.src='https://www.facebook.com/plugins/page.php?href='+encodeURIComponent('https://www.facebook.com/profile.php?id=100063455501282')+`&tabs=timeline&width=${w}&height=900&small_header=true&hide_cover=true&show_facepile=false&adapt_container_width=true&locale=pl_PL`;f.referrerPolicy='origin';$('fbbox').append(f);$('fbask').hidden=true};
+const fbShow=()=>{if($('fbbox').firstChild)return;const w=Math.min(500,Math.max(180,Math.floor($('news').clientWidth||innerWidth-32))),f=document.createElement('iframe');f.title='Posty stowarzyszenia na Facebooku';f.src='https://www.facebook.com/plugins/page.php?href='+encodeURIComponent('https://www.facebook.com/profile.php?id=100063455501282')+`&tabs=timeline&width=${w}&height=900&small_header=true&hide_cover=true&show_facepile=false&adapt_container_width=true&locale=pl_PL`;f.referrerPolicy='origin';$('fbbox').append(f);$('fbask').hidden=true;$('fboff').hidden=false};
+$('fboff').addEventListener('click',()=>{store.set('sandacz.fb',0);$('fbbox').textContent='';$('fboff').hidden=true;$('fbask').hidden=false});
 if(self!==top){$('fbtxt').textContent='Posty na żywo działają w aplikacji na telefonie. Ten podgląd nie może ich wczytać.';$('fbload').hidden=true}
 else{$('fbload').addEventListener('click',()=>{if(!navigator.onLine){$('fbtxt').textContent='Brak internetu. Połącz się z siecią i spróbuj ponownie.';return}store.set('sandacz.fb',1);fbShow()});if(store.get('sandacz.fb',0)&&navigator.onLine)fbShow()}
 

@@ -1,19 +1,38 @@
 #!/usr/bin/env bash
-# Buduje podpisany plik APK. Ubuntu: apt install aapt apksigner zipalign dalvik-exchange libandroid-23-java
-# Użycie: KEYSTORE=/ścieżka/klucz.jks KEYSTORE_PASS_FILE=/ścieżka/haslo.txt ./build.sh wynik.apk
+# Buduje podpisane pliki: AAB do Google Play i APK do instalacji bez sklepu.
+# Użycie: KEYSTORE=/ścieżka/klucz.jks KEYSTORE_PASS_FILE=/ścieżka/haslo.txt TOOLS=/ścieżka/narzędzia ./build.sh katalog-wynikowy
 # Klucza ani hasła nie dodawaj do repozytorium.
+#
+# Potrzebne: JDK 17 lub nowszy, zip, a w katalogu TOOLS pliki:
+#   android-36.jar  Android SDK, platforma 36 (platforms/android-36/android.jar)
+#   aapt2, r8.jar   Android SDK build-tools (r8.jar to także lib/d8.jar)
+#   bundletool.jar  https://github.com/google/bundletool/releases
 set -euo pipefail
-out=$(realpath -m "${1:?podaj plik wynikowy}")
+out=$(realpath -m "${1:?podaj katalog wynikowy}"); mkdir -p "$out"
 cd "$(dirname "$0")"
-sdk=${ANDROID_JAR:-/usr/lib/android-sdk/platforms/android-23/android.jar}
+lib=$TOOLS/android-36.jar
+ver=$(sed -n 's/.*versionName="\([^"]*\)".*/\1/p' AndroidManifest.xml)
 b=$(mktemp -d); trap 'rm -rf "$b"' EXIT
-mkdir -p "$b/assets/www" "$b/gen" "$b/classes"
+mkdir -p "$b/assets/www" "$b/gen" "$b/classes" "$b/dex" "$b/base"
 cp -r ../index.html ../logo.webp ../zdjecia ../czcionki "$b/assets/www/"
-aapt package -f -m -J "$b/gen" -M AndroidManifest.xml -S res -A "$b/assets" -I "$sdk" -F "$b/app.apk"
-javac -nowarn --release 8 -cp "$sdk" -d "$b/classes" $(find src "$b/gen" -name '*.java')
-dalvik-exchange --dex --min-sdk-version=26 --output="$b/classes.dex" "$b/classes"
-(cd "$b" && aapt add app.apk classes.dex >/dev/null)
-zipalign -f 4 "$b/app.apk" "$b/aligned.apk"
-mkdir -p "$(dirname "$out")"
-apksigner sign --ks "$KEYSTORE" --ks-pass "file:$KEYSTORE_PASS_FILE" --min-sdk-version 26 --out "$out" "$b/aligned.apk"
-rm -f "$out.idsig"
+
+"$TOOLS/aapt2" compile --dir res -o "$b/res.zip"
+"$TOOLS/aapt2" link --proto-format --auto-add-overlay -o "$b/proto.apk" -I "$lib" --manifest AndroidManifest.xml --java "$b/gen" -A "$b/assets" \
+  --min-sdk-version 26 --target-sdk-version 36 "$b/res.zip"
+javac -nowarn --release 8 -cp "$lib" -d "$b/classes" $(find src "$b/gen" -name '*.java')
+java -cp "$TOOLS/r8.jar" com.android.tools.r8.D8 --release --min-api 26 --lib "$lib" --lib "$(dirname "$(dirname "$(readlink -f "$(command -v javac)")")")" --output "$b/dex" $(find "$b/classes" -name '*.class')
+
+# moduł bazowy pakietu AAB
+(cd "$b/base" && unzip -q ../proto.apk && mkdir -p manifest dex && mv AndroidManifest.xml manifest/ && cp ../dex/classes.dex dex/ && zip -qr ../base.zip .)
+aab=$out/Sandacz-$ver.aab apk=$out/Sandacz-$ver.apk
+rm -f "$aab" "$apk"
+java -jar "$TOOLS/bundletool.jar" build-bundle --modules="$b/base.zip" --output="$aab"
+alias=$(keytool -list -keystore "$KEYSTORE" -storepass:file "$KEYSTORE_PASS_FILE" | sed -n 's/,.*PrivateKeyEntry.*//p' | head -1)
+jarsigner -sigalg SHA256withRSA -digestalg SHA-256 -keystore "$KEYSTORE" -storepass:file "$KEYSTORE_PASS_FILE" "$aab" "$alias" >/dev/null
+java -jar "$TOOLS/bundletool.jar" validate --bundle="$aab" >/dev/null
+
+# jeden APK dla wszystkich telefonów, z tego samego pakietu
+java -jar "$TOOLS/bundletool.jar" build-apks --bundle="$aab" --output="$b/all.apks" --mode=universal --aapt2="$TOOLS/aapt2" \
+  --ks="$KEYSTORE" --ks-pass="file:$KEYSTORE_PASS_FILE" --ks-key-alias="$alias" --key-pass="file:$KEYSTORE_PASS_FILE"
+unzip -p "$b/all.apks" universal.apk > "$apk"
+echo "$aab"; echo "$apk"

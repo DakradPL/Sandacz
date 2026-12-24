@@ -3,13 +3,20 @@ package pl.sandacz.malawies;
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.graphics.Insets;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
+import android.view.View;
+import android.view.WindowInsets;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.FrameLayout;
+import android.window.OnBackInvokedCallback;
+import android.window.OnBackInvokedDispatcher;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 
@@ -30,7 +37,31 @@ public class MainActivity extends Activity {
         s.setAllowFileAccess(false);
         s.setAllowContentAccess(false);
         web.setWebViewClient(new Client());
-        setContentView(web);
+        FrameLayout root = new FrameLayout(this);
+        root.setBackgroundColor(0xff0a3541);
+        root.addView(web);
+        // Od Androida 15 okno sięga pod paski systemowe, więc treść trzeba od nich odsunąć.
+        if (Build.VERSION.SDK_INT >= 35) {
+            getWindow().setNavigationBarContrastEnforced(false);
+            root.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() {
+                @Override
+                public WindowInsets onApplyWindowInsets(View v, WindowInsets insets) {
+                    Insets i = insets.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
+                    v.setPadding(i.left, i.top, i.right, i.bottom);
+                    return WindowInsets.CONSUMED;
+                }
+            });
+        }
+        setContentView(root);
+        // Od Androida 16 system nie wywołuje już onBackPressed.
+        if (Build.VERSION.SDK_INT >= 33) {
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT, new OnBackInvokedCallback() {
+                @Override
+                public void onBackInvoked() {
+                    back();
+                }
+            });
+        }
         if (state == null || web.restoreState(state) == null) web.loadUrl("https://" + HOST + "/index.html");
     }
 
@@ -60,8 +91,12 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
+        back();
+    }
+
+    private void back() {
         if (web.canGoBack()) web.goBack();
-        else super.onBackPressed();
+        else finish();
     }
 
     private class Client extends WebViewClient {

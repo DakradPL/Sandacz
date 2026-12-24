@@ -8,9 +8,9 @@ Aplikacja to `index.html`, logo w pliku `logo.webp` i zdjęcia w folderze `zdjec
 
 Po umieszczeniu na adresie https (na przykład w GitHub Pages) aplikację można dodać do ekranu głównego: w Androidzie z menu Chrome, na iPhonie przez Udostępnij i Do ekranu początkowego. Działa wtedy na pełnym ekranie i bez zasięgu. Potrzebne są wszystkie pliki z tego folderu.
 
-## Plik APK na Androida
+## Pliki na Androida
 
-Folder `android` zawiera małą aplikację, która wyświetla tę stronę z plików zapisanych w APK. Bez internetu działa wszystko poza postami z Facebooka. Wymaga Androida 8 lub nowszego. Buduje ją `android/build.sh`, a potrzebne pakiety są opisane na początku skryptu. Przed kolejnym wydaniem zwiększ `versionCode` w `AndroidManifest.xml` i podpisz plik tym samym kluczem, inaczej telefon odrzuci aktualizację. Klucz nie jest częścią repozytorium.
+Folder `android` zawiera małą aplikację, która wyświetla tę stronę z plików zapisanych w pakiecie. Bez internetu działa wszystko poza postami z Facebooka. Wymaga Androida 8 lub nowszego i jest dostosowana do Androida 16. `android/build.sh` tworzy plik AAB do Google Play oraz APK do instalacji bez sklepu, a potrzebne narzędzia są opisane na początku skryptu. Przed kolejnym wydaniem zwiększ `versionCode` w `AndroidManifest.xml` i podpisz pliki tym samym kluczem, inaczej telefon lub sklep odrzuci aktualizację. Klucz nie jest częścią repozytorium.
 
 ## Dane
 
