@@ -1,5 +1,5 @@
 // Najpierw sieć, a bez zasięgu ostatnia zapisana wersja.
-const CACHE = 'sandacz-11';
+const CACHE = 'sandacz-12';
 const FILES = ['./', 'index.html', 'logo.webp', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png',
   'zdjecia/polow.jpg', 'zdjecia/cukrownia.jpg', 'zdjecia/brzeg.jpg', 'zdjecia/staw.jpg', 'zdjecia/z-lotu.jpg',
   'czcionki/source-sans-3-latin-400-normal.woff2', 'czcionki/source-sans-3-latin-600-normal.woff2', 'czcionki/source-sans-3-latin-700-normal.woff2', 'czcionki/source-sans-3-latin-ext-400-normal.woff2', 'czcionki/source-sans-3-latin-ext-600-normal.woff2', 'czcionki/source-sans-3-latin-ext-700-normal.woff2', 'czcionki/zilla-slab-latin-600-normal.woff2', 'czcionki/zilla-slab-latin-700-normal.woff2', 'czcionki/zilla-slab-latin-ext-600-normal.woff2', 'czcionki/zilla-slab-latin-ext-700-normal.woff2'];

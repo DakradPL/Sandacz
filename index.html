@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Sandacz Mała Wieś</title>
-<meta name="claude:search" content="Interaktywna aplikacja Stowarzyszenia Wędkarskiego Sandacz Mała Wieś. Zawiera animowaną grę w łowienie z wyborem przynęty, siły rzutu i pory dnia, aktualności, sześć rodzajów zawodów z kalkulatorem punktów, bazę dwudziestu ryb z quizem cieni i dziennik połowów z rekordami. Sześć zakładek z dolnym menu i spławikiem, zdjęcia stawów, fale, pływające ryby, kolory wody i złota. Aplikacja wędkarska, strona klubu, fishing game.">
+<meta name="claude:search" content="Interaktywna aplikacja Stowarzyszenia Wędkarskiego Sandacz Mała Wieś. Zawiera animowaną grę w łowienie z trzema stawami, poziomami gracza, wyborem przynęty, siły rzutu i pory dnia, aktualności, sześć rodzajów zawodów z kalkulatorem punktów, bazę osiemnastu ryb z quizem cieni i dziennik połowów z rekordami. Sześć zakładek z dolnym menu i spławikiem, zdjęcia stawów, fale, pływające ryby, kolory wody i złota. Aplikacja wędkarska, strona klubu, fishing game.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
 @font-face{font-family:"Source Sans 3";font-weight:400;font-display:swap;src:url(czcionki/source-sans-3-latin-400-normal.woff2) format("woff2");unicode-range:U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
@@ -56,7 +56,7 @@ img{max-width:100%;height:auto;display:block}.big{width:min(100%,380px);justify-
 .play output{font-weight:600;display:flex;align-items:end;line-height:1.35}
 .meter{position:relative}.meter i{position:absolute;background:#fff;border-radius:4px;box-shadow:0 0 0 2px #06222b}
 #blist svg,#zlist svg{flex:none;width:44px;height:30px}
-#blist button,#zlist button{display:flex;align-items:center;gap:14px;width:100%;margin-top:8px;padding:10px 12px;border-color:var(--line);text-align:left;font-weight:400;line-height:1.35}#blist b,#zlist b{display:block;font-size:18px}#blist button[aria-pressed=true],#zlist button[aria-pressed=true]{border-color:var(--ink)}
+#blist button,#zlist button,#plist button{display:flex;align-items:center;gap:14px;width:100%;margin-top:8px;padding:10px 12px;border-color:var(--line);text-align:left;font-weight:400;line-height:1.35}#blist b,#zlist b,#plist b{display:block;font-size:18px}#blist button[aria-pressed=true],#zlist button[aria-pressed=true],#plist button[aria-pressed=true]{border-color:var(--ink)}
 #act{width:100%;-webkit-touch-callout:none;touch-action:none;user-select:none;-webkit-user-select:none;color:#fff}
 
 .types{border-bottom:2px solid var(--ink)}details{border-top:2px solid var(--ink)}
@@ -128,10 +128,15 @@ nav a{transition:color .25s}nav a svg{transition:transform .3s cubic-bezier(.3,1
 #polow{background:#0f4553;user-select:none;-webkit-user-select:none}
 #scene{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation}
 #polow::before{content:"";position:absolute;inset:0 0 auto;height:170px;z-index:1;pointer-events:none;background:linear-gradient(#04161dcc,#04161d00)}
-.title{z-index:2;pointer-events:none;top:calc(10px + env(safe-area-inset-top,0px));grid-template-columns:62px minmax(0,1fr);gap:12px;color:#fff;text-shadow:0 1px 6px #000a}
-.title h1{font-size:clamp(19px,2.4vw,28px);margin:0;color:#fff}
-.hud{position:absolute;z-index:2;top:calc(82px + env(safe-area-inset-top,0px));left:max(5vw,16px);right:max(5vw,16px);display:flex;gap:8px;align-items:center;color:#fff}
-.hud>*{background:#06222bb8;border:1px solid #ffffff38;border-radius:23px;min-height:46px;display:flex;align-items:center}
+.title{z-index:2;pointer-events:none;top:calc(7px + env(safe-area-inset-top,0px));grid-template-columns:50px minmax(0,1fr);gap:12px;color:#fff;text-shadow:0 1px 6px #000a}
+.title h1{font-size:clamp(17px,2.4vw,23px);line-height:1.1;margin:0;color:#fff}
+.lvl{position:absolute;z-index:2;top:calc(62px + env(safe-area-inset-top,0px));left:max(5vw,16px);right:max(5vw,16px);display:flex;gap:8px;color:#fff}
+#xp,#pond{background:#06222bb8;border:1px solid #ffffff38;border-radius:22px;min-height:44px}
+#xp{flex:1;max-width:460px;display:grid;grid-template-columns:auto 1fr;align-content:center;gap:4px 8px;padding:4px 16px;font-size:15px;line-height:1.2}#xp b{font:700 18px/1.1 "Zilla Slab",serif}#xpt{text-align:right}#xp .near{grid-column:1/-1;height:8px;border-radius:4px}#xpb{border-radius:4px;background:linear-gradient(90deg,#f6b93b,#ffe48f);transition:width .9s cubic-bezier(.2,.8,.3,1)}
+#pond{display:flex;align-items:center;gap:5px;padding:0 14px 0 10px;font-size:16px;white-space:nowrap}#pond:disabled{opacity:.45}#pond svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.up{background:#f6c65b;color:#2b1c00;border-radius:14px;padding:10px 14px}
+.hud{position:absolute;z-index:2;top:calc(112px + env(safe-area-inset-top,0px));left:max(5vw,16px);right:max(5vw,16px);display:flex;gap:8px;align-items:center;color:#fff}
+.hud>*{background:#06222bb8;border:1px solid #ffffff38;border-radius:22px;min-height:44px;display:flex;align-items:center}
 #score{padding:3px 14px;gap:12px;font-size:15px;line-height:1.15;margin-right:auto}#score b{display:block;font:700 19px/1.05 "Zilla Slab",serif}
 #casts{display:flex;gap:4px}#casts i{width:9px;height:22px;border-radius:5px;background:linear-gradient(#e5482d 50%,#fff 50%);transition:.4s}#casts i.x{opacity:.25;transform:translateY(5px) scale(.8)}
 .hud button{width:46px;padding:0;justify-content:center}.hud svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -148,15 +153,15 @@ nav a{transition:color .25s}nav a svg{transition:transform .3s cubic-bezier(.3,1
 .meter{height:20px;border-radius:10px;background:linear-gradient(90deg,#6b8f98 0 12%,#4fbf7c 12% 66%,#f6c65b 74%,#e5482d 86%)}
 .meter i{top:-6px;width:8px;height:32px;margin-left:-4px}
 .near{height:6px;border-radius:3px;background:#ffffff30;overflow:hidden}.near i{display:block;height:100%;background:#ffd676;border-radius:3px;width:0}
-@media(max-height:480px){#polow{min-height:300px}.title{grid-template-columns:46px 1fr;top:6px;right:auto;max-width:350px}.title h1{font-size:17px;color:#fff}.hud{top:6px;left:auto}#score{margin:0}.play{max-width:340px;gap:7px;bottom:12px}#act{min-height:56px;grid-area:auto}.ctl{grid-template-columns:104px 104px 1fr}.play{max-width:430px!important}.play output{font-size:16px;min-height:2.7em}}
-@media(max-height:560px) and (max-width:480px){.title{grid-template-columns:50px 1fr}.title h1{font-size:17px}.hud{top:66px}}
+@media(max-height:480px){#polow{min-height:300px}.title{grid-template-columns:46px 1fr;top:6px;right:auto;max-width:350px}.title h1{font-size:17px;color:#fff}.hud{top:6px;left:auto}.lvl{top:56px;right:auto;width:min(46vw,360px)}#score{margin:0}.play{max-width:340px;gap:7px;bottom:12px}#act{min-height:56px;grid-area:auto}.ctl{grid-template-columns:104px 104px 1fr}.play{max-width:430px!important}.play output{font-size:16px;min-height:2.7em}}
+@media(max-height:560px) and (max-width:480px){.title{grid-template-columns:42px 1fr;top:4px}.title h1{font-size:15px}.lvl{top:49px}.hud{top:97px}}
 
 @media(max-height:700px){#mbox:not([hidden])+output{position:absolute;clip-path:inset(50%);width:1px;height:1px;min-height:0;overflow:hidden}}
 @media(max-width:340px){#act{font-size:18px;padding-inline:8px}.ctl{grid-template-columns:112px 1fr}}
 
 /* ---------- okna ---------- */
 dialog{border:0;border-radius:24px;padding:0 20px 20px;box-shadow:0 24px 60px #0008}dialog[open]{animation:pop .38s cubic-bezier(.2,1.35,.4,1)}@keyframes pop{from{opacity:0;transform:translateY(40px) scale(.93)}}
-#baits,#feeds{padding-top:18px}#zlist small{display:block;font-size:15px;opacity:.8}
+#baits,#feeds,#ponds{padding-top:18px}#plist i{flex:none;width:92px;height:92px;border-radius:12px;background:center/cover}#plist button:disabled,#zlist button:disabled{opacity:1;color:var(--soft)}#plist button:disabled i{filter:grayscale(1) brightness(.6)}#zlist button:disabled svg{filter:grayscale(1)}#zlist small,#plist small{display:block;font-size:15px;opacity:.8}
 .tank{position:relative;overflow:hidden;margin:0 -20px 14px;padding:14px 14px 18px;background:radial-gradient(120% 90% at 30% 0,#7ccbd0,#2b8293 45%,#0c4353);border-radius:24px 24px 0 0}
 .zl .tank{background:radial-gradient(120% 90% at 40% 10%,#fff3b8,#e79a12 55%,#8a4a04)}.tank svg{max-height:30vh}#sfish{animation:swim 4s ease-in-out infinite}
 @keyframes swim{0%,to{transform:translate(1.5%,1%) rotate(-1.2deg)}50%{transform:translate(-1.5%,-2%) rotate(1.4deg)}}
@@ -164,7 +169,7 @@ dialog{border:0;border-radius:24px;padding:0 20px 20px;box-shadow:0 24px 60px #0
 @keyframes up{to{transform:translate(14px,-46vh)}}
 .badge{display:inline-block;justify-self:start;background:#f6c65b;color:#2d1d00;font-weight:700;border-radius:20px;padding:5px 14px;animation:pop .5s .5s cubic-bezier(.2,1.8,.4,1) backwards}
 .pn{display:flex;gap:10px;margin-top:18px}.pn button{flex:1;margin:0!important}.pn .ar{flex:0 0 56px;padding:0;font-size:24px}
-#blist button,#zlist button{border-radius:16px;transition:transform .12s}#blist svg,#zlist svg{width:62px;height:46px;border-radius:12px;background:linear-gradient(#4f9fae,#125061)}
+#blist button,#zlist button,#plist button{border-radius:16px;transition:transform .12s}#blist svg,#zlist svg{width:62px;height:46px;border-radius:12px;background:linear-gradient(#4f9fae,#125061)}
 .cf{position:fixed;inset:0;pointer-events:none;overflow:hidden;border-radius:24px}.cf i{position:absolute;left:var(--x);top:-20px;width:11px;height:14px;border-radius:60% 60% 50% 50%;background:var(--c);animation:fall var(--d) cubic-bezier(.3,.2,.7,1) var(--w) forwards}
 @keyframes fall{to{transform:translate(var(--mx),105vh) rotate(var(--r))}}
 
@@ -232,6 +237,7 @@ form{background:light-dark(#e8f3f3,#14323c);border-radius:22px;padding:18px}
 <header id="polow">
 <canvas id="scene" aria-hidden="true"></canvas>
 <div class="title"><img src="logo.webp" width="770" height="770" alt="Logo Stowarzyszenia Wędkarskiego Sandacz Mała Wieś"><h1>Stowarzyszenie Wędkarskie Sandacz Mała Wieś</h1></div>
+<div class="lvl"><div id="xp" role="img"><b>Poziom <span id="lvl"></span></b><span id="xpt"></span><div class="near"><i id="xpb"></i></div></div><button id="pond" type="button" aria-haspopup="dialog"></button></div>
 <div class="hud"><div id="score"><span id="casts" role="img"></span><span><b id="sumkg"></b><span id="bestkg"></span></span></div><button id="tod" type="button"></button><button id="snd" type="button"></button></div>
 <div class="play">
 <div id="mbox" hidden><div><span>Napięcie żyłki</span><span id="far"></span></div><div class="meter"><i id="needle"></i></div><div class="near"><i id="near"></i></div></div>
@@ -316,7 +322,7 @@ form{background:light-dark(#e8f3f3,#14323c);border-radius:22px;padding:18px}
 <div class="sum" id="sum"></div>
 <div class="two">
 <form id="form">
-<label for="sp">Gatunek<select id="sp"><option>Sandacz</option><option>Szczupak</option><option>Sum</option><option>Boleń</option><option>Okoń</option><option>Jaź</option><option>Kleń</option><option>Karp</option><option>Płotka</option><option>Jesiotr</option><option>Ukleja</option><option>Węgorz</option><option>Lin</option><option>Amur</option><option>Wzdręga</option><option>Ciosa</option><option>Tołpyga</option><option>Piskorz</option><option>Sielawa</option><option>Leszcz</option><option>Karaś</option><option>Inny</option></select></label>
+<label for="sp">Gatunek<select id="sp"><option>Sandacz</option><option>Szczupak</option><option>Sum</option><option>Boleń</option><option>Okoń</option><option>Jaź</option><option>Kleń</option><option>Karp</option><option>Płotka</option><option>Jesiotr</option><option>Ukleja</option><option>Węgorz</option><option>Lin</option><option>Amur</option><option>Wzdręga</option><option>Tołpyga</option><option>Piskorz</option><option>Leszcz</option><option>Karaś</option><option>Inny</option></select></label>
 <label for="len">Długość (cm)<input id="len" type="number" inputmode="decimal" min="1" max="300" step="0.5" required></label>
 <label for="kg">Waga (kg)<input id="kg" type="number" inputmode="decimal" min="0.001" max="300" step="any" placeholder="opcjonalnie"></label>
 <label for="day">Data<input id="day" type="date" required></label>
@@ -349,6 +355,7 @@ form{background:light-dark(#e8f3f3,#14323c);border-radius:22px;padding:18px}
 <p>Zdjęcia stawów: VVerka5, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pl">CC BY-SA 4.0</a>, 2018, zmniejszone i przycięte (<a href="https://commons.wikimedia.org/wiki/File:Budynek_i_stawy_(po_N_stronie_szosy)_dawnej_cukrowni_w_Ma%C5%82ej_Wsi_(powiat_p%C5%82ocki)_w_2018_r._04.jpg">Połów</a>, <a href="https://commons.wikimedia.org/wiki/File:Budynek_i_stawy_(po_N_stronie_szosy)_dawnej_cukrowni_w_Ma%C5%82ej_Wsi_(powiat_p%C5%82ocki)_w_2018_r._10.jpg">Zawody</a>, <a href="https://commons.wikimedia.org/wiki/File:Stawy_(po_N_stronie_szosy)_dawnej_cukrowni_w_Ma%C5%82ej_Wsi_(powiat_p%C5%82ocki)_w_2018_r._02.jpg">Ryby</a>, <a href="https://commons.wikimedia.org/wiki/File:Stawy_(po_N_stronie_szosy)_dawnej_cukrowni_w_Ma%C5%82ej_Wsi_(powiat_p%C5%82ocki)_w_2018_r._01.jpg">Dziennik</a>). Zdjęcie lotnicze: ortofotomapa z <a href="https://www.geoportal.gov.pl/pl/dane/ortofotomapa-orto/">Geoportalu</a>, GUGiK.</p></footer>
 </div></section>
 </main>
+<dialog id="ponds" aria-labelledby="ph"><h2 id="ph">Wybierz łowisko</h2><p>Każde 30 kg złowionych ryb daje kolejny poziom. Zmiana stawu kończy działanie zanęty.</p><div id="plist"></div></dialog>
 <dialog id="feeds" aria-labelledby="zh"><h2 id="zh">Wrzuć zanętę</h2><p>Działa na trzy rzuty. Zwabia wybrane gatunki, także takie, których sama przynęta nie skusi.</p><div id="zlist"></div></dialog>
 <dialog id="baits" aria-labelledby="bh"><h2 id="bh">Wybierz przynętę</h2><div id="blist"></div></dialog>
 <dialog id="sheet" aria-labelledby="sname"><div class="tank" id="tank"><svg id="sfish" viewBox="-22 -102 344 187" aria-hidden="true"></svg></div><h2 id="sname"></h2><div id="sbody"></div><div class="pn"><button class="ar" type="button" id="sprev" aria-label="Poprzednia ryba">‹</button><button class="go" type="button" id="sclose"></button><button class="ar" type="button" id="snext" aria-label="Następna ryba">›</button></div></dialog>
@@ -394,13 +401,9 @@ wzdrega:{p:2,len:[10,35],w:[.0105,3.12],n:'Wzdręga',l:'Scardinius erythrophthal
  look:'Złociste boki, krwistoczerwone płetwy i pysk skierowany ku górze.',food:'Rośliny i owady zbierane spod powierzchni.',fact:'Płetwa grzbietowa jest wyraźnie przesunięta w stronę ogona.',q:'Mam złote boki, krwistoczerwone płetwy i pysk zwrócony w górę.'},
 leszcz:{p:2,len:[20,70],w:[.0085,3.1],n:'Leszcz',l:'Abramis brama',d:71,top:'#5c5636',mid:'#bfae78',bel:'#f3ecd2',fin:'#5d5a52',pat:'',dors:'mid',anal:'long',eye:'#d9c77a',
  look:'Bardzo wysokie, bocznie spłaszczone ciało, ciemne płetwy i długa płetwa odbytowa.',food:'Larwy, ślimaki i inne bezkręgowce wybierane z mułu.',fact:'Pysk wysuwa jak rurkę i wsysa nim pokarm z dna.',q:'Mam wysokie, płaskie ciało, a pysk wysuwam jak rurkę, żeby żerować w mule.'},
-ciosa:{p:1,len:[20,48],w:[.0045,3.05],n:'Ciosa',l:'Pelecus cultratus',d:32,top:'#46666a',mid:'#cfdad9',bel:'#fcfdfb',fin:'#98a09d',pat:'',dors:'midback',dx:26,anal:'long',pec:1,eye:'#e9e6cf',up:1,shape:'M0-15C50-22 130-23 262-10V9C205 26 150 42 96 37S18 12 0-15Z',
- look:'Prosty grzbiet, wypukły brzuch z ostrym kilem, długie płetwy piersiowe i pysk skierowany ku górze.',food:'Skorupiaki i owady, większe osobniki także drobne ryby.',fact:'W Polsce stałą populację tworzy tylko w Zalewie Wiślanym.',prot:'Częściowa, poza populacją Zalewu Wiślanego',q:'Grzbiet mam prosty jak od linijki, a brzuch wypukły i ostry jak nóż.'},
 tolpyga:{p:1,len:[50,115],w:[.0115,3],n:'Tołpyga',l:'Hypophthalmichthys',d:61,top:'#53635f',mid:'#aebab4',bel:'#eff1ea',fin:'#5f6865',pat:'cloud',dors:'mid',anal:'long',ey:9,eye:'#d8cf9a',up:1,
  look:'Wielka głowa, drobne łuski i oczy osadzone nisko, poniżej linii pyska.',food:'Plankton odfiltrowywany z wody.',fact:'Pochodzi z Azji. Na Pucharze Sandacza w 2026 roku złowiono dwie dłuższe niż metr.',q:'Filtruję plankton, a oczy mam niżej niż pysk.'},
-piskorz:{p:1,len:[12,28],w:[.0045,3],n:'Piskorz',l:'Misgurnus fossilis',look:'Węgorzowate ciało z podłużnymi, ciemnymi pasami i dziesięć wąsików wokół pyska.',food:'Drobne bezkręgowce z mulistego dna.',fact:'Gdy brakuje tlenu, połyka powietrze i oddycha jelitem.',prot:'Częściowa',q:'Mam dziesięć wąsików i pasy wzdłuż ciała, a powietrzem oddycham przez jelito.'},
-sielawa:{p:1,len:[14,32],w:[.006,3.1],n:'Sielawa',l:'Coregonus albula',d:35,top:'#3f6a70',mid:'#d3dedd',bel:'#fdfdfa',fin:'#8f9a98',pat:'',dors:'mid',adip:1,eye:'#ece8cf',up:1,
- look:'Smukła i srebrna, z małą płetwą tłuszczową przed ogonem i żuchwą wysuniętą do przodu.',food:'Plankton zwierzęcy.',fact:'Należy do łososiowatych i zwykle żyje w chłodnych, głębokich jeziorach.',q:'Jestem srebrną krewną łososia i mam małą płetwę tłuszczową przed ogonem.'}};
+piskorz:{p:1,len:[12,28],w:[.0045,3],n:'Piskorz',l:'Misgurnus fossilis',look:'Węgorzowate ciało z podłużnymi, ciemnymi pasami i dziesięć wąsików wokół pyska.',food:'Drobne bezkręgowce z mulistego dna.',fact:'Gdy brakuje tlenu, połyka powietrze i oddycha jelitem.',prot:'Częściowa',q:'Mam dziesięć wąsików i pasy wzdłuż ciała, a powietrzem oddycham przez jelito.'}};
 /* wygląd złotej ryby pod wodą: pole niewyliczalne, więc nie trafia do bazy, quizu ani przynęt */
 Object.defineProperty(F,'zlota',{value:{n:'Złota ryba',d:60,top:'#d98a06',mid:'#ffc62e',bel:'#fff3b0',fin:'#ff9d1c',pat:'scales',dors:'long',eye:'#fff'}});
 const eel=`<g><path d="M58-26C96-50 128-34 158-10S228 30 262 4 292-34 306-26 296 30 262 38 176 34 138 8 92-14 58 2Z" fill="#59603a"/>
@@ -419,7 +422,7 @@ const loach=`<g><g class="tl"><path d="M250-13C270-26 302-22 304 0 302 22 270 26
 <path d="M56 6q22-2 26 8-14 8-28 2z" fill="#8a6a34" stroke="#0003"/><path d="M3-1C-8-8-14-6-18-12M4 1C-8-1-14 2-20-1M5 7C-4 12-10 11-14 18M9 10C4 17-2 18-3 26M14 12q0 9 -2 14" stroke="#7a5a2a" stroke-width="2.600" fill="none" stroke-linecap="round"/><path d="M1 5q8 4 14 3" stroke="#2a1c0c" stroke-width="2.200" fill="none"/><circle cx="27" cy="-6" r="4.400" fill="#e8c65a"/><circle cx="27" cy="-6" r="2.400" fill="#111"/></g>`;
 let uid=0;
 const draw=k=>{if(k==='piskorz')return loach;if(k==='wegorz')return eel;if(k==='jesiotr')return sturgeon;const f=F[k],d=f.d,id='c'+(++uid),sum=k==='sum',pike=k==='szczupak';
-const nose=f.shape?f.shape:sum?`M0 4C6-${d*.85} 60-${d*.95} 110-${d*.8}S220-22 262-11V11C200 22 150 ${d*.9} 90 ${d*.85}S6 34 0 4Z`
+const nose=sum?`M0 4C6-${d*.85} 60-${d*.95} 110-${d*.8}S220-22 262-11V11C200 22 150 ${d*.9} 90 ${d*.85}S6 34 0 4Z`
 :pike?`M0 2C30-10 52-16 78-${d*.8}S190-${d} 262-11V11C190 ${d*.9} 130 ${d} 80 ${d*.8}S30 14 0 2Z`
 :`M0 3C22-${d*.7} 62-${d} 112-${d}S215-26 262-11V11C215 24 165 ${d*.92} 108 ${d*.92}S18 ${d*.55} 0 3Z`;
 let p='';
@@ -443,16 +446,16 @@ return `<g><defs><clipPath id="${id}"><path d="${nose}"/></clipPath>
 <linearGradient id="b${id}" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${-d}" y2="${d*.92}"><stop offset=".06" stop-color="${f.top}"/><stop offset=".3" stop-color="${f.top}" stop-opacity=".9"/><stop offset=".52" stop-color="${f.mid}"/><stop offset=".76" stop-color="${f.bel}"/><stop offset="1" stop-color="${f.mid}"/></linearGradient>
 <linearGradient id="f${id}" gradientUnits="userSpaceOnUse" x1="60" y1="0" x2="300" y2="0"><stop stop-color="${f.fin}"/><stop offset="1" stop-color="${f.fin}" stop-opacity=".82"/></linearGradient>
 <pattern id="s${id}" width="${big?14:9}" height="${big?12:8}" patternUnits="userSpaceOnUse"><path d="${big?'M14 0q-10 6 0 12M7-6q-10 6 0 12M7 6q-10 6 0 12':'M9 0q-6 4 0 8M4.5-4q-6 4 0 8M4.500 4q-6 4 0 8'}" fill="none" stroke="#2b2716" stroke-width="1.300"/></pattern></defs>
-<g fill="url(#f${id})">${f.dx?`<g transform="translate(${f.dx} 5)">${D}</g>`:D}${anal}${f.adip?'<path d="M218-19q6-15 17-15 1 9-3 18z"/>':''}<path d="M112 ${d*.7}q2 28 14 30 12-10 14-34z"/></g>
+<g fill="url(#f${id})">${D}${anal}<path d="M112 ${d*.7}q2 28 14 30 12-10 14-34z"/></g>
 <g class="tl"><g fill="url(#f${id})">${tail}</g><path d="${sum?'':'M260-6 292-34M262-3 288-14M262 0H284M262 3 288 14M260 6 292 34'}" stroke="#0004" stroke-width="1.500" fill="none"/></g>
-<path d="${f.dors==='two'?ray(92,-d+8,66,30,8)+ray(180,-d*.62,48,20,6):f.dors==='long'?ray(104,-d+8,100,34,11):f.dors==='tiny'?'':f.dx?'':ray(f.dors==='midback'?156:f.dors==='back'?202:132,-d*(f.dors==='back'?.6:.9),34,28,6)}" stroke="#0004" stroke-width="1.500" fill="none"/>
+<path d="${f.dors==='two'?ray(92,-d+8,66,30,8)+ray(180,-d*.62,48,20,6):f.dors==='long'?ray(104,-d+8,100,34,11):f.dors==='tiny'?'':ray(f.dors==='midback'?156:f.dors==='back'?202:132,-d*(f.dors==='back'?.6:.9),34,28,6)}" stroke="#0004" stroke-width="1.500" fill="none"/>
 <g clip-path="url(#${id})"><path d="${nose}" fill="${f.mid}"/><path d="${nose}" fill="url(#b${id})"/>${sc}${p}
 <path d="M-5 ${d*.72}C80 ${d*.98} 190 34 300 6V90H-5Z" fill="#000" opacity=".14"/>
 <path d="M66-${d*.62}C110-${d*.86} 170-${d*.62} 236-16 170-${d*.4} 110-${d*.56} 66-${d*.62}Z" fill="#fff" opacity=".3"/>
 <path d="M70-3C130-13 200-5 262 0" stroke="#0004" stroke-width="1.500" stroke-dasharray="5 3" fill="none"/>
 <path d="M0-90H60q20 ${90} -4 180H0Z" fill="${f.top}" opacity=".2"/><path d="M58-${d*.75}q22 ${d*.8} -4 ${d*1.5}" stroke="#0007" stroke-width="2.500" fill="none"/><path d="M54-${d*.7}q22 ${d*.75} -4 ${d*1.4}" stroke="#fff5" stroke-width="2" fill="none"/></g>
-${f.pec?`<path d="M66 4C100 2 128 14 146 32 118 32 86 24 66 14Z" fill="${f.fin}" stroke="#0004"/>`:`<path d="M72 6q26-3 34 9-14 12-32 5z" fill="${f.fin}" stroke="#0004"/>`}<path d="M78 9l22 5M78 12l16 7" stroke="#0004" stroke-width="1.200"/>
-${f.up?`<path ${f.shape?'transform="translate(0 -15)" ':''}d="M0 1q6 2 11 7" stroke="#1c241c" stroke-width="2.4" fill="none" stroke-linecap="round"/>`:''}${f.barb?`<path d="M7 10q-3 9 -9 12M14 13q1 9 -3 14" stroke="${f.top}" stroke-width="3" fill="none" stroke-linecap="round"/>`:''}<path ${f.up?'visibility="hidden" ':''}d="M1 4q${sum?22:pike?34:20} ${sum?8:4} ${sum?34:pike?48:30} ${sum?4:7}" stroke="#1c241c" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<path d="M72 6q26-3 34 9-14 12-32 5z" fill="${f.fin}" stroke="#0004"/><path d="M78 9l22 5M78 12l16 7" stroke="#0004" stroke-width="1.200"/>
+${f.up?`<path d="M0 1q6 2 11 7" stroke="#1c241c" stroke-width="2.4" fill="none" stroke-linecap="round"/>`:''}${f.barb?`<path d="M7 10q-3 9 -9 12M14 13q1 9 -3 14" stroke="${f.top}" stroke-width="3" fill="none" stroke-linecap="round"/>`:''}<path ${f.up?'visibility="hidden" ':''}d="M1 4q${sum?22:pike?34:20} ${sum?8:4} ${sum?34:pike?48:30} ${sum?4:7}" stroke="#1c241c" stroke-width="2.4" fill="none" stroke-linecap="round"/>
 <circle cx="${ex}" cy="${ey}" r="${sum?4.5:8.5}" fill="${f.eye}" stroke="#0005"/><circle cx="${ex}" cy="${f.ey||-8}" r="${sum?2.4:4.6}" fill="#111"/><circle cx="${ex-1.6}" cy="${(f.ey||-8)-2}" r="${sum?.9:1.8}" fill="#fff"/>
 ${sum?'<path d="M8-4C-6-30 8-52 40-60M14 18q-8 22 8 32M24 22q0 18 14 26" stroke="#3d4546" stroke-width="3.4" fill="none" stroke-linecap="round"/>':''}</g>`};
 
@@ -496,12 +499,55 @@ const buzz=p=>{try{navigator.vibrate?.(p)}catch{}};
 
 /* ---------- pory dnia: barwy sceny i gatunki, które wtedy chętniej biorą ---------- */
 const PORY={
-rano:{n:'Świt',tint:['#ff9f7a66','#ffd9b355'],w:['#8fb3b0','#2f7480','#0c3642'],ray:.1,ang:'#ff9f7a22',f:{karp:2,lin:2,plotka:1.5},t:'O świcie chętniej biorą karp, lin i płotka.',i:'M12 3v4M4.500 8.500l2 2M19.500 8.500l-2 2M2 17h20M6 21h12M7 17a5 5 0 0 1 10 0'},
-dzien:{n:'Dzień',tint:null,w:['#5aa6b3','#1f6f82','#0a3a48'],ray:.12,ang:null,f:{ukleja:2,wzdrega:2,bolen:2,amur:2},t:'W dzień chętniej biorą ukleja, wzdręga, boleń i amur.',i:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500 19 19M19 5l-1.500 1.500M6.500 17.500 5 19'},
-wieczor:{n:'Zachód',tint:['#5a2a6ea0','#ff7a2e90'],w:['#c98263','#3d5a72','#0c2438'],ray:.09,ang:'#7a2a3a55',f:{sandacz:2,szczupak:1.5,karp:1.5},t:'O zachodzie chętniej biorą sandacz, szczupak i karp.',i:'M12 11V3M8.500 7.500 12 11l3.500-3.500M2 17h20M6 21h12M7 17a5 5 0 0 1 10 0'},
-noc:{n:'Noc',tint:['#040c26e6','#0b2148c8'],w:['#1f4a68','#0c2a40','#030e18'],ray:.05,ang:'#06102ca0',f:{sum:3,wegorz:3,sandacz:2,lin:1.5},t:'Nocą chętniej biorą sum, węgorz, sandacz i lin.',i:'M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z'}};
+rano:{n:'Świt',tint:['#ff9f7a66','#ffd9b355'],w:['#8fb3b0','#2f7480','#0c3642'],ray:.1,ang:'#ff9f7a22',f:{karp:2,lin:2,plotka:1.5},t:'O świcie',i:'M12 3v4M4.500 8.500l2 2M19.500 8.500l-2 2M2 17h20M6 21h12M7 17a5 5 0 0 1 10 0'},
+dzien:{n:'Dzień',tint:null,w:['#5aa6b3','#1f6f82','#0a3a48'],ray:.12,ang:null,f:{ukleja:2,wzdrega:2,bolen:2,amur:2},t:'W dzień',i:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500 19 19M19 5l-1.500 1.500M6.500 17.500 5 19'},
+wieczor:{n:'Zachód',tint:['#5a2a6ea0','#ff7a2e90'],w:['#c98263','#3d5a72','#0c2438'],ray:.09,ang:'#7a2a3a55',f:{sandacz:2,szczupak:1.5,karp:1.5},t:'O zachodzie',i:'M12 11V3M8.500 7.500 12 11l3.500-3.500M2 17h20M6 21h12M7 17a5 5 0 0 1 10 0'},
+noc:{n:'Noc',tint:['#040c26e6','#0b2148c8'],w:['#1f4a68','#0c2a40','#030e18'],ray:.05,ang:'#06102ca0',f:{sum:3,wegorz:3,sandacz:2,lin:1.5,karp:1.5},t:'Nocą',i:'M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z'}};
 const hr=new Date().getHours(),mon=new Date().getMonth(),winter=mon===11||mon<2;
 let pora=hr>=5&&hr<9?'rano':hr>=9&&hr<16?'dzien':hr>=16&&hr<20?'wieczor':'noc';
+
+/* ---------- stawy i poziomy gracza ---------- */
+/* y: położenie linii brzegu na zdjęciu, x: którą część zdjęcia widać na wąskim ekranie */
+const MALE=['okon','bolen','jaz','klen','karp','plotka','ukleja','wzdrega'],SREDNIE=[...MALE,'sandacz','szczupak','sum','lin','amur'];
+const STAWY=[{n:'Staw 1',lv:0,src:'zdjecia/polow.jpg',y:.705,x:.5,f:MALE},{n:'Staw 2',lv:5,src:'zdjecia/brzeg.jpg',y:.845,x:.6,f:SREDNIE},{n:'Staw 3',lv:10,src:'zdjecia/staw.jpg',y:.735,x:.06,f:Object.keys(F)}];
+const KGLV=30,MAXLV=50;
+/* kto grał wcześniej, zaczyna z sumą swoich rekordów */
+{const a=store.get('sandacz.gra',{});if(a.ciosa||a.sielawa){delete a.ciosa;delete a.sielawa;store.set('sandacz.gra',a)}
+if(store.get('sandacz.xp',null)===null)store.set('sandacz.xp',Math.max(store.get('sandacz.bestkg',0),Object.values(a).reduce((x,o)=>x+(+o.kg||0),0)))}
+let xp=+store.get('sandacz.xp',0)||0;
+const level=()=>Math.min(MAXLV,Math.floor(xp/KGLV+1e-6));
+let staw=store.get('sandacz.staw',0);if(!STAWY[staw]||STAWY[staw].lv>level())staw=0;
+const here=f=>Object.entries(f).filter(([k])=>STAWY[staw].f.includes(k)).sort((x,y)=>y[1]-x[1]),names=(f,n=99)=>here(f).slice(0,n).map(([k])=>F[k].n.toLowerCase());
+const poraTxt=()=>{const a=names(PORY[pora].f),l=a.pop();return`${PORY[pora].t} chętniej ${a.length?`biorą ${a.join(', ')} i ${l}`:`bierze ${l}`}.`};
+
+/* ---------- wędkarz: co 5 poziomów lepszy strój i sprzęt ---------- */
+/* a,b: kurtka, sl: rękaw, tr: spodnie, bo: buty, rod: dolnik, blank i kołowrotek */
+const cap=(a,b,x='')=>`<path d="M750 209c1-20 30-22 33 0z" fill="${a}"/><path d="M768 194c9 1 15 7 15 15h-14z" fill="${b}"/><path d="M736 209q14-6 20 0z" fill="${b}"/>${x}`;
+const rim=(a,b)=>`<path d="M753 207l3-13q11-5 22 0l4 13z" fill="${a}"/><path d="M753 203h29l1 4h-31z" fill="${b}"/><path d="M740 211q26-11 51 0l-3 4q-22-8-45 0z" fill="${a}"/>`;
+const shades='<path d="M749 210h13v4q-6 5-12 0z" fill="#101a22"/><path d="M762 211l18 2" stroke="#101a22" stroke-width="2"/><path d="M752 211l4 0" stroke="#7fd0e8" stroke-width="1.500"/>';
+const pock=(x,k)=>`<path d="M751 ${x}h13v13h-13zM773 ${x}h13v13h-13z" fill="${k}"/><path d="M751 ${x+4}h13M773 ${x+4}h13" stroke="#0004"/>`;
+const chest=(a,b)=>`<path d="M709 303h31v19h-31z" fill="${a}"/><path d="M708 300h33v6h-33z" fill="${b}"/><path d="M719 300v-4h11v4" fill="none" stroke="${b}" stroke-width="2.500"/><path d="M722 304h5v5h-5z" fill="#f6c65b"/>`;
+const pail='<path d="M711 299h27l-4 23h-19z" fill="#c9d3d6"/><path d="M727 299h11l-4 23h-9z" fill="#8c9a9f"/><path d="M711 299q13-19 27 0" fill="none" stroke="#66757b" stroke-width="2"/>';
+const net='<path d="M806 322 822 238" stroke="#26363c" stroke-width="3.500"/><path d="M813 236q-9-34 12-36 20 2 9 38z" fill="#dff1f144" stroke="#26363c" stroke-width="3"/><path d="M815 226l18-14M817 212l16 16M814 218h22" stroke="#e8f2f2" opacity=".7"/>';
+const stand='<path d="M712 322v-26M736 322v-26M709 297h30" stroke="#39464c" stroke-width="3"/><path d="M700 285 744 303" stroke="#1d272c" stroke-width="3.500"/><circle cx="712" cy="293" r="3.500" fill="#5fe08a"/><circle cx="736" cy="302" r="3.500" fill="#ff5a3c"/>';
+const cupg='<path d="M713 292h22v9q-1 11-11 12-10-1-11-12z" fill="#f6c65b"/><path d="M713 295h-5q0 9 7 11M735 295h5q0 9-7 11" fill="none" stroke="#d6962a" stroke-width="2.500"/><path d="M721 312h6v5h6v5h-18v-5h6z" fill="#b97a1c"/>';
+const LOOK=[
+{n:'koszulka i bambusowa wędka',a:'#8fb0c4',b:'#5c8098',sl:'#8fb0c4',bare:1,tr:'#41618a',bo:'#d9d3c4',hat:'<path d="M751 212c-4-20 30-24 32 0 1 6 0 9-2 12-2-7-6-12-11-14-7 3-13 3-19 2z" fill="#6b4a33"/>',gear:'<path d="M713 304h20v18h-20z" fill="#e9e3cf"/><path d="M713 309h20" stroke="#c93a1e" stroke-width="4"/>',rod:['#b98a4a','#c79a55','#8c9a9f']},
+{n:'flanelowa koszula, czapka i kalosze',a:'#c9573f',b:'#8c2f20',sl:'#b8452f',tr:'#41618a',bo:'#2f6b46',tall:1,over:'<path d="M746 246h44M744 260h47M744 274h47M757 232v52M780 232v52" stroke="#3a120c" stroke-width="3" opacity=".45"/>',hat:cap('#c93a1e','#8f2210'),gear:pail,rod:['#2a1a10','#7a4a26','#a9b6ba']},
+{n:'kurtka wędkarska i skrzynka',a:'#98a653',b:'#4f5c28',sl:'#6b7a35',tr:'#2b3b44',bo:'#3c2a1c',over:pock(262,'#3f4a20')+'<path d="M766 230v54" stroke="#3f4a20" stroke-width="2"/>',hat:cap('#c93a1e','#8f2210'),gear:chest('#3f7a52','#2a5638'),rod:['#2a1a10','#5a3018','#b9c6ca']},
+{n:'kamizelka z kieszeniami i kapelusz',a:'#e6d9b8',b:'#bfae84',sl:'#dccda6',tr:'#6b6a4c',bo:'#3c2a1c',over:'<path d="M746 284c-3-34 4-52 14-55l4 55zM790 284c2-34-4-52-13-55l-5 55z" fill="#6d6a3a"/>'+pock(246,'#4e4c28')+pock(264,'#4e4c28')+'<circle cx="753" cy="240" r="2.500" fill="#e5482d"/>',hat:rim('#a39a68','#5d5a34'),gear:chest('#c8762e','#8a4a16'),rod:['#1d1a18','#7a2a1c','#dfe7ea']},
+{n:'wodery, okulary i podbierak',a:'#7d8f94',b:'#53666c',sl:'#7d8f94',tr:'#3f5240',bo:'#26332a',tall:1,over:'<path d="M745 284c-1-16 0-26 3-32h40c3 7 3 18 3 32z" fill="#4c6350"/><path d="M752 252 757 231M784 252 779 231" stroke="#26332a" stroke-width="4"/><path d="M757 258h22v12h-22z" fill="#3a4c3d"/>',hat:cap('#4c6350','#2e3f31')+shades,gear:chest('#c8762e','#8a4a16')+net,rod:['#15191b','#3a4a52','#dfe7ea']},
+{n:'strój maskujący i stojak na wędki',a:'#7d8450',b:'#3f4a2c',sl:'#66703f',tr:'#4a5233',bo:'#2a2a1c',over:'<g opacity=".75"><path d="M749 250q8-8 13 0t-6 9-7-9zM772 240q9-6 13 3t-9 7-4-10zM760 268q8-7 14 0t-8 8-6-8zM780 264q6-5 9 2t-7 7z" fill="#39401f"/><path d="M764 238q6-4 8 2t-7 4zM748 270q5-5 9 0t-6 6zM776 254q5-3 8 1t-6 4z" fill="#b3a878"/></g>',hat:cap('#66703f','#39401f','<path d="M757 199q6-4 9 1t-8 4z" fill="#39401f"/>')+shades,gear:stand+net,rod:['#15191b','#4a5a2a','#2f3a3f']},
+{n:'nieprzemakalny kombinezon',a:'#2f5f8c',b:'#163656',sl:'#2a5580',tr:'#163656',bo:'#10202e',tall:1,over:'<path d="M745 262h46" stroke="#ff8a2a" stroke-width="5"/><path d="M766 230v54" stroke="#0d2236" stroke-width="2"/><path d="M757 231q9 8 20 0l2 7q-12 8-24 0z" fill="#ff8a2a"/><path d="M752 278v44M780 278v44" stroke="#ff8a2a" stroke-width="2"/>',glove:'#1a242b',hat:cap('#163656','#0d2236','<path d="M758 200h9v5h-9z" fill="#ff8a2a"/>')+shades,gear:stand+net,rod:['#15191b','#1f5f94','#ff8a2a']},
+{n:'koszulka zawodnicza z naszywkami',a:'#18a0a0',b:'#0b5f6b',sl:'#f6c65b',tr:'#1c2b33',bo:'#e9eef0',over:'<path d="M746 252 791 238v12l-46 14z" fill="#f6c65b"/><path d="M752 268h12v6h-12z" fill="#fff"/><path d="M771 266h15v5h-15z" fill="#e5482d"/><path d="M771 273h15v4h-15z" fill="#fff"/><path d="M752 280v40" stroke="#18a0a0" stroke-width="3"/>',glove:'#1a242b',hat:cap('#18a0a0','#f6c65b','<path d="M757 200h10v5h-10z" fill="#fff"/>')+shades,gear:stand+net,rod:['#15191b','#12a3a3','#f6c65b']},
+{n:'strój drużynowy i skrzynia zawodnicza',a:'#d8382a',b:'#8a160e',sl:'#1b1f24',tr:'#1b1f24',bo:'#e9eef0',over:'<path d="M745 284c-1-9-1-16 0-22l46 0c1 7 1 14 0 22z" fill="#1b1f24"/><path d="M745 261h46" stroke="#fff" stroke-width="3"/><path d="M752 246h11v7h-11z" fill="#fff"/><path d="M772 244h14v4h-14zM772 251h10v3h-10z" fill="#ffffffcc"/><path d="M780 280v40" stroke="#d8382a" stroke-width="3"/>',glove:'#d8382a',hat:cap('#1b1f24','#d8382a','<path d="M757 200h10v4h-10z" fill="#fff"/>')+shades,gear:'<path d="M707 288h34v34h-34z" fill="#20262c"/><path d="M707 296h34M707 306h34M707 314h34" stroke="#d8382a" stroke-width="2"/><path d="M705 283h38v7h-38z" fill="#d8382a"/><circle cx="724" cy="301" r="2.500" fill="#fff"/>'+net,rod:['#0c0e10','#c22c20','#fff']},
+{n:'czarny strój mistrza ze złotem',a:'#2b2f36',b:'#0e1013',sl:'#23272d',tr:'#15181c',bo:'#0c0e10',over:'<path d="M746 268q22-14 45-6" fill="none" stroke="#f6c65b" stroke-width="3.500"/><path d="M757 231q9 8 20 0l2 6q-12 8-24 0z" fill="#f6c65b"/><path d="M766 238v46" stroke="#f6c65b" stroke-width="1.500"/><path d="M773 246l2 4 5 .5-4 3 1 5-4-2.500-4 2.500 1-5-4-3 5-.5z" fill="#f6c65b"/><path d="M752 280v40M780 280v40" stroke="#f6c65b" stroke-width="2"/>',glove:'#f6c65b',hat:cap('#15181c','#f6c65b')+shades,gear:'<path d="M707 288h34v34h-34z" fill="#15181c"/><path d="M707 298h34M707 310h34" stroke="#f6c65b" stroke-width="2"/><path d="M705 283h38v7h-38z" fill="#f6c65b"/>'+net,rod:['#0c0e10','#2b2f36','#f6c65b']},
+{n:'biało-złoty strój legendy, medal i puchar',a:'#ffffff',b:'#c9d3da',sl:'#f3f6f8',tr:'#e2e8ec',bo:'#d6962a',over:'<path d="M746 270q22-14 45-6v8q-22-8-45 6z" fill="#f6c65b"/><path d="M756 231 766 256 778 231" fill="none" stroke="#c93a1e" stroke-width="4"/><circle cx="766" cy="259" r="6.500" fill="#f6c65b" stroke="#b97a1c" stroke-width="1.500"/><path d="M752 280v40M780 280v40" stroke="#f6c65b" stroke-width="3"/>',glove:'#f6c65b',hat:cap('#ffffff','#f6c65b','<path d="M758 198l3 4 4-5 3 5 4-3-1 7h-12z" fill="#d6962a"/>')+shades,gear:cupg+net,rod:['#7a4a10','#f0b429','#fff']}];
+const angler=t=>{const o=LOOK[t],b=o.tall?296:310;return`<defs><linearGradient id="v" x2="1"><stop stop-color="${o.a}"/><stop offset="1" stop-color="${o.b}"/></linearGradient></defs>${o.gear}
+<path d="M752 322v-44h30v44h-12v-28h-5v28z" fill="${o.tr}"/><path d="M770 278h14v44h-12v-28h-2z" fill="#0003"/><path d="M746 322v-8q2-4 6-4V${b}H766V322zM768 322v-8q2-4 5-4V${b}H785Q789 310 789 322z" fill="${o.bo}"/>
+<path d="M745 284c-3-36 6-56 23-56s25 20 23 56z" fill="url(#v)"/>${o.over||''}
+<circle cx="766" cy="214" r="14.500" fill="#eab590"/><path d="M768 200c14 2 16 22 5 29-8 2-12-2-13-7 8-2 10-12 8-22z" fill="#b9825f"/><path d="M752 220q8 14 22 5-4 9-13 7-7-3-9-12z" fill="#6b4a33"/><circle cx="757" cy="213" r="1.800" fill="#20150f"/>${o.hat}
+<path d="M768 243 745 262 729 262" stroke="${o.bare?'#eab590':o.sl}" stroke-width="${o.bare?9:12}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>${o.bare?`<path d="M768 243 757 252" stroke="${o.b}" stroke-width="14" stroke-linecap="round"/>`:'<path d="M768 239 746 257" stroke="#fff" opacity=".3" stroke-width="3" stroke-linecap="round"/>'}<circle cx="727" cy="262" r="6.500" fill="${o.glove||'#eab590'}"/>`};
 
 /* ---------- scena na płótnie ---------- */
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -509,26 +555,23 @@ const cv=$('scene'),c=cv.getContext('2d'),SURF=348,HAND=[727,262],TAU=Math.PI*2;
 let S=1,L=405,VW=390,VH=700,TOP=0,YB=560,PX=1,bgA=null,bgB=null,grad=null,wide=false;
 const canvas=(w,h)=>{const x=document.createElement('canvas');x.width=Math.max(1,Math.ceil(w));x.height=Math.max(1,Math.ceil(h));return x};
 const load=src=>{const i=new Image;i.onload=()=>bake();i.src=src;return i};
-const photo=load('zdjecia/polow.jpg');
+const photos=[];const photo=()=>photos[staw]??=load(STAWY[staw].src);photo();
 const svgimg=(vb,w,h,body)=>load('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" width="${w}" height="${h}">${body}</svg>`));
 const BOX='-22 -102 344 187';
 const silc={};/* sylwetki gatunków zwabionych zanętą */
 const tint=g=>{const x=canvas(344,187),k=x.getContext('2d');k.drawImage(g,0,0,344,187);k.globalCompositeOperation='source-in';k.fillStyle={rano:'#144653',dzien:'#12505f',wieczor:'#182f42',noc:'#010910'}[pora];k.fillRect(0,0,344,187);return x};
 const silOf=k=>{const o=silc[k]??={img:svgimg(BOX,344,187,draw(k))};return()=>{if(!o.img.naturalWidth)return null;if(o.pora!==pora){o.pora=pora;o.c=tint(o.img)}return o.c}};
-const ghost=['jaz','sandacz','karp','szczupak'].map(k=>svgimg(BOX,344,187,draw(k)));let sil=[];
-const man=svgimg('690 170 160 160',480,480,`<defs><linearGradient id="v" x2="1"><stop stop-color="#98a653"/><stop offset="1" stop-color="#4f5c28"/></linearGradient></defs>
-<path d="M800 290h34v32h-34z" fill="#c9d3d6"/><path d="M820 290h14v32h-14z" fill="#8c9a9f"/><path d="M800 292q17-26 34 0" fill="none" stroke="#66757b" stroke-width="2.500"/><path d="M806 290q3-13 9-13t9 13z" fill="#7fa3a6"/>
-<path d="M752 322v-44h30v44h-12v-28h-5v28z" fill="#2b3b44"/><path d="M768 278h14v44h-12v-28h-2z" fill="#1b272e"/><path d="M746 322v-12h20v12zM768 322v-12h20v12z" fill="#3c2a1c"/>
-<path d="M745 284c-3-36 6-56 23-56s25 20 23 56z" fill="url(#v)"/><path d="M752 262h12v14h-12zM774 262h12v14h-12z" fill="#3f4a20"/><path d="M766 230v54" stroke="#3f4a20" stroke-width="2"/>
-<circle cx="766" cy="214" r="14.500" fill="#eab590"/><path d="M768 200c14 2 16 22 5 29-8 2-12-2-13-7 8-2 10-12 8-22z" fill="#b9825f"/><path d="M752 220q8 14 22 5-4 9-13 7-7-3-9-12z" fill="#6b4a33"/><circle cx="757" cy="213" r="1.800" fill="#20150f"/><path d="M750 209c1-20 30-22 33 0z" fill="#c93a1e"/><path d="M768 194c9 1 15 7 15 15h-14z" fill="#8f2210"/><path d="M736 209q14-6 20 0z" fill="#8f2210"/>
-<path d="M768 243 745 262 729 262" stroke="#6b7a35" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M768 239 746 257" stroke="#a7b562" stroke-width="3" stroke-linecap="round"/><circle cx="727" cy="262" r="6.500" fill="#eab590"/>`);
+const ghost=['jaz','bolen','karp','okon'].map(k=>svgimg(BOX,344,187,draw(k)));let sil=[];
+const tier=()=>Math.min(LOOK.length-1,Math.floor(level()/5));
+let worn=tier(),man=svgimg('690 170 160 160',480,480,angler(worn));
+const dress=()=>{if(worn!==tier()){worn=tier();man=svgimg('690 170 160 160',480,480,angler(worn))}};
 let manT=man;
 const bake=()=>{if(!W0)return;
  sil=ghost.map(g=>g.naturalWidth?tint(g):null);
  const P=PORY[pora];
  if(man.naturalWidth){manT=canvas(480,480);const k=manT.getContext('2d');k.drawImage(man,0,0,480,480);if(P.ang){k.globalCompositeOperation='source-atop';k.fillStyle=P.ang;k.fillRect(0,0,480,480)}}
  bgA=canvas(cv.width,(SURF+14-TOP)*PX);const a=bgA.getContext('2d');a.setTransform(PX,0,0,PX,-L*PX,-TOP*PX);
- const w=Math.max(1200,VW),h=w*901/1200,x0=VW>1200?L:Math.min(0,L);if(photo.naturalWidth)a.drawImage(photo,x0,332-h*.705,w,h);else{a.fillStyle='#8fb6c4';a.fillRect(L,TOP,VW,400)}
+ const w=Math.max(1200,VW),h=w*901/1200,q=STAWY[staw],im=photo(),x0=L-q.x*(w-VW);if(im.naturalWidth)a.drawImage(im,x0,332-h*q.y,w,h);else{a.fillStyle='#8fb6c4';a.fillRect(L,TOP,VW,400)}
  if(P.tint){const g=a.createLinearGradient(0,TOP,0,SURF);g.addColorStop(0,P.tint[0]);g.addColorStop(1,P.tint[1]);a.fillStyle=g;a.fillRect(L,TOP,VW,400)}
  if(pora==='noc'){a.fillStyle='#fff';for(let i=0;i<70;i++){a.globalAlpha=.25+(i*37%10)/14;a.beginPath();a.arc(L+(i*127.3)%VW,TOP+(i*53.7)%Math.max(40,215-TOP),.6+(i%4)*.35,0,TAU);a.fill()}a.globalAlpha=1;disc(a,'#fff4cf','#fff4cf')}
  if(pora==='wieczor'||pora==='rano')disc(a,'#fff0c2',pora==='rano'?'#ffd9a0':'#ffb060');
@@ -540,7 +583,7 @@ const disc=(a,col,gl)=>{const x=L+VW*(wide?.62:.2),y=wide?TOP+70:Math.max(TOP+16
 let W0=0,H0=0,Q=2,slow=0;
 const size=()=>{const r=$('polow').getBoundingClientRect();if(!r.width)return;const ctl=$('act').getBoundingClientRect(),d=Math.min(Q,devicePixelRatio||1);if(r.width===W0&&r.height===H0&&cv.width===Math.round(r.width*d))return;W0=r.width;H0=r.height;
  S=Math.max(H0/700,.62);VW=W0/S;VH=H0/S;wide=VW>820;TOP=700-VH-(H0<430?62:0);const pw=$('act').closest('.play').getBoundingClientRect();
- L=wide?Math.max(-(pw.right-r.left)/S+330,810-VW):600-VW/2;YB=wide?640:TOP+(ctl.top-r.top-62)/S;PX=S*d;cv.width=Math.round(W0*d);cv.height=Math.round(H0*d);bake();spawn()};
+ L=wide?Math.max(-(pw.right-r.left)/S+330,810-VW):622-VW/2;YB=wide?640:TOP+(ctl.top-r.top-62)/S;PX=S*d;cv.width=Math.round(W0*d);cv.height=Math.round(H0*d);bake();spawn()};
 addEventListener('resize',()=>size());
 
 const R=(a,b)=>a+Math.random()*(b-a),lerp=(a,b,k)=>a+(b-a)*k,clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
@@ -567,20 +610,20 @@ const B={
 robak:{n:'Czerwony robak',f:{plotka:3,okon:3,ukleja:2,wzdrega:2,lin:2,wegorz:2,leszcz:2,jaz:1,jesiotr:1,sum:.5,piskorz:.5},d:'<path d="M-13 3C-9-8-4-8-1 0S8 9 13-3" fill="none" stroke="#b8453a" stroke-width="5" stroke-linecap="round"/><path d="M-4-5l3 5" stroke="#e59a8c" stroke-width="5"/>'},
 kukurydza:{n:'Kukurydza',f:{karp:4,lin:2,amur:2,plotka:2,leszcz:1,wzdrega:1,jaz:1},d:'<path d="M-13-1q0-7 7-7t6 8-6 7-7-8z" fill="#f4c430"/><path d="M0 0q0-8 7-8t6 8-6 8-7-8z" fill="#ffd84d"/><path d="M-10-3q2-3 5-2M4-4q2-2 5-1" stroke="#fff6c4" stroke-width="2" fill="none"/>'},
 ciasto:{n:'Ciasto wędkarskie',f:{ukleja:3,plotka:3,wzdrega:2,leszcz:2,klen:2,karp:2,amur:1},d:'<path d="M-10 1C-10-8-3-11 3-9S12-2 10 4 2 11-4 9-10 6-10 1Z" fill="#ead9a8"/><path d="M-5-4q4-3 7-1" stroke="#fffbe8" stroke-width="2.4" fill="none"/>'},
-kulka:{n:'Kulka proteinowa',f:{karp:5,amur:2,jesiotr:2},d:'<circle r="10" fill="#a8482a"/><circle cx="-3" cy="-3" r="3" fill="#dd8a66"/>'},
-guma:{n:'Gumowa rybka',f:{sandacz:4,okon:3,szczupak:2,sum:1},d:'<path d="M-9 0C-4-8 8-8 14 0 8 7-4 7-9 0Z" fill="#7fd0a0"/><path d="M-8 0l-7-8q-2 8 0 16z" fill="#4aa57a"/><circle cx="9" cy="-1" r="5" fill="#8a969c"/><circle cx="10" cy="-2" r="1.6" fill="#fff"/>'},
+kulka:{n:'Kulka proteinowa',f:{karp:5,amur:2,jesiotr:2,klen:1},d:'<circle r="10" fill="#a8482a"/><circle cx="-3" cy="-3" r="3" fill="#dd8a66"/>'},
+guma:{n:'Gumowa rybka',f:{sandacz:4,okon:3,szczupak:2,sum:1,bolen:1},d:'<path d="M-9 0C-4-8 8-8 14 0 8 7-4 7-9 0Z" fill="#7fd0a0"/><path d="M-8 0l-7-8q-2 8 0 16z" fill="#4aa57a"/><circle cx="9" cy="-1" r="5" fill="#8a969c"/><circle cx="10" cy="-2" r="1.6" fill="#fff"/>'},
 wobler:{n:'Wobler',f:{szczupak:4,bolen:3,klen:2,sandacz:2,okon:2,jaz:1},d:'<path d="M-13 0C-6-8 8-8 13 0 8 8-6 8-13 0Z" fill="#e5482d"/><path d="M-13 0l-11-7v14z" fill="#f6c65b"/><circle cx="7" cy="-1" r="2.4" fill="#fff"/>'}};
 /* zanęty: gatunki, które zwabiają na FEED rzutów, także takie, których sama przynęta nie skusi */
 const FEED=3,Z={
 leszczowa:{n:'Leszczowa',t:'słodka i ciężka, leży na dnie',f:{leszcz:5,jaz:2,plotka:2},c:'#b98a3e'},
 karpiowa:{n:'Karpiowa',t:'kukurydza i pellet',f:{karp:4,amur:3,lin:2},c:'#e0b437'},
-mleczna:{n:'Pylista',t:'tworzy chmurę pod powierzchnią',f:{tolpyga:4,ukleja:2,ciosa:2.5,sielawa:2.5},c:'#efe7cf'},
+mleczna:{n:'Pylista',t:'tworzy chmurę pod powierzchnią',f:{tolpyga:4,ukleja:2},c:'#efe7cf'},
 denna:{n:'Z robakami',t:'glina, muł i ochotka',f:{piskorz:3.5,wegorz:2.5,jesiotr:2.5,lin:2},c:'#6d4a2c'},
 rybna:{n:'Rybna',t:'siekane ryby, zapach dla drapieżników',f:{sandacz:3,sum:3,szczupak:3,okon:1.5,bolen:1.5},c:'#a5534a'}};
 const zicon=k=>`<svg viewBox="-26 -18 52 36" aria-hidden="true">${k?`<g fill="${Z[k].c}"><circle cx="-9" cy="4" r="9"/><circle cx="9" cy="5" r="8"/><circle cy="-6" r="9"/></g><path d="M-14 1l3 2M-3-9l3 2M7 3l3 2M-9 8l2 1M3-3l2 1" stroke="#0006" stroke-width="2.500" stroke-linecap="round"/>`:'<path d="M-13-5H13L9 13H-9Z" fill="#7f9ba1"/><path d="M-13-5Q0-24 13-5" fill="none" stroke="#dfe9ea" stroke-width="2.500"/><ellipse cy="-5" rx="13" ry="4" fill="#c8a25a"/>'}</svg>`;
 const setFeed=()=>{$('feed').innerHTML=`${zicon(g.feed)}<span>${g.feed?`Jeszcze ${g.fn}`:'Zanęta'}</span>`;$('feed').setAttribute('aria-label',g.feed?`Zanęta: ${Z[g.feed].n}, działa jeszcze ${g.fn} ${plural(g.fn,'rzut','rzuty','rzutów')}. Zmień`:'Zanęta: brak. Wybierz');
- $('zlist').innerHTML=Object.keys(Z).map(k=>`<button type="button" data-z="${k}" aria-pressed="${k===g.feed}">${zicon(k)}<span><b>${Z[k].n}</b><small>${Z[k].t}</small>${Object.entries(Z[k].f).sort((x,y)=>y[1]-x[1]).map(([f])=>F[f].n.toLowerCase()).join(', ')}</span></button>`).join('')};
-const busy=v=>{$('bait').disabled=$('feed').disabled=v};
+ $('zlist').innerHTML=Object.keys(Z).map(k=>`<button type="button" data-z="${k}" aria-pressed="${k===g.feed}"${here(Z[k].f).length?'':' disabled'}>${zicon(k)}<span><b>${Z[k].n}</b><small>${Z[k].t}</small>${names(Z[k].f).join(', ')||'Na tym stawie nie zwabi żadnej ryby'}</span></button>`).join('')};
+const busy=v=>{$('bait').disabled=$('feed').disabled=$('pond').disabled=v};
 /* wrzucenie zanęty: kule lecą z pomostu, chmura rozchodzi się w wodzie, a nowe ryby wpływają z boku */
 const throwFeed=k=>{g.feed=k;g.fn=FEED;g.s='feed';g.t=0;busy(true);g.zx=lerp(near(),farX(),.55);g.balls=Array.from({length:6},(_,i)=>({d:i*.13,x:g.zx+R(-46,46),h:R(70,120),on:0}));cloud=[];swim=swim.filter(f=>!f.z);label('Nęcenie');say(`Zanęta: ${Z[k].n.toLowerCase()}.`);setFeed()};
 let cloud=[];
@@ -588,16 +631,25 @@ let bait=store.get('sandacz.przyneta','robak');if(!B[bait])bait='robak';
 const bicon=k=>`<svg viewBox="-26 -18 52 36" aria-hidden="true">${B[k].d}</svg>`;
 const bimg=Object.fromEntries(Object.keys(B).map(k=>[k,svgimg('-26 -18 52 36',156,108,B[k].d)]));
 const setBait=()=>{$('bait').innerHTML=`${bicon(bait)}<span>Przynęta</span>`;$('bait').setAttribute('aria-label',`Przynęta: ${B[bait].n}. Zmień`);
- $('blist').innerHTML=Object.keys(B).map(k=>`<button type="button" data-b="${k}" aria-pressed="${k===bait}">${bicon(k)}<span><b>${B[k].n}</b>${Object.entries(B[k].f).sort((x,y)=>y[1]-x[1]).map(([f])=>F[f].n.toLowerCase()).join(', ')}</span></button>`).join('')};
+ $('blist').innerHTML=Object.keys(B).map(k=>`<button type="button" data-b="${k}" aria-pressed="${k===bait}">${bicon(k)}<span><b>${B[k].n}</b>${names(B[k].f).join(', ')}</span></button>`).join('')};
 setBait();setFeed();
-const hint=()=>say(g.feed?`Zanęta działa. W pobliżu: ${Object.keys(Z[g.feed].f).slice(0,3).map(f=>F[f].n.toLowerCase()).join(', ')}.`:`${B[bait].n} na haczyku. Im dłużej trzymasz przycisk, tym dalej rzucisz.`);hint();
+const hint=()=>say(g.feed?`Zanęta działa. W pobliżu: ${names(Z[g.feed].f,3).join(', ')}.`:`${B[bait].n} na haczyku. Im dłużej trzymasz przycisk, tym dalej rzucisz.`);hint();
 $('feed').addEventListener('click',()=>$('feeds').showModal());
-$('feeds').addEventListener('click',e=>{const b=e.target.closest('button');if(b||e.target===$('feeds'))$('feeds').close();if(b&&(g.s==='idle'||g.s==='over')){if(g.s==='over'){g.casts=5;g.sum=0;board()}throwFeed(b.dataset.z)}});
+$('feeds').addEventListener('click',e=>{const b=e.target.closest('button');if(b||e.target===$('feeds'))$('feeds').close();if(b&&!b.disabled&&(g.s==='idle'||g.s==='over')){if(g.s==='over'){g.casts=5;g.sum=0;board()}throwFeed(b.dataset.z)}});
+const xpNow=()=>{const l=level(),max=l>=MAXLV,k=xp-l*KGLV;$('lvl').textContent=l;$('xpb').style.width=max?'100%':clamp(k/KGLV*100,0,100)+'%';$('xpt').textContent=max?'Maksymalny':`${(Math.floor(k*10)/10).toLocaleString('pl-PL')} z ${KGLV} kg`;$('xp').setAttribute('aria-label',`Poziom ${l} z ${MAXLV}. ${max?'To najwyższy poziom.':`Do następnego brakuje ${kg(Math.ceil((KGLV-k)*100)/100)}.`}`)};
+const setPond=()=>{$('pond').innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.500 7-12a7 7 0 0 0-14 0c0 5.500 7 12 7 12zM12 11.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z"/></svg>${STAWY[staw].n}`;$('pond').setAttribute('aria-label',`Łowisko: ${STAWY[staw].n}. Zmień`);
+ $('plist').innerHTML=STAWY.map((p,i)=>{const no=p.lv>level();return`<button type="button" data-p="${i}" aria-pressed="${i===staw}"${no?' disabled':''}><i style="background-image:url(${p.src})"></i><span><b>${p.n}</b><small>${no?`Od poziomu ${p.lv}. Brakuje ${kg(Math.ceil((p.lv*KGLV-xp)*10)/10).replace(' ','\u00a0')}`:i===staw?'Tu teraz łowisz':'Dostępny'}</small>${i===2?`Wszystkie ryby (${p.f.length})`:i?`Ryby ze stawu 1 oraz ${p.f.slice(MALE.length).map(k=>F[k].n.toLowerCase()).join(', ')}`:p.f.map(k=>F[k].n.toLowerCase()).join(', ')}</span></button>`}).join('')};
+xpNow();setPond();
+$('pond').addEventListener('click',()=>{setPond();$('ponds').showModal()});
+$('ponds').addEventListener('click',e=>{const b=e.target.closest('button');if(b||e.target===$('ponds'))$('ponds').close();if(!b||b.disabled||+b.dataset.p===staw||(g.s!=='idle'&&g.s!=='over'))return;
+ staw=+b.dataset.p;store.set('sandacz.staw',staw);g.feed=null;g.k=null;cloud=[];swim=[];setPond();setBait();setFeed();bake();spawn();say(`${STAWY[staw].n}. ${poraTxt()}`);noise(.5,700,.12,1500)});
+/* złowione kilogramy: 30 kg to kolejny poziom; zwraca opis nagrody za awans */
+const gain=v=>{const a=level(),t=worn,open=STAWY.filter(p=>p.lv>a);xp=Math.round((xp+v)*1000)/1000;store.set('sandacz.xp',xp);const l=level();xpNow();if(l===a)return'';dress();setPond();const p=open.filter(p=>p.lv<=l);return`<p class="up"><b>Poziom ${l}!</b>${p.length?` Możesz już łowić na ${p.map(p=>p.n.replace('Staw','stawie')).join(' i ')}.`:''}${worn!==t?` Nowy strój: ${LOOK[worn].n}.`:''}</p>`};
 $('bait').addEventListener('click',()=>$('baits').showModal());
 $('baits').addEventListener('click',e=>{const b=e.target.closest('button');if(b){bait=b.dataset.b;store.set('sandacz.przyneta',bait);setBait();tone(520,0,.08);if(g.s==='idle')hint()}if(b||e.target===$('baits'))$('baits').close()});
 const icon=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 const setPora=()=>{const P=PORY[pora];$('tod').innerHTML=icon(P.i);$('tod').setAttribute('aria-label',`Pora dnia: ${P.n}. Zmień`);bake()};setPora();
-$('tod').addEventListener('click',()=>{const k=Object.keys(PORY);pora=k[(k.indexOf(pora)+1)%4];setPora();if(g.s==='idle'||g.s==='over')say(PORY[pora].t)});
+$('tod').addEventListener('click',()=>{const k=Object.keys(PORY);pora=k[(k.indexOf(pora)+1)%4];setPora();if(g.s==='idle'||g.s==='over')say(poraTxt())});
 const setSnd=()=>{$('snd').innerHTML=icon(son?'M4 9.500v5h4l5 4v-13l-5 4zM16.500 9a4.500 4.500 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11':'M4 9.500v5h4l5 4v-13l-5 4zM17 9.500l5 5M22 9.500l-5 5');$('snd').setAttribute('aria-label',son?'Wyłącz dźwięk':'Włącz dźwięk')};setSnd();
 $('snd').addEventListener('click',()=>{son=!son;store.set('sandacz.dzwiek',son);setSnd();tone(660,0,.12)});
 const near=()=>wide?600:585,farX=()=>wide?330:L+36;
@@ -627,16 +679,16 @@ cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect(),x=(e.cl
    Pod wodą jest złota, a po wyłowieniu okazuje się jednym z gatunków z listy GOLD */
 const GOLD=['karp','szczupak','amur','lin'],goldImg=svgimg(BOX,688,374,draw('zlota'));
 const golden=()=>{let z=store.get('sandacz.zlota',null);if(!z||!(z.n<20))z={n:0,at:Math.floor(Math.random()*20)};const hit=z.n===z.at;z.n++;store.set('sandacz.zlota',z);return hit};
-const roll=()=>{g.gold=golden();if(g.gold){g.k=GOLD[Math.floor(Math.random()*GOLD.length)];const[a,b]=F[g.k].w;g.kg=Math.round(R(20,30)*100)/100;g.len=Math.round((g.kg*1000/a)**(1/b));g.fw=195;g.full=svgimg(BOX,688,374,draw(g.k));return}const t={...B[bait].f},m=PORY[pora].f;if(g.feed)for(const[k,v]of Object.entries(Z[g.feed].f))t[k]=(t[k]||0)*2+v*2;const wt=k=>t[k]*(m[k]||1),o=Object.keys(t).filter(k=>k!==g.k);let n=Math.random()*o.reduce((x,k)=>x+wt(k),0);g.k=o.find(k=>(n-=wt(k))<0)||o[0];const{len:[lo,hi],w:[a,b]}=F[g.k];g.len=Math.round(lo+Math.random()**(1.9-g.pow*.8)*(hi-lo));g.kg=Math.max(.005,Math.round(a*g.len**b*(.92+Math.random()*.16))/1000);g.fw=clamp(56+g.len*.95,64,170);g.full=svgimg(BOX,688,374,draw(g.k))};
+const roll=()=>{g.gold=golden();if(g.gold){const G=GOLD.filter(k=>STAWY[staw].f.includes(k));g.k=G[Math.floor(Math.random()*G.length)];const[a,b]=F[g.k].w;g.kg=Math.round(R(20,30)*100)/100;g.len=Math.round((g.kg*1000/a)**(1/b));g.fw=195;g.full=svgimg(BOX,688,374,draw(g.k));return}const t={...B[bait].f},m=PORY[pora].f;if(g.feed)for(const[k,v]of Object.entries(Z[g.feed].f))t[k]=(t[k]||0)*2+v*2;const wt=k=>t[k]*(m[k]||1),all=here(t).map(([k])=>k),oth=all.filter(k=>k!==g.k),o=oth.length?oth:all;let n=Math.random()*o.reduce((x,k)=>x+wt(k),0);g.k=o.find(k=>(n-=wt(k))<0)||o[0];const{len:[lo,hi],w:[a,b]}=F[g.k];g.len=Math.round(lo+Math.random()**(1.9-g.pow*.8)*(hi-lo));g.kg=Math.max(.005,Math.round(a*g.len**b*(.92+Math.random()*.16))/1000);g.fw=clamp(56+g.len*.95,64,170);g.full=svgimg(BOX,688,374,draw(g.k))};
 const confetti=(d,n=34,gold)=>{if(calm)return;const e=document.createElement('div');e.className='cf';e.innerHTML=Array.from({length:n},()=>`<i style="--x:${R(0,98)}%;--c:${(gold?['#ffd54a','#ffb300','#fff2b0','#fff','#ffc62e']:['#f6c65b','#e5482d','#5fd6c8','#fff','#7fb23c'])[Math.random()*5|0]};--d:${R(1.3,2.8)}s;--w:${R(0,.5)}s;--mx:${R(-50,50)}px;--r:${R(-700,700)}deg"></i>`).join('');d.append(e);setTimeout(()=>e.remove(),3600)};
-const landed=()=>{const f=F[g.k],all=store.get('sandacz.gra',{}),old=all[g.k],rec=!old||g.kg>old.kg;all[g.k]={len:Math.max(g.len,old?.len||0),kg:Math.max(g.kg,old?.kg||0),n:(old?.n||0)+1};store.set('sandacz.gra',all);records();
- const gold=g.gold;sheet(g.k,`${gold||rec?`<span class="badge">${gold?'Złota ryba':old?'Nowy rekord':'Nowy gatunek'}</span>`:''}<p class="big2"><span><b id="ckg">${kg(g.kg)}</b>waga</span><span><b id="ccm">${g.len} cm</b>długość</span></p><p>${gold?`Złota ryba to ${f.n.toLowerCase()}! Pomyśl trzy życzenia.`:!old?`Masz już ${keys.filter(k=>all[k]).length} z ${keys.length} gatunków w grze.`:rec?'Najcięższa ryba tego gatunku w grze!':`Rekord gatunku w grze: ${kg(old.kg)}.`}${f.prot?' To gatunek chroniony, w naturze trzeba go wypuścić.':''}</p>`,g.casts?'Łów dalej':'Zakończ rundę',false,gold);
- count($('ckg'),g.kg,kg);count($('ccm'),g.len,v=>Math.round(v)+' cm');if(gold||rec)confetti($('sheet'),gold?80:34,gold);[523,659,784,...gold?[1047,1319,1568]:rec?[1047]:[]].forEach((n,i)=>tone(n,i*.11,.32,'triangle',.11))};
+const landed=()=>{const f=F[g.k],all=store.get('sandacz.gra',{}),old=all[g.k],rec=!old||g.kg>old.kg;all[g.k]={len:Math.max(g.len,old?.len||0),kg:Math.max(g.kg,old?.kg||0),n:(old?.n||0)+1};store.set('sandacz.gra',all);records();const up=gain(g.kg);
+ const gold=g.gold;sheet(g.k,`${gold||rec?`<span class="badge">${gold?'Złota ryba':old?'Nowy rekord':'Nowy gatunek'}</span>`:''}<p class="big2"><span><b id="ckg">${kg(g.kg)}</b>waga</span><span><b id="ccm">${g.len} cm</b>długość</span></p><p>${gold?`Złota ryba to ${f.n.toLowerCase()}! Pomyśl trzy życzenia.`:!old?`Masz już ${keys.filter(k=>all[k]).length} z ${keys.length} gatunków w grze.`:rec?'Najcięższa ryba tego gatunku w grze!':`Rekord gatunku w grze: ${kg(old.kg)}.`}${f.prot?' To gatunek chroniony, w naturze trzeba go wypuścić.':''}</p>${up}`,g.casts?'Łów dalej':'Zakończ rundę',false,gold);
+ count($('ckg'),g.kg,kg);count($('ccm'),g.len,v=>Math.round(v)+' cm');if(gold||rec||up)confetti($('sheet'),gold||up?80:34,gold);[523,659,784,...gold?[1047,1319,1568]:rec?[1047]:[]].forEach((n,i)=>tone(n,i*.11,.32,'triangle',.11))};
 const lost=t=>{say(t);tone(300,0,.4,'sawtooth',.05,90);buzz(30);ends()};
 const step=dt=>{g.t+=dt;const T=g.t;
  if(g.s==='charge'){const k=(T/.95)%2;g.pow=k<1?k:2-k;g.rod=lerp(g.rod,1.35*g.pow+.2,Math.min(1,dt*14))}
  else if(g.s==='feed'){for(const b of g.balls)if(!b.on&&T>b.d+.75){b.on=1;splash(b.x,7,.6);noise(.14,900,.12,300);for(let i=0;i<9;i++)cloud.push({x:b.x+R(-10,10),y:SURF+R(4,20),vx:R(-9,9),vy:R(9,26),r:R(5,15),a:R(.3,.6)})}
-  if(T>1.7&&!g.zin){g.zin=1;const ks=Object.keys(Z[g.feed].f);swim.push(...Array.from({length:wide?7:5},(_,i)=>{const d=i%2?1:-1,q=F[ks[i%ks.length]];return{z:1,im:silOf(ks[i%ks.length]),k:0,x:d>0?L-R(40,150):L+VW+R(40,150),y:R(SURF+46,Math.max(SURF+76,YB+30)),d,v:R(26,44),w:clamp(40+(q.len[0]+q.len[1])*.45,46,120),p:R(0,9),fl:0}}))}
+  if(T>1.7&&!g.zin){g.zin=1;const ks=here(Z[g.feed].f).map(([k])=>k);swim.push(...Array.from({length:wide?7:5},(_,i)=>{const d=i%2?1:-1,q=F[ks[i%ks.length]];return{z:1,im:silOf(ks[i%ks.length]),k:0,x:d>0?L-R(40,150):L+VW+R(40,150),y:R(SURF+46,Math.max(SURF+76,YB+30)),d,v:R(26,44),w:clamp(40+(q.len[0]+q.len[1])*.45,46,120),p:R(0,9),fl:0}}))}
   if(T>2.7){g.zin=0;g.s='idle';g.t=0;busy(false);label('Zarzuć wędkę');hint()}}
  else if(g.s==='cast'){g.rod=T<.16?lerp(g.rod,-.35,.45):lerp(g.rod,0,dt*4);const k=clamp((T-.1)/.85,0,1);if(!g.o)g.o=tip();const A=g.o;g.x=lerp(A[0],g.tx,k);g.y=lerp(A[1],SURF,k*k)-Math.sin(k*Math.PI)*(60+g.pow*60);
   if(k===1){g.o=null;g.s='wait';g.t=0;roll();g.wait=2+Math.random()*(g.feed?2:3.2);g.nib=g.wait>3?R(1.1,g.wait-1.5):9;g.side=g.tx-L>150?-1:1;say(`Rzut na ${g.m} m. Zacinaj dopiero, gdy przycisk zmieni kolor.`);splash(g.x,16,.9);noise(.35,1400,.22,350);tone(210,0,.16,'sine',.1,80)}}
@@ -693,7 +745,7 @@ const show=(t,dt)=>{if(!bgA||!grad)return;const P=PORY[pora],bot=TOP+VH,R0=L+VW,
  c.fillStyle=night?'#2b2119':'#8a6242';c.fillRect(706,322,R0-706,13);c.fillStyle=night?'#15100c':'#4a3121';c.fillRect(706,335,R0-706,8);c.fillStyle=night?'#ffffff12':'#ffffff30';c.fillRect(706,322,R0-706,2.5);c.fillStyle='#0004';for(let x=730;x<R0;x+=26)c.fillRect(x,322,1.500,13);
  if(night){const q=c.createRadialGradient(842,300,2,842,300,95);q.addColorStop(0,'#ffd98acc');q.addColorStop(1,'#ffd98a00');c.fillStyle=q;c.fillRect(740,205,200,190);const z=c.createRadialGradient(tx,ty,1,tx,ty,15);z.addColorStop(0,'#9dffa8');z.addColorStop(1,'#9dffa800');c.fillStyle=z;c.fillRect(tx-15,ty-15,30,30)}
  c.drawImage(manT,690,170+Math.sin(t*1.3)*.7,160,160);
- const a=rodA(),mx=HAND[0]+Math.cos(a)*74,my=HAND[1]+Math.sin(a)*74;c.strokeStyle='#2a1a10';c.lineWidth=4.2;seg(HAND[0]-Math.cos(a)*16,HAND[1]-Math.sin(a)*16,HAND[0],HAND[1],HAND[0]+Math.cos(a)*24,HAND[1]+Math.sin(a)*24);c.strokeStyle=night?'#a9774d':'#5a3018';c.lineWidth=2.8;seg(HAND[0],HAND[1],mx,my,tx,ty);c.fillStyle='#b9c6ca';c.beginPath();c.arc(HAND[0]-3,HAND[1]+9,5,0,TAU);c.fill();c.strokeStyle='#26363c';c.lineWidth=2;const ra=fight&&g.hold?t*22:.6;c.beginPath();c.moveTo(HAND[0]-3,HAND[1]+9);c.lineTo(HAND[0]-3+Math.cos(ra)*9,HAND[1]+9+Math.sin(ra)*9);c.stroke();
+ const a=rodA(),mx=HAND[0]+Math.cos(a)*74,my=HAND[1]+Math.sin(a)*74;c.strokeStyle=LOOK[worn].rod[0];c.lineWidth=4.2;seg(HAND[0]-Math.cos(a)*16,HAND[1]-Math.sin(a)*16,HAND[0],HAND[1],HAND[0]+Math.cos(a)*24,HAND[1]+Math.sin(a)*24);c.strokeStyle=LOOK[worn].rod[1];c.lineWidth=2.8;seg(HAND[0],HAND[1],mx,my,tx,ty);c.fillStyle=LOOK[worn].rod[2];c.beginPath();c.arc(HAND[0]-3,HAND[1]+9,5,0,TAU);c.fill();c.strokeStyle='#26363c';c.lineWidth=2;const ra=fight&&g.hold?t*22:.6;c.beginPath();c.moveTo(HAND[0]-3,HAND[1]+9);c.lineTo(HAND[0]-3+Math.cos(ra)*9,HAND[1]+9+Math.sin(ra)*9);c.stroke();
  /* bąbelki, krople, powierzchnia */
  if(!calm&&Math.random()<dt*.9)bubbles(R(L,R0),bot-70,3);c.strokeStyle='#e4fbfb';c.lineWidth=1.1;for(const b of bub){b.y-=(16+b.r*9)*dt;b.x+=Math.sin(t*3+b.p)*8*dt;c.globalAlpha=.65;c.beginPath();c.arc(b.x,b.y,b.r,0,TAU);c.stroke()}bub=bub.filter(b=>b.y>SURF+4).slice(-90);
  c.globalAlpha=night?.45:.8;c.strokeStyle='#e9fbfb';c.lineWidth=1.8;c.beginPath();top.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke();for(const r of rip){r.t+=dt;const q=clamp(1-r.t/1.5,0,1)*r.a;if(q){c.globalAlpha=q*.8;c.lineWidth=1.6;for(const m of[1,.55]){c.beginPath();c.ellipse(r.x,SURF+3,(12+r.t*56)*m,(3+r.t*8)*m,0,0,TAU);c.stroke()}}}rip=rip.filter(r=>r.t<3);c.globalAlpha=1;
@@ -721,13 +773,14 @@ function jump(h){h.classList.remove('go');void h.offsetWidth;h.classList.add('go
 $('bob').innerHTML='<svg viewBox="-10 -36 20 64" aria-hidden="true"><path d="M0-34V-12" stroke="#ffe08a" stroke-width="3"/><path d="M-9 2C-9-17 9-17 9 2Z" fill="#e5482d"/><path d="M-9 2C-9 17 0 22 0 27 0 22 9 17 9 2Z" fill="#fff"/></svg>';
 let cur=-1;const floatTo=()=>{const a=document.querySelector('nav a[aria-current]');if(a)$('bob').style.transform=`translateX(${a.offsetLeft+a.offsetWidth/2}px)`};addEventListener('resize',floatTo);
 const count=(el,to,f=v=>Math.round(v))=>{if(calm||document.hidden){el.textContent=f(to);return}const s=performance.now(),go=n=>{const k=Math.min(1,(n-s)/900);el.textContent=f(k===1?to:to*(1-(1-k)**3));if(k<1&&el.isConnected)requestAnimationFrame(go)};go(s)};
-const route=()=>{for(const d of['sheet','baits','feeds'])if($(d).open)$(d).close();const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'aktualnosci',n=views.indexOf(v);if(g.s==='charge'){g.s='idle';label('Zarzuć wędkę');busy(false)}g.hold=false;document.body.style.setProperty('--dx',cur<0||cur===n?'0':n>cur?'36px':'-36px');cur=n;for(const x of views)$(x).hidden=x!==v;for(const a of document.querySelectorAll('nav a'))a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');scrollTo(0,0);floatTo();size();const h=bands.find(h=>h.parentNode.id===v);if(h)jump(h);if(v==='stowarzyszenie')count(document.querySelector('.since'),2011)};
+const route=()=>{for(const d of['sheet','baits','feeds','ponds'])if($(d).open)$(d).close();const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'aktualnosci',n=views.indexOf(v);if(g.s==='charge'){g.s='idle';label('Zarzuć wędkę');busy(false)}g.hold=false;document.body.style.setProperty('--dx',cur<0||cur===n?'0':n>cur?'36px':'-36px');cur=n;for(const x of views)$(x).hidden=x!==v;for(const a of document.querySelectorAll('nav a'))a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');scrollTo(0,0);floatTo();size();const h=bands.find(h=>h.parentNode.id===v);if(h)jump(h);if(v==='stowarzyszenie')count(document.querySelector('.since'),2011)};
 addEventListener('hashchange',route);route();document.fonts?.ready.then(floatTo);
 /* instalacja na telefonie działa po umieszczeniu na własnym adresie https */
 if(self===top&&location.hostname!=='appassets.androidplatform.net'&&isSecureContext&&location.protocol!=='file:'&&'serviceWorker'in navigator){for(const[rel,href]of[['manifest','manifest.webmanifest'],['apple-touch-icon','icon-180.png']]){const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)}navigator.serviceWorker.register('sw.js').catch(()=>{})}
 
 /* ---------- aktualności: streszczenia postów stowarzyszenia, najnowsze na górze ---------- */
 const NEWS=[
+['2026-12-24','lod','Życzenia na święta','Zarząd życzy wędkarzom spokojnych świąt, zdrowia, szczęścia i spełnienia marzeń w nowym roku.'],
 ['2026-12-21','wigilia','Wigilia stowarzyszenia','19 grudnia 2026 odbyło się spotkanie wigilijne. Zdjęcia są na Facebooku.'],
 ['2026-12-02','narybek','370 młodych sandaczy w stawach','Narybek długości 10–12 cm trafił pod koniec listopada do większości zbiorników, w dobrej kondycji. Kolejne zarybienia ruszą, gdy pozwoli pogoda.'],
 ['2026-11-19','bez','Puchar Sandacza bez sandacza','24 października nikt nie złowił tytułowej ryby. Brały szczupaki, okonie i dwie tołpygi dłuższe niż metr. Relacja filmowa jest na Facebooku.'],
