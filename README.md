@@ -17,7 +17,7 @@ Folder `android` zawiera małą aplikację, która wyświetla tę stronę z plik
 - Dziennik i rekordy gry zapisują się w `localStorage` przeglądarki.
 - Streszczenia aktualności są w tablicy `NEWS`. Najnowsze posty wczytuje oficjalna wtyczka strony Facebooka, po zgodzie użytkownika.
 - Przynęty i to, jakie ryby na nie biorą, są w obiekcie `B`, a wpływ pory dnia w obiekcie `PORY`.
-- Stawy (zdjęcie, wymagany poziom, lista ryb) są w tablicy `STAWY`. Każde 30 kg (`KGLV`) złowionych ryb daje poziom, najwyższy to 50 (`MAXLV`). Suma kilogramów jest w `localStorage` pod kluczem `sandacz.xp`.
+- Stawy (zdjęcie, wymagany poziom, lista ryb, kolory wody `w`, glony `gl`) są w tablicy `STAWY`. Glony i rośliny rysuje funkcja `plant`. Każde 30 kg (`KGLV`) złowionych ryb daje poziom, najwyższy to 50 (`MAXLV`). Suma kilogramów jest w `localStorage` pod kluczem `sandacz.xp`.
 - Stroje i sprzęt wędkarza, po jednym na każde 5 poziomów, są w tablicy `LOOK`.
 - Zanęty są w obiekcie `Z`. Każda działa na trzy rzuty (`FEED`) i dodaje swoje gatunki do losowania.
 - Szerokość zielonego pola przy holu liczy funkcja `zone` z wagi ryby: od 56% paska do 20% przy 30 kg.
