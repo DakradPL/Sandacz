@@ -1,6 +1,6 @@
 # Sandacz Mała Wieś
 
-Interaktywna aplikacja o Stowarzyszeniu Wędkarskim Sandacz Mała Wieś: gra w łowienie losowych ryb na trzech stawach z poziomami gracza, aktualności, rodzaje zawodów, plan zawodów o Puchar Sandacza z kalkulatorem punktów, baza 18 ryb z quizem i dziennik połowów z rekordami.
+Interaktywna aplikacja o Stowarzyszeniu Wędkarskim Sandacz Mała Wieś: gra w łowienie losowych ryb na czterech stawach z poziomami gracza, aktualności, rodzaje zawodów, plan zawodów o Puchar Sandacza z kalkulatorem punktów, baza 24 ryb z quizem i dziennik połowów z rekordami.
 
 Aplikacja to `index.html`, logo w pliku `logo.webp` i zdjęcia w folderze `zdjecia` oraz czcionki (licencja OFL) w folderze `czcionki`. Trzymaj je w jednym folderze. Otwórz `index.html` w przeglądarce albo opublikuj na dowolnym hostingu stron statycznych. Nie wymaga budowania ani serwera.
 
@@ -18,6 +18,7 @@ Folder `android` zawiera małą aplikację, która wyświetla tę stronę z plik
 - Streszczenia aktualności są w tablicy `NEWS`. Najnowsze posty wczytuje oficjalna wtyczka strony Facebooka, po zgodzie użytkownika.
 - Przynęty i to, jakie ryby na nie biorą, są w obiekcie `B`, a wpływ pory dnia w obiekcie `PORY`.
 - Stawy (zdjęcie, wymagany poziom, lista ryb, kolory wody `w`, glony `gl`) są w tablicy `STAWY`. Glony i rośliny rysuje funkcja `plant`. Każde 30 kg (`KGLV`) złowionych ryb daje poziom, najwyższy to 50 (`MAXLV`). Suma kilogramów jest w `localStorage` pod kluczem `sandacz.xp`.
+- Listy ryb na stawach są w tablicy `RYBY`: po 14 wylosowanych gatunków, a na odstojnikach jeszcze 6 dodatkowych.
 - Stroje i sprzęt wędkarza, po jednym na każde 5 poziomów, są w tablicy `LOOK`.
 - Zanęty są w obiekcie `Z`. Każda działa na trzy rzuty (`FEED`) i dodaje swoje gatunki do losowania.
 - Szerokość zielonego pola przy holu liczy funkcja `zone` z wagi ryby: od 56% paska do 20% przy 30 kg.
@@ -31,4 +32,5 @@ Folder `android` zawiera małą aplikację, która wyświetla tę stronę z plik
 ## Zdjęcia
 
 - `polow.jpg`, `cukrownia.jpg`, `brzeg.jpg`, `staw.jpg`: VVerka5, Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.pl), zmniejszone i przycięte. Linki do oryginałów są w zakładce O nas. Przy dalszym użyciu trzeba podać autora i zachować tę licencję.
+- `odstojniki.jpg`: zdjęcie nadesłane przez twórcę aplikacji, przycięte i zmniejszone. Nie ma go w repozytorium, trzeba je dodać do folderu `zdjecia` przed budowaniem.
 - `z-lotu.jpg`: ortofotomapa, Geoportal, GUGiK, przycięta i rozjaśniona.
