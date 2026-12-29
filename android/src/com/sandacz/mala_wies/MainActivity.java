@@ -1,4 +1,4 @@
-package pl.sandacz.malawies;
+package com.sandacz.mala_wies;
 
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
