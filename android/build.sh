@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Buduje podpisane pliki: AAB do Google Play i APK do instalacji bez sklepu.
 # Użycie: KEYSTORE=/ścieżka/klucz.jks KEYSTORE_PASS_FILE=/ścieżka/haslo.txt TOOLS=/ścieżka/narzędzia ./build.sh katalog-wynikowy
+# APP_ID=pl.sandacz.malawies zmienia identyfikator, żeby APK zaktualizował aplikację zainstalowaną z wcześniejszych plików.
 # Klucza ani hasła nie dodawaj do repozytorium.
 #
 # Potrzebne: JDK 17 lub nowszy, zip, a w katalogu TOOLS pliki:
@@ -18,7 +19,7 @@ cp -r ../index.html ../logo.webp ../zdjecia ../czcionki "$b/assets/www/"
 
 "$TOOLS/aapt2" compile --dir res -o "$b/res.zip"
 "$TOOLS/aapt2" link --proto-format --auto-add-overlay -o "$b/proto.apk" -I "$lib" --manifest AndroidManifest.xml --java "$b/gen" -A "$b/assets" \
-  --min-sdk-version 26 --target-sdk-version 36 "$b/res.zip"
+  --min-sdk-version 26 --target-sdk-version 36 ${APP_ID:+--rename-manifest-package "$APP_ID"} "$b/res.zip"
 javac -nowarn --release 8 -cp "$lib" -d "$b/classes" $(find src "$b/gen" -name '*.java')
 java -cp "$TOOLS/r8.jar" com.android.tools.r8.D8 --release --min-api 26 --lib "$lib" --lib "$(dirname "$(dirname "$(readlink -f "$(command -v javac)")")")" --output "$b/dex" $(find "$b/classes" -name '*.class')
 
