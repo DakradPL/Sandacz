@@ -555,9 +555,9 @@ const RYBY=['sandacz sum bolen okon klen karp jesiotr ukleja wegorz lin wzdrega 
 /* w: kolory wody od powierzchni do dna, gl: rośliny i glony (rodzaj, kolory), rz: ile rzęsy na powierzchni, kw: kolor kwiatów grążeli */
 const STAWY=[{n:'Staw 1',na:'stawie 1',lv:0,w:{rano:['#8db9c4','#2f7f98','#0b3a52'],dzien:['#57b4cf','#1a7ba0','#083f5c'],wieczor:['#c98263','#3d5a72','#0c2438'],noc:['#1f4a68','#0c2a40','#030e18']},gl:[['wstega','#3f9a5c','#2f7a4a'],['moczarka','#5cb85a','#3d8f4c'],['wlos','#8fd06a','#6cb552']],rz:.25,kw:'',src:'zdjecia/polow.jpg',y:.705,x:.5,f:RYBY[0]},{n:'Staw 2',na:'stawie 2',lv:5,w:{rano:['#a9bf8e','#5a8a55','#1c4028'],dzien:['#8cc270','#3f8a4c','#124226'],wieczor:['#c99355','#55683a','#182c18'],noc:['#1f5040','#0d3324','#03120c']},gl:[['rdest','#a5c34a','#7a9a32'],['wlos','#c0e060','#9cc63e'],['wstega','#2f7d3c','#256431']],rz:1,kw:'#ffd23f',src:'zdjecia/brzeg.jpg',y:.845,x:.6,f:RYBY[1]},{n:'Staw 3',na:'stawie 3',lv:10,w:{rano:['#d0ab7c','#8f6237','#38220f'],dzien:['#d09a52','#8a5722','#331c0a'],wieczor:['#d47b48','#6e3a26','#24100c'],noc:['#4a3a35','#261a18','#0b0706']},gl:[['rogatek','#c9503a','#96352a'],['ramienica','#8c9a3a','#6a7a2a'],['rdest','#d08a3c','#a5652a'],['wlos','#a8b04a','#868f34']],rz:.5,kw:'#ffffff',src:'zdjecia/staw.jpg',y:.735,x:.06,f:RYBY[2]},
 {n:'Odstojniki',na:'odstojnikach',lv:20,rain:1,w:{rano:['#a9b9b8','#5a7a80','#1b343c'],dzien:['#8fb3b0','#46737a','#122f38'],wieczor:['#a8857c','#4b5560','#161f2a'],noc:['#2c4650','#14272f','#050d11']},gl:[['moczarka','#6fc08a','#4a9468'],['ramienica','#a7b65a','#7f8f3c'],['wlos','#b5d67a','#8fb556'],['rogatek','#5fa9a0','#3f837c']],rz:.9,kw:'#ff9ecb',src:'zdjecia/odstojniki.jpg',y:.714,x:.22,z:1.18,f:RYBY[3]},
-{n:'Staw nr 2 druga strona',na:'drugiej stronie stawu nr 2',lv:0,sun:1,w:{rano:['#c9ecf8','#5fc0ea','#1a72b0'],dzien:['#a5e6ff','#3db6f2','#0f6cb8'],wieczor:['#f3bd8c','#5fa3d0','#194f86'],noc:['#2c6ea2','#123f70','#06182f']},gl:[['moczarka','#6fdc8c','#46ad68'],['wstega','#4fc97e','#359a5e'],['rdest','#b4e05a','#86b53c'],['wlos','#a6ecb0','#7fd090']],rz:.3,kw:'#ffffff',src:'zdjecia/srodkowy.jpg',y:.393,x:.7,z:1.125,f:RYBY[4]}];
+{n:'Staw nr 2 druga strona',na:'drugiej stronie stawu nr 2',lv:20,sun:1,w:{rano:['#c9ecf8','#5fc0ea','#1a72b0'],dzien:['#a5e6ff','#3db6f2','#0f6cb8'],wieczor:['#f3bd8c','#5fa3d0','#194f86'],noc:['#2c6ea2','#123f70','#06182f']},gl:[['moczarka','#6fdc8c','#46ad68'],['wstega','#4fc97e','#359a5e'],['rdest','#b4e05a','#86b53c'],['wlos','#a6ecb0','#7fd090']],rz:.3,kw:'#ffffff',src:'zdjecia/srodkowy.jpg',y:.393,x:.7,z:1.125,f:RYBY[4]}];
 /* kolejność na liście wyboru; zapisany numer stawu się nie zmienia */
-const PORD=[0,1,4,2,3];
+const PORD=[0,1,2,3,4];
 const KGLV=30,MAXLV=50;
 /* kto grał wcześniej, zaczyna z sumą swoich rekordów */
 {const a=store.get('sandacz.gra',{});if(a.ciosa||a.sielawa){delete a.ciosa;delete a.sielawa;store.set('sandacz.gra',a)}
@@ -765,12 +765,15 @@ drap:{t:m=>`Złów ${ryb(m.a)} drapieżne`.replace('ryb drapieżne','ryb drapie�
 const MKG=[5,8,12],EXTRA=15,one=a=>a[Math.floor(Math.random()*a.length)],int=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 /* gatunki, które na właściwą przynętę biorą dość często, żeby misja dała się skończyć w jeden dzień */
 const LATWE=keys.filter(k=>Object.values(B).some(b=>(b.f[k]||0)/Object.values(b.f).reduce((a,v)=>a+v,0)>=.1));
+/* gatunek żyje w którymś z odblokowanych łowisk */
+const osiag=k=>STAWY.some(p=>p.lv<=level()&&p.f.includes(k));
 const draw3=()=>{const a=one([()=>({t:'szt',a:int(4,6)}),()=>({t:'byt',a:3,x:one(Object.keys(B))}),()=>({t:'pora',a:3,x:one(Object.keys(PORY))}),()=>({t:'gat',a:3})])(),
- b=one([()=>({t:'sum',a:one([10,15,20])}),()=>({t:'ryba',a:1,x:one(LATWE)}),()=>({t:'staw',a:4,x:one(PORD.filter(i=>STAWY[i].lv<=level()))}),()=>({t:'zan',a:3}),()=>({t:'dal',a:3})])(),
+ b=one([()=>({t:'sum',a:one([10,15,20])}),()=>({t:'ryba',a:1,x:one(LATWE.filter(osiag))}),()=>({t:'staw',a:4,x:one(PORD.filter(i=>STAWY[i].lv<=level()))}),()=>({t:'zan',a:3}),()=>({t:'dal',a:3})])(),
  c=one([()=>({t:'duza',a:1,x:int(4,8)}),()=>({t:'seria',a:4}),()=>({t:'runda',a:one([12,15])}),()=>({t:'drap',a:4}),...(a.t==='gat'?[]:[()=>({t:'gat',a:5})])])();
  return[a,b,c].map(m=>({...m,p:0}))};
 let md=store.get('sandacz.misje',null);
-const misje=()=>{if(md?.d!==today()||!Array.isArray(md.m)||md.m.some(m=>!MIS[m.t])){md={d:today(),m:draw3()};store.set('sandacz.misje',md)}return md.m};
+const misje=()=>{if(md?.d!==today()||!Array.isArray(md.m)||md.m.some(m=>!MIS[m.t])){md={d:today(),m:draw3()};store.set('sandacz.misje',md)}
+ md.m=md.m.map(m=>!m.ok&&(m.t==='staw'&&STAWY[m.x].lv>level()||m.t==='ryba'&&!osiag(m.x))?{t:'sum',a:15,p:0}:m);return md.m};
 const setMis=()=>{const n=misje().filter(m=>m.ok).length;$('misn').textContent=`Misje ${n}/3`;$('mis').classList.toggle('full',n===3);$('mis').setAttribute('aria-label',`Codzienne misje, wykonane ${n} z 3`)};
 let sid=0;const thumbS=id=>`<svg viewBox="690 162 126 164" aria-hidden="true">${angler(id,'v'+ ++sid)}</svg>`;
 const misList=()=>{setMis();const mk=(m,v)=>MIS[m.t].kg?(Math.floor(v*10+1e-6)/10).toLocaleString('pl-PL'):Math.floor(v);
