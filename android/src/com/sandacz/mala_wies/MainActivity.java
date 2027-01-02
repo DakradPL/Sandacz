@@ -24,8 +24,8 @@ import java.io.IOException;
 /** Wyświetla stronę zapisaną w pliku APK. Internet służy tylko do wczytania postów z Facebooka na życzenie. */
 public class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
-    /** Strona przez 3 sekundy pokazuje logo na czarnym tle, potem przez 0,4 sekundy je wygasza. */
-    private static final long LOGO_MS = 3400;
+    /** Strona przez 3,8 sekundy pokazuje animowane logo na czarnym tle, potem przez 0,4 sekundy je wygasza. */
+    private static final long LOGO_MS = 4300;
     private WebView web;
     private FrameLayout root;
 
@@ -38,6 +38,8 @@ public class MainActivity extends Activity {
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
+        // Film z logo gra z dźwiękiem od razu po uruchomieniu.
+        s.setMediaPlaybackRequiresUserGesture(false);
         s.setAllowFileAccess(false);
         s.setAllowContentAccess(false);
         web.setWebViewClient(new Client());
@@ -158,6 +160,7 @@ public class MainActivity extends Activity {
         if (path.endsWith(".html")) return "text/html";
         if (path.endsWith(".jpg")) return "image/jpeg";
         if (path.endsWith(".png")) return "image/png";
+        if (path.endsWith(".mp4")) return "video/mp4";
         if (path.endsWith(".webp")) return "image/webp";
         if (path.endsWith(".woff2")) return "font/woff2";
         return "application/octet-stream";

@@ -31,6 +31,10 @@ Folder `android` zawiera małą aplikację, która wyświetla tę stronę z plik
 - Dane o zawodach są w obiekcie `Y`, a opisy, wymiary i wzory wagi ryb w obiekcie `F` w `index.html`.
 - Treści pochodzą z publicznych źródeł podanych w stopce i wymagają zatwierdzenia przez stowarzyszenie.
 
+## Ekran startowy
+
+- `logo/start.mp4`: film z OpenArt (Seedance 2.0), sandacz wskakuje w logo, 3,75 s, z dźwiękiem. Ostatnia klatka to oryginalne logo. Gdy film nie może ruszyć albo system ogranicza ruch, widać samo `logo.webp`.
+
 ## Portrety ryb
 
 - Folder `ryby`: akwarele wygenerowane w Canva AI, z wyciętym tłem. Każdy plik ma 800 na 435 px, pysk leży w punkcie (51, 237), a koniec ogona w x = 749, dlatego ryby pasują do siebie w bazie, dzienniku i grze. Złota i błękitna ryba to przebarwiony karp.
