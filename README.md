@@ -31,6 +31,11 @@ Folder `android` zawiera małą aplikację, która wyświetla tę stronę z plik
 - Dane o zawodach są w obiekcie `Y`, a opisy, wymiary i wzory wagi ryb w obiekcie `F` w `index.html`.
 - Treści pochodzą z publicznych źródeł podanych w stopce i wymagają zatwierdzenia przez stowarzyszenie.
 
+## Portrety ryb
+
+- Folder `ryby`: akwarele wygenerowane w Canva AI, z wyciętym tłem. Każdy plik ma 800 na 435 px, pysk leży w punkcie (51, 237), a koniec ogona w x = 749, dlatego ryby pasują do siebie w bazie, dzienniku i grze. Złota i błękitna ryba to przebarwiony karp.
+- W HTML wstawia je funkcja `draw`, a do gry wczytuje je `fimg`.
+
 ## Zdjęcia
 
 - `polow.jpg`, `cukrownia.jpg`, `brzeg.jpg`, `staw.jpg`: VVerka5, Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.pl), zmniejszone i przycięte. Linki do oryginałów są w zakładce O nas. Przy dalszym użyciu trzeba podać autora i zachować tę licencję.

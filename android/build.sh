@@ -15,7 +15,7 @@ lib=$TOOLS/android-36.jar
 ver=$(sed -n 's/.*versionName="\([^"]*\)".*/\1/p' AndroidManifest.xml)
 b=$(mktemp -d); trap 'rm -rf "$b"' EXIT
 mkdir -p "$b/assets/www" "$b/gen" "$b/classes" "$b/dex" "$b/base"
-cp -r ../index.html ../logo.webp ../zdjecia ../czcionki "$b/assets/www/"
+cp -r ../index.html ../logo.webp ../zdjecia ../ryby ../czcionki "$b/assets/www/"
 
 "$TOOLS/aapt2" compile --dir res -o "$b/res.zip"
 "$TOOLS/aapt2" link --proto-format --auto-add-overlay -o "$b/proto.apk" -I "$lib" --manifest AndroidManifest.xml --java "$b/gen" -A "$b/assets" \
